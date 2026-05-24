@@ -1,0 +1,56 @@
+{
+  "id": "amlou-terroir",
+  "sector": "épicerie fine",
+  "keywords": [
+    "amlou",
+    "amande",
+    "argan",
+    "miel",
+    "gastronomie"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "La pâte à tartiner royale du Souss.",
+      "Amandes grillées, argan pur, miel sauvage. Rien d'autre.",
+      "L'énergie pure de l'Atlas."
+    ],
+    "palette": [
+      {
+        "name": "Amande Grillée",
+        "hex": "#9A3D0A"
+      },
+      {
+        "name": "Miel Ambré",
+        "hex": "#D4A017"
+      },
+      {
+        "name": "Sable Doré",
+        "hex": "#E8D5B0"
+      },
+      {
+        "name": "Nuit Atlas",
+        "hex": "#1A1410"
+      }
+    ],
+    "tone": "Gourmand, énergique et réconfortant",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "/data/mockCases/amlou-terroir/poster.jpg",
+  "labelImageUrl": "/data/mockCases/amlou-terroir/label.jpg",
+  "socialScript": {
+    "opening": "Plan serré sur de l'Amlou onctueux versé en spirale sur un pain Tafarnout chaud.",
+    "gestures": [
+      "Mélanger l'Amlou avec une cuillère",
+      "Tartiner généreusement",
+      "Croquer à pleines dents"
+    ],
+    "voiceover": "Amandes, argan, miel. L'alchimie parfaite du Souss pour réveiller vos matins.",
+    "hashtags": [
+      "#AmlouMaroc",
+      "#GastronomieBerbere",
+      "#PetitDejMaroc",
+      "#AmandesArgan"
+    ]
+  }
+}

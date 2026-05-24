@@ -1,0 +1,56 @@
+{
+  "id": "surf-taghazout",
+  "sector": "tourisme",
+  "keywords": [
+    "surf",
+    "taghazout",
+    "océan",
+    "aventure",
+    "bohème"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "La vague dans l'âme, le soleil dans le cœur.",
+      "Taghazout Surf House : vivez au rythme de l'Atlantique.",
+      "Le paradis sauvage des surfeurs."
+    ],
+    "palette": [
+      {
+        "name": "Bleu Océan",
+        "hex": "#3B82F6"
+      },
+      {
+        "name": "Sable Doré",
+        "hex": "#E8D5B0"
+      },
+      {
+        "name": "Orange Surf",
+        "hex": "#F97316"
+      },
+      {
+        "name": "Vert Cactus",
+        "hex": "#5A7A5C"
+      }
+    ],
+    "tone": "Décontracté, aventurier et éco-responsable",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/surf-taghazout/poster.jpg",
+  "labelImageUrl": "/data/mockCases/surf-taghazout/label.jpg",
+  "socialScript": {
+    "opening": "Vue aérienne d'un surfeur glissant sur une vague au coucher du soleil à Taghazout.",
+    "gestures": [
+      "Marcher sur la plage planche sous le bras",
+      "Regarder l'horizon",
+      "Rire autour d'un feu de camp"
+    ],
+    "voiceover": "Ici, le temps s'arrête. L'océan vous appelle. Taghazout vous attend.",
+    "hashtags": [
+      "#SurfTaghazout",
+      "#MoroccoSurf",
+      "#TaghazoutLife",
+      "#AdventureTravel"
+    ]
+  }
+}

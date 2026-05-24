@@ -1,0 +1,56 @@
+{
+  "id": "poterie-inzegane",
+  "sector": "artisanat",
+  "keywords": [
+    "poterie",
+    "argile",
+    "inzegane",
+    "terre",
+    "décoration"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "La terre cuite qui raconte notre terroir.",
+      "Façonné à la main à Inzegane : l'authenticité de l'argile.",
+      "De la boue brute à l'art utilitaire."
+    ],
+    "palette": [
+      {
+        "name": "Argile Brute",
+        "hex": "#C1440E"
+      },
+      {
+        "name": "Sable Crème",
+        "hex": "#E8D5B0"
+      },
+      {
+        "name": "Atlas Cèdre",
+        "hex": "#5A7A5C"
+      },
+      {
+        "name": "Noir Terre",
+        "hex": "#292520"
+      }
+    ],
+    "tone": "Terrestre, minimaliste et brut",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "/data/mockCases/poterie-inzegane/poster.jpg",
+  "labelImageUrl": "/data/mockCases/poterie-inzegane/label.jpg",
+  "socialScript": {
+    "opening": "Tour de potier en rotation rapide, l'artisan sculptant l'argile humide avec ses mains.",
+    "gestures": [
+      "Lisser les parois du vase",
+      "Placer le vase dans le four traditionnel",
+      "Disposer sur une table"
+    ],
+    "voiceover": "Façonné par l'argile du Souss, séché par le vent. La poterie d'Inzegane.",
+    "hashtags": [
+      "#PoterieMaroc",
+      "#InzeganeCraft",
+      "#HandmadePottery",
+      "#ArtDeLaTable"
+    ]
+  }
+}

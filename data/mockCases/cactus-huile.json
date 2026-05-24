@@ -1,0 +1,56 @@
+{
+  "id": "cactus-huile",
+  "sector": "cosmétique",
+  "keywords": [
+    "cactus",
+    "figue de barbarie",
+    "huile",
+    "anti-âge",
+    "tiznit"
+  ],
+  "positioning": "premium",
+  "brandDNA": {
+    "slogans": [
+      "L'élixir ultime des terres arides.",
+      "Huile de pépins de figue de barbarie : le trésor jeunesse du Souss.",
+      "Une goutte, mille vertus."
+    ],
+    "palette": [
+      {
+        "name": "Cactus Sage",
+        "hex": "#5A7A5C"
+      },
+      {
+        "name": "Jaune Saffran",
+        "hex": "#D4A017"
+      },
+      {
+        "name": "Plâtre Blanc",
+        "hex": "#FAFAF8"
+      },
+      {
+        "name": "Charbon Fin",
+        "hex": "#1C1A17"
+      }
+    ],
+    "tone": "Scientifique, luxueux et organique",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/cactus-huile/poster.jpg",
+  "labelImageUrl": "/data/mockCases/cactus-huile/label.jpg",
+  "socialScript": {
+    "opening": "Plan macro sur les épines d'un cactus puis zoom sur les pépins séchant au soleil.",
+    "gestures": [
+      "Appliquer une goutte sur le visage",
+      "Masser délicatement",
+      "Montrer le flacon ambré"
+    ],
+    "voiceover": "Le soin anti-âge le plus puissant de la nature, né dans le Souss aride.",
+    "hashtags": [
+      "#HuileBarbarie",
+      "#CactusOil",
+      "#LuxeNaturel",
+      "#AntiAgeMaroc"
+    ]
+  }
+}

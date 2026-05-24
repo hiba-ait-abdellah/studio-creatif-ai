@@ -1,0 +1,56 @@
+{
+  "id": "babouche-tafraout",
+  "sector": "mode",
+  "keywords": [
+    "babouche",
+    "cuir",
+    "tafraout",
+    "couleur",
+    "artisanat"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "Marchez dans les couleurs de Tafraout.",
+      "La babouche traditionnelle revisitée : cuir noble et couture main.",
+      "Le confort hérité de l'Anti-Atlas."
+    ],
+    "palette": [
+      {
+        "name": "Rouge Tafraout",
+        "hex": "#C1440E"
+      },
+      {
+        "name": "Jaune Cuir",
+        "hex": "#D4A017"
+      },
+      {
+        "name": "Sahara Beige",
+        "hex": "#E8D5B0"
+      },
+      {
+        "name": "Atlas Cèdre",
+        "hex": "#5A7A5C"
+      }
+    ],
+    "tone": "Coloré, confortable et fier",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/babouche-tafraout/poster.jpg",
+  "labelImageUrl": "/data/mockCases/babouche-tafraout/label.jpg",
+  "socialScript": {
+    "opening": "Artisan mesurant et découpant une pièce de cuir jaune vif sur un établi en bois.",
+    "gestures": [
+      "Coudre la semelle en cuir",
+      "Présenter la babouche brodée",
+      "Enfiler les babouches"
+    ],
+    "voiceover": "De Tafraout à vos pieds, chaque pas est un hommage à notre héritage.",
+    "hashtags": [
+      "#BaboucheTafraout",
+      "#CuirMarocain",
+      "#ArtisanatMaroc",
+      "#StyleBerbere"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "miel-thym",
+  "sector": "épicerie fine",
+  "keywords": [
+    "miel",
+    "thym",
+    "ida outanane",
+    "terroir",
+    "santé"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "L'essence sauvage des sommets de l'Atlas.",
+      "Le miel de thym d'Ida Outanane, pur et puissant.",
+      "Un remède naturel, un goût inimitable."
+    ],
+    "palette": [
+      {
+        "name": "Miel Doré",
+        "hex": "#EA6007"
+      },
+      {
+        "name": "Vert Thym",
+        "hex": "#5A7A5C"
+      },
+      {
+        "name": "Sable Chaud",
+        "hex": "#E8D5B0"
+      },
+      {
+        "name": "Ombre Atlas",
+        "hex": "#292520"
+      }
+    ],
+    "tone": "Brut, médicinal et authentique",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "/data/mockCases/miel-thym/poster.jpg",
+  "labelImageUrl": "/data/mockCases/miel-thym/label.jpg",
+  "socialScript": {
+    "opening": "Plan serré sur une cuillère en bois soulevant un miel épais et ambré.",
+    "gestures": [
+      "Laisser couler le miel lentement",
+      "Prendre une cuillerée",
+      "Savourer les yeux fermés"
+    ],
+    "voiceover": "Nectar sauvage d'Ida Outanane. Une force brute, un goût de légende.",
+    "hashtags": [
+      "#MielDeThym",
+      "#IdaOutanane",
+      "#TerroirSouss",
+      "#MielSauvage",
+      "#Naturel"
+    ]
+  }
+}

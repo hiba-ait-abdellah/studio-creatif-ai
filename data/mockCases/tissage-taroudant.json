@@ -1,0 +1,56 @@
+{
+  "id": "tissage-taroudant",
+  "sector": "artisanat",
+  "keywords": [
+    "tissage",
+    "lin",
+    "coton",
+    "taroudant",
+    "textile"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "Tisser le lin comme autrefois.",
+      "Textiles de Taroudant : la douceur de la fibre naturelle.",
+      "Votre intérieur habillé d'histoire."
+    ],
+    "palette": [
+      {
+        "name": "Beige Lin",
+        "hex": "#E8D5B0"
+      },
+      {
+        "name": "Blanc Coton",
+        "hex": "#FAFAF8"
+      },
+      {
+        "name": "Charbon Doux",
+        "hex": "#57534E"
+      },
+      {
+        "name": "Terracotta Souss",
+        "hex": "#C1440E"
+      }
+    ],
+    "tone": "Doux, organique et éco-chic",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "/data/mockCases/tissage-taroudant/poster.jpg",
+  "labelImageUrl": "/data/mockCases/tissage-taroudant/label.jpg",
+  "socialScript": {
+    "opening": "Plan serré sur des bobines de fil de lin beige s'entrecroisant sur un métier traditionnel.",
+    "gestures": [
+      "Toucher un plaid en lin doux",
+      "Plier le tissu délicatement",
+      "Disposer sur un canapé"
+    ],
+    "voiceover": "Fils de terre et de lin. Nos artisans à Taroudant tissent la douceur de votre maison.",
+    "hashtags": [
+      "#TissageTraditionnel",
+      "#TaroudantCraft",
+      "#LingeDeMaison",
+      "#MatiereNaturelle"
+    ]
+  }
+}

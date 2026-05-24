@@ -1,0 +1,56 @@
+{
+  "id": "bijoux-tiznit",
+  "sector": "mode",
+  "keywords": [
+    "bijoux",
+    "argent",
+    "tiznit",
+    "email",
+    "tradition"
+  ],
+  "positioning": "premium",
+  "brandDNA": {
+    "slogans": [
+      "L'argent sculpté par le temps.",
+      "Bijoux sacrés de Tiznit : la noblesse du métal libre.",
+      "Portez l'histoire de l'Anti-Atlas."
+    ],
+    "palette": [
+      {
+        "name": "Argent Pur",
+        "hex": "#E8E6DF"
+      },
+      {
+        "name": "Bleu Émail",
+        "hex": "#3B82F6"
+      },
+      {
+        "name": "Jaune Tiznit",
+        "hex": "#D4A017"
+      },
+      {
+        "name": "Charcoal Profond",
+        "hex": "#1C1A17"
+      }
+    ],
+    "tone": "Majestueux, fier et intemporel",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/bijoux-tiznit/poster.jpg",
+  "labelImageUrl": "/data/mockCases/bijoux-tiznit/label.jpg",
+  "socialScript": {
+    "opening": "Plan macro sur le burin d'un artisan gravant de l'argent pur sous une loupe.",
+    "gestures": [
+      "Ajuster une bague en argent",
+      "Présenter un collier en émail",
+      "Sourire fier de l'artisan"
+    ],
+    "voiceover": "D'argent et de feu. Les artisans de Tiznit sculptent notre identité.",
+    "hashtags": [
+      "#BijouxArgent",
+      "#TiznitSilver",
+      "#ArtisanatTiznit",
+      "#EmailBerbere"
+    ]
+  }
+}

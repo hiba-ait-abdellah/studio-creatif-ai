@@ -1,0 +1,56 @@
+{
+  "id": "argan-authentic",
+  "sector": "cosmétique",
+  "keywords": [
+    "argan",
+    "huile",
+    "artisanat",
+    "coopérative",
+    "tiout"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "L'héritage vivant des femmes du Souss.",
+      "Pressé à la main, respecté par le cœur.",
+      "Le secret ancestral de la beauté berbère."
+    ],
+    "palette": [
+      {
+        "name": "Terre de Tiout",
+        "hex": "#C1440E"
+      },
+      {
+        "name": "Or Pur",
+        "hex": "#D4A017"
+      },
+      {
+        "name": "Argile Douce",
+        "hex": "#E8D5B0"
+      },
+      {
+        "name": "Atlas Cèdre",
+        "hex": "#5A7A5C"
+      }
+    ],
+    "tone": "Chaleureux, communautaire et traditionnel",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/argan-authentic/poster.jpg",
+  "labelImageUrl": "/data/mockCases/argan-authentic/label.jpg",
+  "socialScript": {
+    "opening": "Plan moyen sur une femme berbère concassant les noix d'argan en chantant.",
+    "gestures": [
+      "Moudre à la meule de pierre",
+      "Sourire bienveillant",
+      "Présenter l'huile finie"
+    ],
+    "voiceover": "Chaque goutte raconte l'histoire de nos grands-mères à Tiout...",
+    "hashtags": [
+      "#CooperativeMaroc",
+      "#ArganArtisanal",
+      "#Tiout",
+      "#SavoirFaireMarocain"
+    ]
+  }
+}

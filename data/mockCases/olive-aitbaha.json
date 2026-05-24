@@ -1,0 +1,56 @@
+{
+  "id": "olive-aitbaha",
+  "sector": "épicerie fine",
+  "keywords": [
+    "olive",
+    "huile",
+    "ait baha",
+    "terroir",
+    "bio"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "Le goût sauvage des collines d'Ait Baha.",
+      "Huile d'olive extra-vierge pressée à froid d'oliviers millénaires.",
+      "L'or vert du terroir berbère."
+    ],
+    "palette": [
+      {
+        "name": "Olive Sauvage",
+        "hex": "#5A7A5C"
+      },
+      {
+        "name": "Or Vert",
+        "hex": "#D4A017"
+      },
+      {
+        "name": "Charbon Atlas",
+        "hex": "#292520"
+      },
+      {
+        "name": "Sable Sahara",
+        "hex": "#E8D5B0"
+      }
+    ],
+    "tone": "Riche, robuste et profondément ancré",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/olive-aitbaha/poster.jpg",
+  "labelImageUrl": "/data/mockCases/olive-aitbaha/label.jpg",
+  "socialScript": {
+    "opening": "Plan sur des olives vertes et noires fraîchement cueillies brillant dans un panier en osier.",
+    "gestures": [
+      "Verser un filet d'huile verte sur du pain",
+      "Savourer avec du sel",
+      "Sourire face caméra"
+    ],
+    "voiceover": "Cultivées sur les collines arides d'Ait Baha, nos olives cachent une huile d'une force rare.",
+    "hashtags": [
+      "#HuileOliveMaroc",
+      "#AitBaha",
+      "#ProduitDuTerroir",
+      "#BioMaroc"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "agrumes-souss",
+  "sector": "agriculture",
+  "keywords": [
+    "orange",
+    "agrumes",
+    "souss",
+    "soleil",
+    "frais"
+  ],
+  "positioning": "authentic",
+  "brandDNA": {
+    "slogans": [
+      "Le soleil du Souss pressé pour vous.",
+      "Des oranges gorgées de lumière naturelle.",
+      "Le goût pur de notre plaine fertile."
+    ],
+    "palette": [
+      {
+        "name": "Moroccan Orange",
+        "hex": "#F97316"
+      },
+      {
+        "name": "Vert Feuille",
+        "hex": "#22C55E"
+      },
+      {
+        "name": "Jaune Citron",
+        "hex": "#EAB308"
+      },
+      {
+        "name": "Terre Souss",
+        "hex": "#C1440E"
+      }
+    ],
+    "tone": "Frais, dynamique et sain",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/agrumes-souss/poster.jpg",
+  "labelImageUrl": "/data/mockCases/agrumes-souss/label.jpg",
+  "socialScript": {
+    "opening": "Plan serré sur une orange juteuse coupée en deux, le jus éclaboussant sous la lumière.",
+    "gestures": [
+      "Cueillir une orange de l'arbre",
+      "Presser un verre de jus frais",
+      "Boire avec fraîcheur"
+    ],
+    "voiceover": "Nées dans la plaine fertile du Souss, nourries par notre soleil. Pur jus.",
+    "hashtags": [
+      "#OrangeSouss",
+      "#AgrumesMaroc",
+      "#JusFrais",
+      "#TerroirMarocain"
+    ]
+  }
+}

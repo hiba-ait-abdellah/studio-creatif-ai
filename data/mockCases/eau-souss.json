@@ -1,0 +1,56 @@
+{
+  "id": "eau-souss",
+  "sector": "boisson",
+  "keywords": [
+    "eau",
+    "source",
+    "atlas",
+    "pureté",
+    "boisson"
+  ],
+  "positioning": "premium",
+  "brandDNA": {
+    "slogans": [
+      "La pureté des cimes de l'Atlas.",
+      "Eau de source du Souss : la clarté sauvage.",
+      "Hydratez votre corps avec la force de la montagne."
+    ],
+    "palette": [
+      {
+        "name": "Bleu Pur",
+        "hex": "#3B82F6"
+      },
+      {
+        "name": "Gris Roche",
+        "hex": "#A8A49A"
+      },
+      {
+        "name": "Blanc Plâtre",
+        "hex": "#FAFAF8"
+      },
+      {
+        "name": "Nuit Souss",
+        "hex": "#0A0907"
+      }
+    ],
+    "tone": "Pur, rafraîchissant et minimaliste",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/eau-souss/poster.jpg",
+  "labelImageUrl": "/data/mockCases/eau-souss/label.jpg",
+  "socialScript": {
+    "opening": "Plan large sur un torrent de montagne d'eau cristalline jaillissant des roches enneigées.",
+    "gestures": [
+      "Remplir un verre d'eau fraîche",
+      "Boire avec satisfaction",
+      "Regarder le sommet enneigé"
+    ],
+    "voiceover": "Née au cœur des sommets de l'Atlas, filtrée par la roche sacrée. Pureté absolue.",
+    "hashtags": [
+      "#EauDeSource",
+      "#AtlasWater",
+      "#PureteMaroc",
+      "#SoussMassa"
+    ]
+  }
+}

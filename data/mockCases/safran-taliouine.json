@@ -1,0 +1,56 @@
+{
+  "id": "safran-taliouine",
+  "sector": "épicerie fine",
+  "keywords": [
+    "safran",
+    "épice",
+    "taliouine",
+    "luxe",
+    "rouge"
+  ],
+  "positioning": "premium",
+  "brandDNA": {
+    "slogans": [
+      "L'or rouge de Taliouine.",
+      "L'épice la plus précieuse du monde, cultivée sous le soleil de l'Anti-Atlas.",
+      "Une signature gustative rare."
+    ],
+    "palette": [
+      {
+        "name": "Safran Pur",
+        "hex": "#D4A017"
+      },
+      {
+        "name": "Terracotta Chaud",
+        "hex": "#C1440E"
+      },
+      {
+        "name": "Noir Charbon",
+        "hex": "#141210"
+      },
+      {
+        "name": "Plâtre Blanc",
+        "hex": "#FAFAF8"
+      }
+    ],
+    "tone": "Luxueux, rare et gastronomique",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "/data/mockCases/safran-taliouine/poster.jpg",
+  "labelImageUrl": "/data/mockCases/safran-taliouine/label.jpg",
+  "socialScript": {
+    "opening": "Macro sur les pistils de safran rouge vif déposés délicatement sur du marbre.",
+    "gestures": [
+      "Tenir un pistil entre deux doigts",
+      "Saupoudrer sur un plat fumant",
+      "Humer le parfum"
+    ],
+    "voiceover": "Taliouine, terre du safran le plus pur au monde. Sublimez vos sens.",
+    "hashtags": [
+      "#SafranTaliouine",
+      "#OrRouge",
+      "#GastronomieMarocaine",
+      "#AntiAtlas"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "tapis-tazenakht",
+  "sector": "artisanat",
+  "keywords": [
+    "tapis",
+    "laine",
+    "tazenakht",
+    "design",
+    "art"
+  ],
+  "positioning": "premium",
+  "brandDNA": {
+    "slogans": [
+      "Une toile berbère tissée de symboles.",
+      "Le tapis de Tazenakht : l'art contemporain né dans le désert.",
+      "Chaque fil est une histoire."
+    ],
+    "palette": [
+      {
+        "name": "Orange Tazenakht",
+        "hex": "#FF6B1A"
+      },
+      {
+        "name": "Bleu Indigo",
+        "hex": "#3B82F6"
+      },
+      {
+        "name": "Jaune Saffran",
+        "hex": "#D4A017"
+      },
+      {
+        "name": "Laine Naturelle",
+        "hex": "#FAFAF8"
+      }
+    ],
+    "tone": "Artistique, haut de gamme et poétique",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "/data/mockCases/tapis-tazenakht/poster.jpg",
+  "labelImageUrl": "/data/mockCases/tapis-tazenakht/label.jpg",
+  "socialScript": {
+    "opening": "Plan large sur un métier à tisser traditionnel baigné de lumière naturelle.",
+    "gestures": [
+      "Passer les doigts sur la laine épaisse",
+      "Nouer un fil avec précision",
+      "Dérouler le tapis fini"
+    ],
+    "voiceover": "Nos tisseuses écrivent des poèmes de laine. Tazenakht, l'art dans votre maison.",
+    "hashtags": [
+      "#TapisBerbere",
+      "#TazenakhtRug",
+      "#ArtMarocain",
+      "#InteriorDesign",
+      "#LainePure"
+    ]
+  }
+}

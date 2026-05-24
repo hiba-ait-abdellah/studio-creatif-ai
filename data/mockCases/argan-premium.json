@@ -1,0 +1,29 @@
+{
+  "id": "argan-premium",
+  "sector": "cosmétique",
+  "keywords": ["argan", "huile", "bio", "cosmétique", "taroudant"],
+  "positioning": "premium",
+  "brandDNA": {
+    "slogans": [
+      "L'or liquide du Souss.",
+      "Pure. Précieuse. Marocaine.",
+      "Taroudant dans chaque goutte."
+    ],
+    "palette": [
+      { "name": "Or Souss", "hex": "#D4A017" },
+      { "name": "Nuit Atlas", "hex": "#1A1410" },
+      { "name": "Sable Sahara", "hex": "#E8D5B0" },
+      { "name": "Orange Terroir", "hex": "#F97316" }
+    ],
+    "tone": "Élégant et ancré dans le terroir",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "/data/mockCases/argan-premium/poster.jpg",
+  "labelImageUrl": "/data/mockCases/argan-premium/label.jpg",
+  "socialScript": {
+    "opening": "Gros plan sur une goutte d'huile dorée tombant sur la peau.",
+    "gestures": ["Verser lentement l'huile", "Masser la peau en cercles", "Sourire caméra"],
+    "voiceover": "Mn Taroudant, l'argan li kayen f qlbek...",
+    "hashtags": ["#ArganeMaroc", "#SoussMassa", "#BioMaroc", "#TaroudantGold", "#HuileArgan"]
+  }
+}
