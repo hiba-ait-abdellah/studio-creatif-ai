@@ -1,0 +1,82 @@
+{
+  "id": "terraverde-q843",
+  "brandName": "Terraverde",
+  "tagline": "Nourriture pure",
+  "moodWords": [
+    "pur",
+    "frais",
+    "sain",
+    "innovant",
+    "naturel"
+  ],
+  "sector": "agriculture",
+  "keywords": [],
+  "positioning": "ferme-innovante",
+  "brandDNA": {
+    "slogans": [
+      "Légumes frais",
+      "Cultivés avec soin",
+      "Sans pesticides",
+      "Pour une vie saine",
+      "Ferme innovante"
+    ],
+    "palette": [
+      {
+        "name": "Terre verte",
+        "hex": "#3E8E41",
+        "role": "primaire"
+      },
+      {
+        "name": "Eau pure",
+        "hex": "#4567B7",
+        "role": "secondaire"
+      },
+      {
+        "name": "Soleil chaud",
+        "hex": "#F2C464",
+        "role": "accent"
+      },
+      {
+        "name": "Pierre naturelle",
+        "hex": "#969696",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Innovante et respectueuse de la nature",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Dans un paysage verdoyant, les légumes poussent sous le soleil marocain. Une ferme moderne et innovante se dévoile.",
+    "gestures": [
+      "cueillir un légume",
+      "le sentir",
+      "le goûter"
+    ],
+    "voiceover": "Wach, ces légumes sont cultivés avec amour, zwin et respect pour la terre, dyal notre terre, bghit kayen une vie saine",
+    "hashtags": [
+      "#FermeInnovante",
+      "#LégumesBio",
+      "#Hydroponie",
+      "#Maroc",
+      "#NourritureSaine",
+      "#InnovationAgricole",
+      "#Durabilité",
+      "#AgricultureDeDemain"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

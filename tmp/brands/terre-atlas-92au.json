@@ -1,0 +1,82 @@
+{
+  "id": "terre-atlas-92au",
+  "brandName": "Terre Atlas",
+  "tagline": "Pureté du terroir",
+  "moodWords": [
+    "Authentique",
+    "Naturel",
+    "Pur",
+    "Terroir",
+    "Marocain"
+  ],
+  "sector": "agriculture",
+  "keywords": [],
+  "positioning": "terroir-marocain",
+  "brandDNA": {
+    "slogans": [
+      "Nature en soi",
+      "Terre et vie",
+      "Pureté naturelle",
+      "Valeur du terroir",
+      "Saveur de Maroc"
+    ],
+    "palette": [
+      {
+        "name": "Sable doré",
+        "hex": "#F5F5DC",
+        "role": "primaire"
+      },
+      {
+        "name": "Olivier vert",
+        "hex": "#3E8E41",
+        "role": "secondaire"
+      },
+      {
+        "name": "Argan rouge",
+        "hex": "#FFC080",
+        "role": "accent"
+      },
+      {
+        "name": "Neige de l'Atlas",
+        "hex": "#FFFFFF",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Respectueuse de la nature et authentique",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Sous le soleil doré du Maroc, les champs d'argan s'étendent à perte de vue. Le vent caresse les feuilles des oliviers.",
+    "gestures": [
+      "cueillir un fruit",
+      "toucher la terre",
+      "regarder le ciel"
+    ],
+    "voiceover": "Wach l'odeur de la terre, zwin les saveurs de notre terroir, dyal notre amour pour la nature",
+    "hashtags": [
+      "#TerroirMarocain",
+      "#ProduitsBio",
+      "#HuileDArgan",
+      "#PlantesAromatiques",
+      "#CulturesDurables",
+      "#MarocPremium",
+      "#NaturePure",
+      "#Authenticite"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

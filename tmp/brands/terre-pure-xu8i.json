@@ -1,0 +1,82 @@
+{
+  "id": "terre-pure-xu8i",
+  "brandName": "Terre Pure",
+  "tagline": "Saveur de vie",
+  "moodWords": [
+    "authentique",
+    "rural",
+    "sain",
+    "vivant",
+    "coloré"
+  ],
+  "sector": "agriculture",
+  "keywords": [],
+  "positioning": "produit-local",
+  "brandDNA": {
+    "slogans": [
+      "Frais du jour",
+      "Cultivé avec amour",
+      "Nature en partage",
+      "Goût local",
+      "Saison par saison"
+    ],
+    "palette": [
+      {
+        "name": "Terre Chaude",
+        "hex": "#964B00",
+        "role": "primaire"
+      },
+      {
+        "name": "Jardin Secret",
+        "hex": "#8BC34A",
+        "role": "secondaire"
+      },
+      {
+        "name": "Soleil Couchant",
+        "hex": "#FFC107",
+        "role": "accent"
+      },
+      {
+        "name": "Pierre Blanche",
+        "hex": "#F7F7F7",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Respirer la beauté naturelle",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Sous le soleil de Chtouka, les champs s'éveillent. La terre se réveille, les fruits et légumes biologiques mûrissent",
+    "gestures": [
+      "cueillir les fruits",
+      "toucher la terre",
+      "humecter les lèvres"
+    ],
+    "voiceover": "Wach, le goût de la terre, zwin et frais, dyal notre région, bghit kayen l'amour dans chaque fruit",
+    "hashtags": [
+      "#FruitsLocaux",
+      "#LégumesBiologiques",
+      "#ChtoukaEnVogue",
+      "#SaveurDeVie",
+      "#TerrePure",
+      "#CultivéAvecAmour",
+      "#NatureEnPartage",
+      "#SaisonParSaison"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

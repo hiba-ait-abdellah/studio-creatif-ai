@@ -1,0 +1,82 @@
+{
+  "id": "terre-pure-teoy",
+  "brandName": "Terre Pure",
+  "tagline": "Fruits de rêve",
+  "moodWords": [
+    "Naturel",
+    "Pur",
+    "Frais",
+    "Sain",
+    "Doux"
+  ],
+  "sector": "agriculture",
+  "keywords": [],
+  "positioning": "qualite-premium",
+  "brandDNA": {
+    "slogans": [
+      "Saveurs vivantes",
+      "Nature en soi",
+      "Fruits parfaits",
+      "Légumes purs",
+      "Qualité pure"
+    ],
+    "palette": [
+      {
+        "name": "Aube dorée",
+        "hex": "#F7DC6F",
+        "role": "primaire"
+      },
+      {
+        "name": "Feuille verte",
+        "hex": "#3E8E41",
+        "role": "secondaire"
+      },
+      {
+        "name": "Terre riche",
+        "hex": "#8B4513",
+        "role": "accent"
+      },
+      {
+        "name": "Eau claire",
+        "hex": "#456778",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Qualité qui nous élève",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Sous le soleil de Chtouka, les champs s'éveillent, les fruits mûrissent",
+    "gestures": [
+      "cueillir un fruit",
+      "le sentir",
+      "le goûter"
+    ],
+    "voiceover": "Wach, les fruits biologiques de Terre Pure, c'est zwin le goût de la nature, dyal les mains des agriculteurs locaux, bghit kayen une qualité exceptionnelle",
+    "hashtags": [
+      "#FruitsBiologiques",
+      "#QualitePremium",
+      "#Chtouka",
+      "#Naturelle",
+      "#Saine",
+      "#Frais",
+      "#LuxeDiscret",
+      "#TerrePure"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

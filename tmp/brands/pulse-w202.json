@@ -1,0 +1,82 @@
+{
+  "id": "pulse-w202",
+  "brandName": "Pulse",
+  "tagline": "Énergie Pure",
+  "moodWords": [
+    "Énergie",
+    "Puissance",
+    "Vitesse",
+    "Précision",
+    "Luxe"
+  ],
+  "sector": "boisson",
+  "keywords": [],
+  "positioning": "gaming-fuel",
+  "brandDNA": {
+    "slogans": [
+      "Fuel Ton Jeu",
+      "Énergie Sans Limites",
+      "Pousse Tes Limites",
+      "Ton Énergie",
+      "Joue Fort"
+    ],
+    "palette": [
+      {
+        "name": "Aube Éclatante",
+        "hex": "#FFC107",
+        "role": "primaire"
+      },
+      {
+        "name": "Nuit Étoilée",
+        "hex": "#2F4F7F",
+        "role": "secondaire"
+      },
+      {
+        "name": "Feu Intérieur",
+        "hex": "#E74C3C",
+        "role": "accent"
+      },
+      {
+        "name": "Neige Pure",
+        "hex": "#FFFFFF",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'énergie qui pulse en toi",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "La nuit tombe, les écrans s'allument, les jeux commencent. Le monde s'arrête, seul le jeu compte.",
+    "gestures": [
+      "Le poing levé",
+      "Le doigt sur la souris",
+      "Les yeux sur l'écran"
+    ],
+    "voiceover": "Wach, le jeu est notre vie, zwin notre énergie, dyal notre passion, bghit gagner, kayen le succès",
+    "hashtags": [
+      "#GamingFuel",
+      "#ÉnergiePure",
+      "#JeuVideo",
+      "#SportElectronique",
+      "#LuxeGaming",
+      "#ÉquipeDeChoc",
+      "#JeuxEnLigne",
+      "#Esport"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

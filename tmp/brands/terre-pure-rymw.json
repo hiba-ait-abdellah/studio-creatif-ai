@@ -1,0 +1,82 @@
+{
+  "id": "terre-pure-rymw",
+  "brandName": "Terre Pure",
+  "tagline": "Fruits de terre",
+  "moodWords": [
+    "naturel",
+    "sain",
+    "local",
+    "fraîcheur",
+    "terroir"
+  ],
+  "sector": "agriculture",
+  "keywords": [],
+  "positioning": "terroir-local",
+  "brandDNA": {
+    "slogans": [
+      "Frais de la terre",
+      "Légumes de saison",
+      "Fruits locaux",
+      "Bio et pur",
+      "Terroir en bouquet"
+    ],
+    "palette": [
+      {
+        "name": "Terre Chaude",
+        "hex": "#964B00",
+        "role": "primaire"
+      },
+      {
+        "name": "Feuille Émeraude",
+        "hex": "#008000",
+        "role": "secondaire"
+      },
+      {
+        "name": "Soleil Doré",
+        "hex": "#F7DC6F",
+        "role": "accent"
+      },
+      {
+        "name": "Pierre Grise",
+        "hex": "#666666",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Respirer la pureté de la nature",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "La lumière dorée du soleil couchant sur les champs de Chtouka, les parfums des fruits et légumes frais",
+    "gestures": [
+      "cueillir un fruit",
+      "le sentir",
+      "le goûter"
+    ],
+    "voiceover": "Wach dyal kayen, les fruits de notre terre, bghit nakolhom avec amour, zwin et frais",
+    "hashtags": [
+      "#FruitsLocaux",
+      "#LégumesBio",
+      "#TerroirChtouka",
+      "#NourritureSaine",
+      "#ProduitsFrais",
+      "#AgricultureLocale",
+      "#BienManger",
+      "#PuretéNaturelle"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

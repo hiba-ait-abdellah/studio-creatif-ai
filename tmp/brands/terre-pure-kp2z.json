@@ -1,0 +1,82 @@
+{
+  "id": "terre-pure-kp2z",
+  "brandName": "Terre Pure",
+  "tagline": "Fruits de la terre",
+  "moodWords": [
+    "authentique",
+    "naturel",
+    "sain",
+    "frais",
+    "local"
+  ],
+  "sector": "agriculture",
+  "keywords": [],
+  "positioning": "produit-local",
+  "brandDNA": {
+    "slogans": [
+      "Légumes frais",
+      "Fruits sains",
+      "Terre pure",
+      "Naturellement bon",
+      "Saveur locale"
+    ],
+    "palette": [
+      {
+        "name": "Terre brune",
+        "hex": "#964B00",
+        "role": "primaire"
+      },
+      {
+        "name": "Feuille verte",
+        "hex": "#34C759",
+        "role": "secondaire"
+      },
+      {
+        "name": "Soleil doré",
+        "hex": "#F7DC6F",
+        "role": "accent"
+      },
+      {
+        "name": "Eau claire",
+        "hex": "#87CEEB",
+        "role": "neutre"
+      }
+    ],
+    "tone": "La marque est authentique et naturelle",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "La caméra se déplace lentement sur les champs de Chtouka, capturant la beauté de la nature. Les fruits et légumes biologiques sont présentés de manière poétique.",
+    "gestures": [
+      "cueillir un fruit",
+      "toucher la terre",
+      "regarder le soleil"
+    ],
+    "voiceover": "Wach, les fruits de la terre sont vraiment délicieux, zwin et frais, dyal notre terre, bghit les partager avec vous, kayen dans chaque bouchée",
+    "hashtags": [
+      "#FruitsLocaux",
+      "#LégumesBiologiques",
+      "#TerrePure",
+      "#NaturellementBon",
+      "#SaveurLocale",
+      "#Chtouka",
+      "#ProduitLocal",
+      "#BienManger"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

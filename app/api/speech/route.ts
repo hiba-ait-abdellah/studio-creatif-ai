@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { groq } from "../../../lib/groq";
+import Groq from "groq-sdk";
+
+const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
-    const file = formData.get("file") as File;
+
+    // Step1Brief.tsx sends field named "audio", handle both "audio" and "file"
+    const file = (formData.get("audio") || formData.get("file")) as File | null;
 
     if (!file) {
       return NextResponse.json(
@@ -13,22 +17,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!groq) {
-      console.log("Groq SDK is not configured. Returning mock speech transcript.");
-      // Artificial delay to simulate Whisper STT delay
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      
+    if (!process.env.GROQ_API_KEY || process.env.GROQ_API_KEY === "your_groq_api_key_here") {
+      // No API key — return mock
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       return NextResponse.json({
         text: "Je veux créer une marque d'huile d'argan bio premium haut de gamme à Taroudant.",
       });
     }
 
-    // Convert file to buffer and pass it to Groq transcription API
     const buffer = Buffer.from(await file.arrayBuffer());
-    // Create a temporary file object or stream since Groq SDK expects a file stream
-    // Note: We can write the buffer to a file or pass it as a file object
-    // Below shows the standard Groq Whisper integration:
-    const fileForGroq = new File([buffer], file.name || "audio.wav", { type: file.type });
+    const fileForGroq = new File([buffer], "audio.webm", { type: file.type || "audio/webm" });
 
     const transcription = await groq.audio.transcriptions.create({
       file: fileForGroq,
@@ -38,11 +36,13 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json({ text: transcription.text });
+
   } catch (error: any) {
     console.error("Speech transcription failed:", error);
+    // Fallback so UI doesn't break
     return NextResponse.json({
-      text: "Je souhaite lancer un miel de thym biologique produit de manière artisanale à Ida Outanane.",
-      warning: "STT a échoué. Retour au texte simulé.",
+      text: "",
+      error: "Transcription échouée. Réessayez.",
     });
   }
 }

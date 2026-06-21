@@ -1,66 +1,199 @@
-import { NextRequest, NextResponse } from "next/server";
-import { groq } from "../../../lib/groq";
-import { replicate } from "../../../lib/replicate";
-import { findMatchingMockCase } from "../../../lib/mockData";
 
-export async function POST(request: NextRequest) {
+
+import { NextRequest, NextResponse } from 'next/server'
+import { generateBrandDNA } from '@/lib/groq'
+import { findMatchingMockCase } from '@/lib/mockData'
+import { replicate } from '@/lib/replicate'
+
+export async function POST(req: NextRequest) {
+  let body: { brief?: string; positioning?: string; sector?: string; keywords?: string[] } = {}
+
   try {
-    const body = await request.json();
-    const { sector, keywords = [], positioning, brief = "" } = body;
+    body = await req.json()
+    const { brief, positioning, sector, keywords } = body
 
-    if (!sector) {
-      return NextResponse.json(
-        { error: "Le secteur d'activité est requis." },
-        { status: 400 }
-      );
+    if (!brief || !positioning) {
+      return NextResponse.json({ error: 'Brief and positioning required' }, { status: 400 })
     }
 
-    // Heuristics: Check if we have API keys configured. If not, use mock fallbacks.
-    const hasGroq = !!groq;
-    const hasReplicate = !!replicate;
+    const timeoutMs = parseInt(process.env.API_TIMEOUT_MS || '12000')
 
-    if (!hasGroq || !hasReplicate) {
-      console.log("API keys missing or default, using matching mock case data.");
-      const mockCase = findMatchingMockCase(sector, keywords, positioning);
-      
-      // Artificial delay to simulate processing and show loading states in UI
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      
-      return NextResponse.json(mockCase);
-    }
+    const timeoutPromise = new Promise<null>((resolve) =>
+      setTimeout(() => resolve(null), timeoutMs)
+    )
 
-    // If API keys are available, we would run the Groq + Replicate pipelines:
-    // 1. Send system prompt and brief to Groq to generate brandDNA and socialScript JSON.
-    // 2. Pass generated product description to Replicate (e.g. SDXL) to generate visual assets.
-    // 3. Construct and return final brand object.
-    
-    // For now, we stub the actual pipeline call with a structured placeholder or prompt builder, 
-    // ensuring we fall back to a mock case if the API call fails.
-    try {
-      // Stubbing Groq completion logic:
-      const prompt = `Génère une marque marocaine de type '${positioning}' dans le secteur '${sector}'. Mots-clés: ${keywords.join(", ")}. Brief: ${brief}`;
-      
-      console.log("Calling Groq API with prompt:", prompt);
-      
-      // Let's retrieve a baseline mock case and customize it using API data if needed
-      const mockCase = findMatchingMockCase(sector, keywords, positioning);
+    // Run Groq generation
+    const apiPromise = generateBrandDNA(brief, positioning)
+    const result = await Promise.race([apiPromise, timeoutPromise])
+
+    // Timeout → fallback to mock data
+    if (!result) {
+      console.log('⚠️ Timeout - using mock data fallback')
+      const kw = keywords?.length ? keywords : brief.toLowerCase().split(' ')
+      const mockCase = findMatchingMockCase(sector || '', kw, positioning)
       return NextResponse.json({
-        ...mockCase,
-        id: `${mockCase.id}-${Math.random().toString(36).substring(2, 6)}`,
-        sector,
-        positioning,
-        keywords,
-      });
-    } catch (apiError: any) {
-      console.error("API calls failed, falling back to mock case:", apiError);
-      const mockCase = findMatchingMockCase(sector, keywords, positioning);
-      return NextResponse.json(mockCase);
+        id: mockCase.id,
+        brandName: mockCase.id.replace(/-/g, ' '),
+        tagline: mockCase.brandDNA.tone,
+        moodWords: [],
+        brandDNA: mockCase.brandDNA,
+        posterImageUrl: mockCase.posterImageUrl,
+        labelImageUrl: mockCase.labelImageUrl,
+        socialScript: mockCase.socialScript,
+        isFallback: true
+      })
     }
-  } catch (error: any) {
-    console.error("Error in generate route:", error);
-    return NextResponse.json(
-      { error: "Une erreur est survenue lors de la génération." },
-      { status: 500 }
-    );
+
+    // ✅ Groq succeeded - now generate images
+    let posterImageUrl = getPosterPlaceholder(positioning)
+    let labelImageUrl = getLabelPlaceholder(positioning)
+
+    // Try to generate real images with Replicate (if configured)
+    if (replicate) {
+      try {
+        console.log('🎨 Generating images with Replicate...')
+        
+        const imagePromises = Promise.all([
+          // Poster
+          replicate.run(
+            "bytedance/sdxl-lightning-4step:5f24084160c9089501c1b3545d9be3c27883ae2239b6f412990e82d4a6210f8f",
+            {
+              input: {
+                prompt: `Professional product advertisement poster for ${brief}, ${positioning} positioning, Moroccan aesthetic, high quality commercial photography, clean layout, elegant design, product showcase, premium look`,
+                width: 1024,
+                height: 1024,
+                num_inference_steps: 4,
+              },
+            }
+          ),
+          // Label
+          replicate.run(
+            "bytedance/sdxl-lightning-4step:5f24084160c9089501c1b3545d9be3c27883ae2239b6f412990e82d4a6210f8f",
+            {
+              input: {
+                prompt: `Product label design for ${brief}, ${positioning} style, minimalist, elegant, Moroccan patterns, circular label, white background, high resolution, clean typography, professional`,
+                width: 1024,
+                height: 1024,
+                num_inference_steps: 4,
+              },
+            }
+          ),
+        ])
+
+        // Give Replicate 8 seconds max, then use placeholders
+        const imageTimeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000))
+        const imageResult = await Promise.race([imagePromises, imageTimeout])
+
+        if (imageResult) {
+          const [posterOutput, labelOutput] = imageResult as [string[], string[]]
+          posterImageUrl = posterOutput[0]
+          labelImageUrl = labelOutput[0]
+          console.log('✅ Real images generated')
+        } else {
+          console.log('⏱️ Image generation timeout - using placeholders')
+        }
+      } catch (imageError) {
+        console.log('⚠️ Image generation failed - using placeholders:', imageError)
+      }
+    } else {
+      console.log('ℹ️ Replicate not configured - using placeholder images')
+    }
+    // const brandId = `${body.brief?.split(' ')[0]?.toLowerCase() || 'brand'}-${Date.now().toString(36).slice(-6)}`;
+
+
+    let cleanBrandName = (result.brandName || brief.split(' ').slice(0, 2).join(' ')).trim();
+    cleanBrandName = cleanBrandName.replace(/^[“"']+|[”"']+$|/g, '').trim();
+
+    // 2. Create the ID from the CLEAN brandName.
+    const brandId = `${cleanBrandName.toLowerCase().replace(/\s+/g, '-')}-${Date.now().toString(36).slice(-4)}`;
+
+
+
+    // ✅ Return complete brand data
+    return NextResponse.json({
+      id: brandId,
+  // id: result.brandName?.toLowerCase().replace(/\s+/g, '-') || 'generated',
+  // brandName: result.brandName || brief.split(' ').slice(0, 2).join(' '),
+      brandName: cleanBrandName,
+  tagline: result.tagline || result.tone || '',
+  moodWords: result.moodWords || [],
+  sector: sector || '',
+
+
+
+
+  keywords: keywords || [],
+  positioning,
+
+  brandDNA: {
+    slogans: result.slogans || [],
+    
+    palette: result.palette || [],
+    tone: result.tone || '',
+    modelType: result.modelType || 'bottle',
+  },
+
+  posterImageUrl,
+  labelImageUrl,
+
+  socialScript: {
+    opening: result.socialScript?.opening || '',
+    gestures: result.socialScript?.gestures || [],
+    voiceover: result.socialScript?.voiceover || '',
+    hashtags: result.socialScript?.hashtags || [],
+    soundtrack: result.socialScript?.soundtrack || {
+      trackName: "Original Score",
+      description: "Atmospheric texture",
+      tempo: "60 BPM",
+      texture: "Organic",
+      instruments: []
+    },
+    cinematography: result.socialScript?.cinematography || {
+      colorGrade: "Cinematic",
+      lens: "35mm",
+      lighting: "Natural"
+    }
+  },
+
+  isFallback: false
+})
+
+  } catch (error) {
+    console.error('❌ Generate API error:', error)
+    const kw = (body.brief || '').toLowerCase().split(' ')
+    const mockCase = findMatchingMockCase(body.sector || '', kw, body.positioning || null)
+    return NextResponse.json({
+      id: mockCase.id,
+      brandName: mockCase.id.replace(/-/g, ' '),
+      tagline: mockCase.brandDNA.tone,
+      moodWords: [],
+      brandDNA: mockCase.brandDNA,
+      posterImageUrl: mockCase.posterImageUrl,
+      labelImageUrl: mockCase.labelImageUrl,
+      socialScript: mockCase.socialScript,
+      isFallback: true
+    })
   }
+}
+
+function getPosterPlaceholder(positioning: string): string {
+  const seeds: Record<string, number> = { 
+    premium: 10, 
+    naturel: 20, 
+    jeune: 30, 
+    authentic: 40, 
+    'eco-chic': 50 
+  }
+  return `https://picsum.photos/seed/${seeds[positioning] ?? 1}/800/800`
+}
+
+function getLabelPlaceholder(positioning: string): string {
+  const seeds: Record<string, number> = { 
+    premium: 40, 
+    naturel: 50, 
+    jeune: 60, 
+    authentic: 70, 
+    'eco-chic': 80 
+  }
+  return `https://picsum.photos/seed/${seeds[positioning] ?? 70}/512/512`
 }

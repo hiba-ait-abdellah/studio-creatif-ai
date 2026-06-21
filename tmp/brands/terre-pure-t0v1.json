@@ -1,0 +1,82 @@
+{
+  "id": "terre-pure-t0v1",
+  "brandName": "Terre Pure",
+  "tagline": "Fruits de rêve",
+  "moodWords": [
+    "naturel",
+    "frais",
+    "local",
+    "sain",
+    "délicieux"
+  ],
+  "sector": "agriculture",
+  "keywords": [],
+  "positioning": "produit-local",
+  "brandDNA": {
+    "slogans": [
+      "Fraîcheur locale",
+      "Saveur nature",
+      "Cultivé avec amour",
+      "Qualité garantie",
+      "Délicieux et frais"
+    ],
+    "palette": [
+      {
+        "name": "Terre verte",
+        "hex": "#3E8E41",
+        "role": "primaire"
+      },
+      {
+        "name": "Soleil doré",
+        "hex": "#F7DC6F",
+        "role": "secondaire"
+      },
+      {
+        "name": "Fleur de vie",
+        "hex": "#8BC34A",
+        "role": "accent"
+      },
+      {
+        "name": "Pierre nue",
+        "hex": "#959595",
+        "role": "neutre"
+      }
+    ],
+    "tone": "La marque respire l'authenticité rurale",
+    "modelType": "jar"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Sous le soleil de Chtouka, les champs s'étendent à perte de vue, embaumant l'air de senteurs fraîches et naturelles.",
+    "gestures": [
+      "cueillir un fruit",
+      "humecter les lèvres",
+      "fermer les yeux"
+    ],
+    "voiceover": "Wach, les fruits de Terre Pure sont zwin et cultivés dyal notre terre, bghit que vous les dégustiez avec joie, kayen dans chaque bouchée",
+    "hashtags": [
+      "#FruitsLocaux",
+      "#TerrePure",
+      "#ChtoukaBio",
+      "#AlimentationSaine",
+      "#NaturelEtFrais",
+      "#QualiteGarantie",
+      "#AuthenticiteRurale",
+      "#SaveurDeLaVie"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}
