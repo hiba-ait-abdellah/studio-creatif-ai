@@ -4,6 +4,7 @@ import { useStudioStore } from "../store/useStudioStore";
 import TimerBar from "../components/TimerBar";
 import StepProgress from "../components/StepProgress";
 import ThemeToggle from "../components/ThemeToggle";
+import InteractiveGuide from "../components/InteractiveGuide";
 
 // Steps imports
 import Step1Brief from "../components/steps/Step1Brief";
@@ -14,7 +15,7 @@ import Step5SocialScript from "../components/steps/Step5SocialScript";
 import Step6Export from "../components/steps/Step6Export";
 
 export default function Home() {
-  const { currentStep } = useStudioStore();
+  const { currentStep, isGuideEnabled, setGuideEnabled, hasStarted } = useStudioStore();
 
   const renderActiveStep = () => {
     switch (currentStep) {
@@ -38,30 +39,51 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Timer Bar */}
-      <TimerBar />
+      {hasStarted && <TimerBar />}
 
       {/* Header */}
-      <header className="border-b border-border-subtle py-4 px-6 bg-bg-surface/50 backdrop-blur-sm sticky top-0 z-10 flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <h1 className="text-xl font-display font-bold tracking-tight text-text-primary">
-            Studio Créatif <span className="text-primary-500 text-sm font-sans font-normal ml-1">v1.0</span>
-          </h1>
-        </div>
-        <div className="flex items-center gap-6">
-          <StepProgress />
-          <ThemeToggle />
-        </div>
-      </header>
+      {hasStarted && (
+        <header className="border-b border-border-subtle py-4 px-6 bg-bg-surface/50 backdrop-blur-sm sticky top-0 z-10 flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <h1 className="text-xl font-display font-bold tracking-tight text-text-primary">
+              Studio Créatif <span className="text-primary-500 text-sm font-sans font-normal ml-1">v1.0</span>
+            </h1>
+          </div>
+          <div className="flex items-center gap-4">
+            <StepProgress />
+            
+            <button
+              onClick={() => setGuideEnabled(!isGuideEnabled)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all border shadow-sm"
+              style={{
+                borderColor: isGuideEnabled ? "var(--brand)" : "var(--border-default)",
+                background: isGuideEnabled ? "var(--brand-subtle)" : "var(--bg-surface)",
+                color: isGuideEnabled ? "var(--brand)" : "var(--text-secondary)",
+              }}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${isGuideEnabled ? "bg-brand animate-pulse" : "bg-text-tertiary"}`} />
+              {isGuideEnabled ? "Guide activé" : "Utiliser le Guide"}
+            </button>
+
+            <ThemeToggle />
+          </div>
+        </header>
+      )}
 
       {/* Main Wizard Content */}
-      <main className="flex-1 flex flex-col justify-center items-center px-4 py-8 max-w-5xl w-full mx-auto">
+      <main className={hasStarted ? "flex-1 flex flex-col justify-center items-center px-4 py-8 max-w-5xl w-full mx-auto" : "flex-1 flex flex-col w-full"}>
         {renderActiveStep()}
       </main>
 
+      {/* Interactive Guide Overlay */}
+      <InteractiveGuide />
+
       {/* Footer */}
-      <footer className="border-t border-border-subtle py-4 px-6 text-center text-xs text-text-tertiary">
-        Studio Créatif — Souss-Massa AI Brand Generator &copy; {new Date().getFullYear()}
-      </footer>
+      {hasStarted && (
+        <footer className="border-t border-border-subtle py-4 px-6 text-center text-xs text-text-tertiary">
+          Studio Créatif — Souss-Massa AI Brand Generator &copy; {new Date().getFullYear()}
+        </footer>
+      )}
     </div>
   );
 }

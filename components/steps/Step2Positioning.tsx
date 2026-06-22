@@ -155,7 +155,7 @@ export default function Step2Positioning() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div id="positioning-options-container" className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {options.map((opt, idx) => (
           <motion.div
             key={opt.id}
@@ -187,6 +187,7 @@ export default function Step2Positioning() {
       
       <div className="text-center mt-6">
         <button 
+          id="positioning-back-btn"
           onClick={prevStep} 
           className="px-6 py-2 rounded-full text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >

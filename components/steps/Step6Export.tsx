@@ -1633,6 +1633,7 @@ export default function Step6Export() {
 
           {/* QR Card */}
           <motion.div
+            id="qr-code-container"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
@@ -1674,6 +1675,7 @@ export default function Step6Export() {
             transition={{ delay: 0.5 }}
           >
             <motion.button
+              id="download-pdf-btn"
               onClick={handleDownloadPDF}
               disabled={isExporting}
               className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold"
@@ -1698,7 +1700,7 @@ export default function Step6Export() {
               style={{ border: "1.5px solid var(--border-default)", color: "var(--text-secondary)" }}>
               <ArrowLeft size={14} /> Retour
             </button>
-            <button onClick={resetAll}
+            <button id="reset-all-btn" onClick={resetAll}
               className="flex items-center gap-2 px-5 py-3.5 rounded-full text-sm"
               style={{ border: "1.5px solid var(--border-default)", color: "var(--text-secondary)" }}>
               <RotateCcw size={14} /> Nouvelle marque
@@ -1712,6 +1714,7 @@ export default function Step6Export() {
 
         {/* RIGHT — Cinematic Phone */}
         <motion.div
+          id="floating-phone-container"
           className="flex justify-center items-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
