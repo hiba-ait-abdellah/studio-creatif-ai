@@ -253,11 +253,11 @@ function PhoneMockup({ scenes, activeScene, brandName, accentColor, isPlaying }:
 }
 
 // ─── Panel Card ───────────────────────────────────────────────────────────────
-function PanelCard({ children, delay = 0, accent = "var(--brand)", className = "" }: {
-  children: React.ReactNode; delay?: number; accent?: string; className?: string;
+function PanelCard({ children, delay = 0, accent = "var(--brand)", className = "", id }: {
+  children: React.ReactNode; delay?: number; accent?: string; className?: string; id?: string;
 }) {
   return (
-    <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}
+    <motion.div id={id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}
       transition={{ delay, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={`rounded-2xl p-4 relative overflow-hidden ${className}`}
       style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-subtle)" }}>
@@ -357,7 +357,7 @@ export default function Step5SocialScript() {
       <div className="flex flex-col lg:flex-row gap-8 items-start">
 
         {/* Phone */}
-        <div className="flex flex-col items-center gap-5 flex-shrink-0 mx-auto lg:mx-0">
+        <div id="phone-mockup-container" className="flex flex-col items-center gap-5 flex-shrink-0 mx-auto lg:mx-0">
           <PhoneMockup scenes={scenes} activeScene={activeScene} brandName={brandName} accentColor={accentColor} isPlaying={isPlaying} />
           <div className="flex items-center gap-3">
             {scenes.map((s, idx) => (
@@ -428,7 +428,7 @@ export default function Step5SocialScript() {
           )}
 
           {/* ── VOICEOVER PANEL WITH AUDIO BUTTON ── */}
-          <PanelCard delay={0.14} accent={accentColor}>
+          <PanelCard id="voiceover-container" delay={0.14} accent={accentColor}>
             <div className="flex items-center justify-between mb-3">
               <PanelLabel icon="🎙️" label="Voix Off — Script" color={accentColor} />
               <VoiceoverButton text={fullVoiceoverText} accentColor={accentColor} />
@@ -445,7 +445,7 @@ export default function Step5SocialScript() {
           </PanelCard>
 
           {/* Soundtrack */}
-          <PanelCard delay={0.16} accent={accentColor}>
+          <PanelCard id="soundtrack-container" delay={0.16} accent={accentColor}>
             <PanelLabel icon="🎵" label="Identité Sonore" color={accentColor} />
             <div className="flex items-center justify-between">
               <div>
@@ -465,7 +465,7 @@ export default function Step5SocialScript() {
           </PanelCard>
 
           {/* Hashtags */}
-          <PanelCard delay={0.2} accent={accentColor2}>
+          <PanelCard id="trends-container" delay={0.2} accent={accentColor2}>
             <PanelLabel icon="#" label="Trends" color={accentColor2} />
             <div className="flex flex-wrap gap-2">
               {socialScript.hashtags.map((tag, i) => (
@@ -514,7 +514,7 @@ export default function Step5SocialScript() {
           onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-tertiary)")}>
           ← Retour
         </button>
-        <motion.button onClick={nextStep}
+        <motion.button id="script-next-btn" onClick={nextStep}
           className="px-10 py-4 rounded-full text-sm font-bold"
           style={{ background: "var(--brand)", color: "#fff", fontFamily: "var(--font-ui)" }}
           whileHover={{ scale: 1.04, boxShadow: "var(--shadow-glow)" }} whileTap={{ scale: 0.97 }}>

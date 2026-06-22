@@ -82,12 +82,20 @@ interface StudioState {
   isTimerRunning: boolean;
   tickTimer: () => void;
   customSectorLabel: string | null;
-    setCustomSectorLabel: (label: string | null) => void; // 👈 ADD THIS
+  setCustomSectorLabel: (label: string | null) => void;
 
   // Generation & AI Results
   isGenerating: boolean;
   generatedBrand: GeneratedBrand | null;
   error: string | null;
+
+  // Interactive Guide state
+  isGuideEnabled: boolean;
+  isGuideMinimized: boolean;
+  guideSubStepIndex: number;
+
+  // Landing page state
+  hasStarted: boolean;
 
   // Actions
   setStep: (step: number) => void;
@@ -105,6 +113,12 @@ interface StudioState {
   setIsGenerating: (isGenerating: boolean) => void;
   setGeneratedBrand: (brand: GeneratedBrand | null) => void;
   
+  setGuideEnabled: (enabled: boolean) => void;
+  setGuideMinimized: (minimized: boolean) => void;
+  setGuideSubStepIndex: (index: number) => void;
+
+  setHasStarted: (hasStarted: boolean) => void;
+
   resetAll: () => void;
 }
 
@@ -116,12 +130,16 @@ const INITIAL_STATE = {
   selectedSector: "",
   selectedKeywords: [],
   selectedPositioning: null,
-  selectedSlogan: null, // Default to null
+  selectedSlogan: null,
   timeLeft: 180,
   isTimerRunning: false,
   isGenerating: false,
   generatedBrand: null,
   error: null,
+  isGuideEnabled: false,
+  isGuideMinimized: false,
+  guideSubStepIndex: 0,
+  hasStarted: false,
 };
 
 export const useStudioStore = create<StudioState>((set) => ({
@@ -131,17 +149,20 @@ export const useStudioStore = create<StudioState>((set) => ({
     set((state) => ({
       currentStep: step,
       maxStepReached: Math.max(state.maxStepReached, step),
+      guideSubStepIndex: 0,
     })),
     
   nextStep: () =>
     set((state) => ({
       currentStep: Math.min(state.currentStep + 1, 6),
+      guideSubStepIndex: 0,
     })),
 
     
   prevStep: () =>
     set((state) => ({
       currentStep: Math.max(state.currentStep - 1, 1),
+      guideSubStepIndex: 0,
     })),
 
   setBriefText: (briefText) => set({ briefText }),
@@ -156,13 +177,13 @@ export const useStudioStore = create<StudioState>((set) => ({
           : [...state.selectedKeywords, keyword]
       };
     }),
-    customSectorLabel: null, // 👈 ADD THIS
+  customSectorLabel: null,
   setCustomSectorLabel: (label) => set({ customSectorLabel: label }), 
   tickTimer: () => set((state) => ({ timeLeft: Math.max(state.timeLeft - 1, 0) })),
 
   setSelectedPositioning: (selectedPositioning) => set({ selectedPositioning }),
   
-  // --- NEW: Slogan action implementation ---
+  // --- NEW: Action to set the slogan ---
   setSelectedSlogan: (slogan) => set({ selectedSlogan: slogan }),
 
   setIsGenerating: (isGenerating) => set({ isGenerating }),
@@ -175,6 +196,12 @@ export const useStudioStore = create<StudioState>((set) => ({
     }
     return { generatedBrand: null, selectedSlogan: null };
   }),
+
+  setGuideEnabled: (isGuideEnabled) => set({ isGuideEnabled }),
+  setGuideMinimized: (isGuideMinimized) => set({ isGuideMinimized }),
+  setGuideSubStepIndex: (guideSubStepIndex) => set({ guideSubStepIndex }),
+
+  setHasStarted: (hasStarted) => set({ hasStarted }),
 
   resetAll: () => set(INITIAL_STATE),
 }));

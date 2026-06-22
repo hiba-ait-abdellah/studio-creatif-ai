@@ -130,7 +130,7 @@ export default function Step3BrandDNA() {
       </motion.div>
 
       {/* ── SLOGANS ── */}
-      <motion.div variants={itemVariants}>
+      <motion.div id="slogans-container" variants={itemVariants}>
         <div className="flex items-center justify-between mb-4">
           <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>
             ✦ Vos slogans{allSlogans.length > 0 ? ` (${allSlogans.length})` : ""}
@@ -188,7 +188,7 @@ export default function Step3BrandDNA() {
       </motion.div>
 
       {/* ── PALETTE ── */}
-      <motion.div variants={itemVariants}>
+      <motion.div id="palette-container" variants={itemVariants}>
         <div className="flex items-center justify-between mb-4">
           <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>
             ✦ Votre palette{allPalettes.length > 0 ? ` (${allPalettes.length} variations)` : ""}
@@ -308,7 +308,7 @@ export default function Step3BrandDNA() {
       </motion.div>
 
       {/* ── TON DE MARQUE ── */}
-      <motion.div variants={itemVariants}
+      <motion.div id="brand-tone-container" variants={itemVariants}
         className="p-8 rounded-3xl relative overflow-hidden text-center"
         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-subtle)" }}>
         <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full opacity-10 pointer-events-none"
@@ -338,6 +338,7 @@ export default function Step3BrandDNA() {
           ← Retour
         </button>
         <motion.button
+          id="dna-next-btn"
           onClick={nextStep}
           className="px-8 py-4 rounded-full text-base font-semibold text-white"
           style={{ background: "var(--brand)", fontFamily: "var(--font-ui)" }}

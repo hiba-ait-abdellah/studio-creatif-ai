@@ -1,0 +1,82 @@
+{
+  "id": "azura-sf15",
+  "brandName": "Azura",
+  "tagline": "Libre sur l'eau",
+  "moodWords": [
+    "détente",
+    "aventure",
+    "sérénité",
+    "créativité",
+    "exploration"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "vague-libre",
+  "brandDNA": {
+    "slogans": [
+      "Surf sous le soleil",
+      "Yoga sur la plage",
+      "Culture marocaine",
+      "Vagues de liberté",
+      "Soleil sur la peau"
+    ],
+    "palette": [
+      {
+        "name": "Bleu de mer",
+        "hex": "#3498db",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable doré",
+        "hex": "#f2c464",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel de nuit",
+        "hex": "#2c3e50",
+        "role": "accent"
+      },
+      {
+        "name": "Eau calme",
+        "hex": "#95a5a6",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Une âme libre et sauvage",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur la plage, les vagues se brisent sur le rivage, le surf est prêt à commencer. La journée s'annonce radieuse et remplie de possibilités.",
+    "gestures": [
+      "lever les bras au ciel",
+      "fermer les yeux pour sentir le soleil",
+      "sourire en regardant la mer"
+    ],
+    "voiceover": "Wach, le soleil se lève sur Taghazout, zwin les vagues nous appellent, dyal la liberté nous entoure, bghit vivre ce moment, kayen le surf nous attend",
+    "hashtags": [
+      "#SurfMaroc",
+      "#TaghazoutVibes",
+      "#YogaSurLaPlage",
+      "#CultureMarocaine",
+      "#VaguesDeLiberté",
+      "#SoleilSurLaPeau",
+      "#DétenteEtAventure",
+      "#CielDeNuit"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

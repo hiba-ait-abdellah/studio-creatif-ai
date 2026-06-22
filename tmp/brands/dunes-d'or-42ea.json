@@ -1,0 +1,82 @@
+{
+  "id": "dunes-d'or-42ea",
+  "brandName": "Dunes d'or",
+  "tagline": "Lumière du désert",
+  "moodWords": [
+    "serein",
+    "élégant",
+    "naturel",
+    "feminin",
+    "raffiné"
+  ],
+  "sector": "cosmétique",
+  "keywords": [],
+  "positioning": "pure-argan",
+  "brandDNA": {
+    "slogans": [
+      "Pureté divine",
+      "Huile de rêve",
+      "Nature en soi",
+      "Argan sublime",
+      "Éclat de vie"
+    ],
+    "palette": [
+      {
+        "name": "Sable chaud",
+        "hex": "#F5F5DC",
+        "role": "primaire"
+      },
+      {
+        "name": "Dune rose",
+        "hex": "#FFC5C5",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel azur",
+        "hex": "#87CEEB",
+        "role": "accent"
+      },
+      {
+        "name": "Pierre beige",
+        "hex": "#F0E4CC",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Révéler la beauté intérieure",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Sous le soleil couchant, les dunes s'étendent à l'infini. La lumière dorée caresse le sable chaud.",
+    "gestures": [
+      "leger mouvement de main",
+      "caresse de la bouteille",
+      "toucher délicat"
+    ],
+    "voiceover": "Wach, c'est l'heure de prendre soin de soi, zwin et dyal le bien-être, bghit kayen une peau saine et lumineuse",
+    "hashtags": [
+      "#LuxeNaturel",
+      "#HuileDArgan",
+      "#CosmetiqueBio",
+      "#BeauteFeminine",
+      "#SoinDePeau",
+      "#ProduitPremium",
+      "#MarqueEthique",
+      "#BienEtre"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

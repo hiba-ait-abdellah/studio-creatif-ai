@@ -47,7 +47,7 @@ export default function Step4VisualStudio() {
 
       <div className="grid md:grid-cols-2 gap-8">
         {/* LEFT: 3D Packaging */}
-        <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="flex flex-col gap-4">
+        <motion.div id="packaging-3d-container" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="flex flex-col gap-4">
           <h3 className="text-xl font-display font-semibold">Votre packaging</h3>
           <div className="bg-[var(--bg-elevated)] rounded-[20px] border border-[var(--border-subtle)] overflow-hidden shadow-lg">
             <ThreeScene modelType={brandDNA.modelType} labelUrl={labelImageUrl} paletteColors={brandDNA.palette} />
@@ -55,10 +55,10 @@ export default function Step4VisualStudio() {
         </motion.div>
 
         {/* RIGHT: Poster */}
-        <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="flex flex-col gap-4">
+        <motion.div id="poster-container" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xl font-display font-semibold">Votre affiche</h3>
-            <button onClick={handleDownloadPoster} className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors">
+            <button id="download-poster-btn" onClick={handleDownloadPoster} className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors">
               <Download size={14} />
               Télécharger l'image
             </button>
@@ -97,7 +97,7 @@ export default function Step4VisualStudio() {
         <button onClick={prevStep} className="px-6 py-2.5 rounded-full border border-[var(--border-default)] hover:border-[var(--brand)]">
           ← Retour
         </button>
-        <button onClick={nextStep} className="px-8 py-2.5 rounded-full bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-medium">
+        <button id="studio-next-btn" onClick={nextStep} className="px-8 py-2.5 rounded-full bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-medium">
           Voir le script réseaux sociaux →
         </button>
       </div>
