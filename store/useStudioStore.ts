@@ -80,6 +80,7 @@ interface StudioState {
   // Timer state
   timeLeft: number; 
   isTimerRunning: boolean;
+  tickTimer: () => void;
   customSectorLabel: string | null;
     setCustomSectorLabel: (label: string | null) => void; // 👈 ADD THIS
 
@@ -157,6 +158,7 @@ export const useStudioStore = create<StudioState>((set) => ({
     }),
     customSectorLabel: null, // 👈 ADD THIS
   setCustomSectorLabel: (label) => set({ customSectorLabel: label }), 
+  tickTimer: () => set((state) => ({ timeLeft: Math.max(state.timeLeft - 1, 0) })),
 
   setSelectedPositioning: (selectedPositioning) => set({ selectedPositioning }),
   
