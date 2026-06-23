@@ -419,7 +419,7 @@ import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from
 import { useStudioStore } from "../../store/useStudioStore";
 import { generateBrandPDF } from "../../lib/pdfGenerator";
 import { QRCodeSVG } from "qrcode.react";
-import { Download, RotateCcw, ArrowLeft, Check } from "lucide-react";
+import { Download, RotateCcw, ArrowLeft, Check, X, Sparkles } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface BrandData {
@@ -1500,6 +1500,45 @@ export default function Step6Export() {
   const [downloaded, setDownloaded] = useState(false);
   const [registering, setRegistering] = useState(true);
 
+  const [showEmailModal, setShowEmailModal] = useState(false);
+  const [emailInput, setEmailInput] = useState("");
+  const [isSendingEmail, setIsSendingEmail] = useState(false);
+  const [emailError, setEmailError] = useState("");
+
+  const sendEmailWithPdf = async (email: string) => {
+    console.log(`Sending email with PDF to: ${email}`);
+    await new Promise((resolve) => setTimeout(resolve, 800));
+  };
+
+  const handleDownloadOnly = async () => {
+    setShowEmailModal(false);
+    await handleDownloadPDF();
+  };
+
+  const handleSendAndDownload = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!emailInput) {
+      setEmailError("L'adresse e-mail est requise.");
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(emailInput)) {
+      setEmailError("Veuillez saisir une adresse e-mail valide.");
+      return;
+    }
+    setEmailError("");
+    setIsSendingEmail(true);
+    try {
+      await sendEmailWithPdf(emailInput);
+      setShowEmailModal(false);
+      await handleDownloadPDF();
+    } catch (error) {
+      console.error("Email sending failed:", error);
+      alert("Une erreur est survenue lors de l'envoi de l'e-mail.");
+    } finally {
+      setIsSendingEmail(false);
+    }
+  };
+
   useEffect(() => {
     if (!generatedBrand) return;
 
@@ -1676,7 +1715,13 @@ export default function Step6Export() {
           >
             <motion.button
               id="download-pdf-btn"
-              onClick={handleDownloadPDF}
+              onClick={() => {
+                if (!isExporting) {
+                  setEmailInput("");
+                  setEmailError("");
+                  setShowEmailModal(true);
+                }
+              }}
               disabled={isExporting}
               className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-bold"
               style={{ background: downloaded ? "#22C55E" : primary, color: "#fff" }}
@@ -1738,6 +1783,111 @@ export default function Step6Export() {
           STUDIO CRÉATIF — SOUSS-MASSA ©{new Date().getFullYear()}
         </p>
       </motion.div>
+
+      {/* Email Capture Modal Overlay */}
+      <AnimatePresence>
+        {showEmailModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+            {/* Backdrop area close interaction */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => {
+                if (!isSendingEmail) setShowEmailModal(false);
+              }}
+              className="absolute inset-0 cursor-default"
+            />
+
+            {/* Modal window container */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ type: "spring", stiffness: 300, damping: 24 }}
+              className="relative w-full max-w-md bg-[#0f0e0c]/95 border border-neutral-800/80 rounded-3xl p-6 shadow-[0_20px_50px_rgba(249,115,22,0.15)] overflow-hidden z-10"
+            >
+              {/* Close button */}
+              <button
+                onClick={() => {
+                  if (!isSendingEmail) setShowEmailModal(false);
+                }}
+                className="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors"
+                aria-label="Fermer"
+              >
+                <X size={16} />
+              </button>
+
+              <div className="flex flex-col items-center text-center mt-2">
+                {/* Logo/visual header */}
+                <div className="w-12 h-12 rounded-full bg-brand/10 border border-brand/20 flex items-center justify-center text-brand mb-4">
+                  <Sparkles size={20} className="animate-pulse" />
+                </div>
+
+                <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
+                  Send your Brand Kit to your email?
+                </h3>
+                <p className="text-xs text-neutral-400 mt-2 max-w-[280px]">
+                  Optional — you can also skip and download directly.
+                </p>
+
+                <form onSubmit={handleSendAndDownload} className="w-full flex flex-col gap-4 mt-6">
+                  <div className="flex flex-col gap-1.5 text-left">
+                    <input
+                      type="email"
+                      placeholder="name@example.com"
+                      value={emailInput}
+                      onChange={(e) => {
+                        setEmailInput(e.target.value);
+                        if (emailError) setEmailError("");
+                      }}
+                      disabled={isSendingEmail}
+                      className="w-full bg-[#141210]/60 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-brand/50 focus:shadow-[0_0_15px_rgba(249,115,22,0.08)] transition-all"
+                    />
+                    {emailError && (
+                      <span className="text-[10px] text-red-500 font-medium pl-1">
+                        {emailError}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-2 mt-2 w-full">
+                    {/* Primary trigger */}
+                    <button
+                      type="submit"
+                      disabled={isSendingEmail}
+                      className="w-full py-3 rounded-full text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-brand to-[#C1440E] text-white hover:shadow-[0_4px_15px_rgba(249,115,22,0.2)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      {isSendingEmail ? (
+                        <>
+                          <motion.div
+                            className="w-3.5 h-3.5 border-2 border-t-transparent rounded-full border-white"
+                            animate={{ rotate: 360 }}
+                            transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                          />
+                          Sending...
+                        </>
+                      ) : (
+                        "Send + Download"
+                      )}
+                    </button>
+
+                    {/* Secondary trigger */}
+                    <button
+                      type="button"
+                      onClick={handleDownloadOnly}
+                      disabled={isSendingEmail}
+                      className="w-full py-3 rounded-full text-xs font-bold uppercase tracking-widest border border-neutral-800 bg-[#141210]/60 hover:bg-[#141210]/90 text-neutral-400 hover:text-white transition-all cursor-pointer"
+                    >
+                      Download only
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
