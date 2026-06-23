@@ -1,11 +1,10 @@
-
 "use client";
 
 import { useStudioStore } from "../../store/useStudioStore";
 import axios from "axios";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Sparkles } from "lucide-react";
+import { Sparkles, ArrowLeft, Loader2 } from "lucide-react";
 
 interface PositioningOption {
   id: string;
@@ -61,14 +60,13 @@ export default function Step2Positioning() {
       } catch (error) {
         console.error("Failed to fetch positioning options:", error);
         setOptionsError(true);
-        // Keep default fallback options
       } finally {
         setIsLoadingOptions(false);
       }
     };
 
     fetchPositioning();
-  }, []); // Only run once on mount (uses brief from store)
+  }, []);
 
   const handleGenerate = async (positioning: string) => {
     setSelectedPositioning(positioning);
@@ -97,102 +95,225 @@ export default function Step2Positioning() {
     }
   };
 
-  // Loading state for AI positioning suggestions
-  if (isLoadingOptions) {
-    return (
-      <div className="flex flex-col items-center justify-center text-center py-20 gap-4">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-        >
-          <Sparkles size={48} style={{ color: "var(--brand)" }} />
-        </motion.div>
-        <h2 className="text-2xl font-display font-semibold">L'IA analyse votre brief...</h2>
-        <p className="text-[var(--text-secondary)] max-w-sm">
-          Génération de positionnements stratégiques personnalisés
-        </p>
-      </div>
-    );
-  }
-
-  // Brand generation loading state
-  if (isGenerating) {
-    return (
-      <div className="flex flex-col items-center justify-center text-center py-20 gap-4">
-        <div className="w-12 h-12 border-4 border-dashed rounded-full animate-spin border-[var(--brand)]"></div>
-        <h2 className="text-2xl font-display font-semibold">L'IA crée votre marque...</h2>
-        <p className="text-[var(--text-secondary)] max-w-sm">
-          Analyse du brief, génération des slogans, création de la palette et de l'identité visuelle. Veuillez patienter.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex flex-col gap-8 w-full max-w-4xl mx-auto py-8">
-      <div className="text-center">
-        <span className="text-xs font-mono uppercase tracking-wider text-[var(--brand)]">Étape 02</span>
-        <h2 className="text-4xl font-display font-semibold mt-2">Choisissez votre Direction</h2>
-        <p className="text-[var(--text-secondary)] text-sm mt-1">
-          Ce choix définira l'âme visuelle et le message de votre marque.
-        </p>
+    <div className="relative w-full min-h-[calc(100vh-140px)] flex flex-col justify-center items-center py-8 font-sans">
+      
+      {/* 1. SEAMLESS AMBIENT BACKGROUND & THEME */}
+      <div className="fixed inset-0 bg-[#030303] pointer-events-none z-0">
         
-        {/* Show AI badge if options were generated successfully */}
-        {!optionsError && (
+        {/* High-Contrast Liquid Smoke Blend Layer */}
+        <div className="absolute inset-0 filter blur-[90px] opacity-75 mix-blend-screen">
+          {/* Asymmetrical rotating smoke 1 */}
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 rounded-full text-xs"
-            style={{ 
-              background: "var(--brand-subtle)", 
-              color: "var(--brand)",
-              border: "1px solid var(--brand)"
+            animate={{
+              rotate: [0, 360],
+              scale: [1, 1.15, 0.9, 1],
+              x: [0, 60, -30, 0],
+              y: [0, -40, 50, 0],
             }}
-          >
-            <Sparkles size={12} />
-            Positionnements générés par l'IA pour votre brief
-          </motion.div>
-        )}
+            transition={{
+              duration: 25,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute top-1/4 left-1/4 w-[450px] h-[350px] rounded-full bg-gradient-to-tr from-neutral-200/25 via-neutral-300/15 to-transparent"
+          />
+          {/* Asymmetrical rotating smoke 2 */}
+          <motion.div
+            animate={{
+              rotate: [180, -180],
+              scale: [1.1, 0.9, 1.25, 1.1],
+              x: [0, -50, 60, 0],
+              y: [0, 50, -40, 0],
+            }}
+            transition={{
+              duration: 30,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute bottom-1/4 right-1/4 w-[500px] h-[400px] rounded-full bg-gradient-to-bl from-neutral-300/20 via-neutral-100/10 to-transparent"
+          />
+          {/* Asymmetrical rotating smoke 3 */}
+          <motion.div
+            animate={{
+              rotate: [0, -360],
+              scale: [0.9, 1.1, 0.85, 0.9],
+              x: [0, 30, -50, 0],
+              y: [0, 60, -30, 0],
+            }}
+            transition={{
+              duration: 22,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute top-1/3 right-1/3 w-[380px] h-[380px] rounded-full bg-gradient-to-br from-neutral-200/15 via-neutral-100/8 to-transparent"
+          />
+        </div>
+        
+        {/* Central Vignette Mask */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,#030303_85%)] z-10" />
       </div>
 
-      <div id="positioning-options-container" className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {options.map((opt, idx) => (
-          <motion.div
-            key={opt.id}
-            onClick={() => handleGenerate(opt.id)}
-            className="p-6 rounded-[20px] border-2 flex flex-col items-center text-center cursor-pointer transition-all duration-300"
-            style={{
-              background: "var(--bg-elevated)",
-              borderColor: "var(--border-subtle)"
-            }}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.15, duration: 0.5 }}
-            whileHover={{
-              y: -8,
-              borderColor: "var(--brand)",
-              boxShadow: "0 10px 30px -10px rgba(249, 115, 22, 0.2)"
-            }}
-          >
-            <div className="text-6xl mb-4">{opt.emoji}</div>
-            <h3 className="font-display font-semibold text-xl text-[var(--text-primary)]">
-              {opt.title}
-            </h3>
-            <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-1">
-              {opt.description}
-            </p>
-          </motion.div>
-        ))}
-      </div>
-      
-      <div className="text-center mt-6">
-        <button 
-          id="positioning-back-btn"
-          onClick={prevStep} 
-          className="px-6 py-2 rounded-full text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-        >
-          ← Retour au brief
-        </button>
+      {/* 2. INTERFACE LAYERING */}
+      <div className="relative z-10 w-full max-w-4xl px-4 flex flex-col items-center">
+        
+        <AnimatePresence mode="wait">
+          {/* STATE A: LOADING STRATEGIC POSITIONINGS */}
+          {isLoadingOptions && (
+            <motion.div
+              key="loading-options"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col items-center justify-center text-center py-20 w-full max-w-md mx-auto"
+            >
+              <div className="relative w-24 h-24 mb-8 flex items-center justify-center">
+                {/* Soft pulse outer ring */}
+                <motion.div
+                  animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.6, 0.3] }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-0 rounded-full border border-brand/20 bg-brand/5 shadow-[0_0_25px_rgba(249,115,22,0.1)]"
+                />
+                {/* Rotating dashed ring */}
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                  className="absolute w-16 h-16 rounded-full border border-dashed border-brand/60"
+                />
+                <Sparkles size={24} className="text-brand animate-pulse" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-display font-semibold text-text-primary mb-3">
+                L'IA analyse votre brief...
+              </h2>
+              <p className="text-text-secondary text-sm leading-relaxed max-w-xs opacity-80">
+                Génération de positionnements stratégiques personnalisés d'après vos concepts.
+              </p>
+            </motion.div>
+          )}
+
+          {/* STATE B: BRAND GENERATION LOADER */}
+          {!isLoadingOptions && isGenerating && (
+            <motion.div
+              key="generating-brand"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col items-center justify-center text-center py-20 w-full max-w-md mx-auto"
+            >
+              <div className="relative w-24 h-24 mb-8 flex items-center justify-center">
+                {/* Premium rotating loader */}
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-0 rounded-full border-2 border-t-brand border-r-transparent border-b-transparent border-l-transparent shadow-[0_0_30px_rgba(249,115,22,0.2)]"
+                />
+                <motion.div
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute w-16 h-16 rounded-full border border-b-brand/40 border-t-transparent border-r-transparent border-l-transparent"
+                />
+                <span className="text-2xl select-none">🏺</span>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-display font-semibold text-text-primary mb-3">
+                Création de votre marque...
+              </h2>
+              <p className="text-text-secondary text-sm leading-relaxed max-w-sm opacity-80">
+                Orchestration des slogans, design de la palette chromatique et de l'identité visuelle. Veuillez patienter.
+              </p>
+            </motion.div>
+          )}
+
+          {/* STATE C: NORMAL CHOICE SELECTION VIEW */}
+          {!isLoadingOptions && !isGenerating && (
+            <motion.div
+              key="selection-view"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col gap-10 w-full"
+            >
+              {/* Header */}
+              <div className="text-center flex flex-col items-center select-none">
+                
+                {/* Premium Step Micro-Badge */}
+                <span className="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/95 border border-white/5 text-xs font-mono tracking-[0.2em] font-semibold text-neutral-300 uppercase mb-4 shadow-md">
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
+                  CRÉATION STRATÉGIQUE — ÉTAPE 02
+                </span>
+                
+                <h2 className="text-4xl md:text-5xl font-display font-semibold text-text-primary tracking-tight leading-tight text-glow">
+                  Choisissez votre Direction
+                </h2>
+                <p className="text-text-secondary text-sm max-w-md mt-3 leading-relaxed opacity-80">
+                  Ce choix définira l'âme visuelle et le positionnement de votre future marque.
+                </p>
+                
+                {/* Show AI badge if options were generated successfully */}
+                {!optionsError && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="inline-flex items-center gap-1.5 mt-4 px-3 py-1.5 rounded-md text-[10px] font-mono tracking-wider font-semibold border"
+                    style={{ 
+                      background: "var(--brand-subtle)", 
+                      color: "var(--brand)",
+                      borderColor: "var(--brand)"
+                    }}
+                  >
+                    <Sparkles size={11} />
+                    DIRECTIONS STRATÉGIQUES PERSONNALISÉES PAR L'IA
+                  </motion.div>
+                )}
+              </div>
+
+              {/* Grid Options Container */}
+              <div id="positioning-options-container" className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                {options.map((opt, idx) => (
+                  <motion.div
+                    key={opt.id}
+                    onClick={() => handleGenerate(opt.id)}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    whileHover={{
+                      y: -6,
+                      borderColor: "var(--brand)",
+                      boxShadow: "0 15px 30px rgba(249, 115, 22, 0.15)"
+                    }}
+                    whileTap={{ scale: 0.97 }}
+                    className="p-6 rounded-2xl border bg-neutral-900/40 border-neutral-800 backdrop-blur-md flex flex-col items-center text-center cursor-pointer transition-all duration-300"
+                  >
+                    <div className="text-5xl mb-5 select-none">{opt.emoji}</div>
+                    <h3 className="font-display font-semibold text-xl text-text-primary tracking-tight">
+                      {opt.title}
+                    </h3>
+                    <p className="text-xs text-text-secondary leading-relaxed mt-2 opacity-85">
+                      {opt.description}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+              
+              {/* Back button */}
+              <div className="text-center mt-4">
+                <motion.button 
+                  id="positioning-back-btn"
+                  onClick={prevStep} 
+                  whileHover={{ x: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-text-secondary hover:text-text-primary border border-neutral-800 bg-[#141210]/60 hover:bg-[#141210]/90 transition-all duration-200 shadow-sm"
+                >
+                  <ArrowLeft size={12} className="text-brand" />
+                  <span>Retour au brief</span>
+                </motion.button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        
       </div>
     </div>
   );

@@ -1,0 +1,82 @@
+{
+  "id": "dunes-bleues-7xjr",
+  "brandName": "Dunes Bleues",
+  "tagline": "Rêve de liberté",
+  "moodWords": [
+    "détente",
+    "sérénité",
+    "élégance",
+    "nature",
+    "liberté"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "detente-maroc",
+  "brandDNA": {
+    "slogans": [
+      "Vive la détente",
+      "Soleil sur peau",
+      "Mer calme",
+      "Sable chaud",
+      "Ciel sans fin"
+    ],
+    "palette": [
+      {
+        "name": "Aube marine",
+        "hex": "#56B3FA",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable doré",
+        "hex": "#F7D2C4",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel azur",
+        "hex": "#87CEEB",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit étoilée",
+        "hex": "#2F4F7F",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la marque est sereine et élégante",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "La lumière du soleil couchant danse sur les vagues, les palmiers se balancent doucement au vent. Le son des vagues se mêle aux rires des surfers.",
+    "gestures": [
+      "mouvement fluide du corps",
+      "main tendue vers l'horizon",
+      "sourire radieux"
+    ],
+    "voiceover": "Wach l'océan, zwin les vagues, dyal le soleil qui se couche, bghit kayen une vie plus libre, plus légère",
+    "hashtags": [
+      "#DétenteMaroc",
+      "#SurfTaghazout",
+      "#VaguesDeRêve",
+      "#SableDoré",
+      "#CielAzur",
+      "#LibertéSurLaMer",
+      "#SérénitéNature",
+      "#ÉléganceLuxe"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

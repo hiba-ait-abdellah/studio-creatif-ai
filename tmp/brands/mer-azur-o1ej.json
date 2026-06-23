@@ -1,0 +1,82 @@
+{
+  "id": "mer-azur-o1ej",
+  "brandName": "Mer Azur",
+  "tagline": "Vagues de liberté",
+  "moodWords": [
+    "libre",
+    "sauvage",
+    "oceanique",
+    "poétique",
+    "authentique"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "adventure-ocean",
+  "brandDNA": {
+    "slogans": [
+      "Surf sans limites",
+      "Ride les vagues",
+      "Ocean sans fin",
+      "Liberté sur l'eau",
+      "Vagues intérieures"
+    ],
+    "palette": [
+      {
+        "name": "Bleu profond",
+        "hex": "#032B44",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable clair",
+        "hex": "#F5F5DC",
+        "role": "secondaire"
+      },
+      {
+        "name": "Corail vif",
+        "hex": "#FFC67D",
+        "role": "accent"
+      },
+      {
+        "name": "Eau calme",
+        "hex": "#456778",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la marque est libre et sauvage",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "La caméra glisse sur les vagues, révélant un paysage côtier sauvage et libre. Le soleil se lève sur l'océan, illuminant les surfeurs qui prennent leurs marques.",
+    "gestures": [
+      "le surfeur qui se met debout",
+      "le geste de l'équilibre",
+      "le sourire de la liberté"
+    ],
+    "voiceover": "Wach, l'océan est notre maison, zwin les vagues nous font danser, dyal la liberté nous sommes nés pour cela, bghit vivre chaque instant, kayen dans le rythme des vagues",
+    "hashtags": [
+      "#SurfLibre",
+      "#OceanSauvage",
+      "#VaguesDeLiberté",
+      "#MerAzurVibes",
+      "#RideLesVagues",
+      "#LibertéSurLEau",
+      "#OceaniqueAuthentique",
+      "#PoésieDeLaMer"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

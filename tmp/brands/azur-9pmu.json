@@ -1,0 +1,82 @@
+{
+  "id": "azur-9pmu",
+  "brandName": "Azur",
+  "tagline": "Ride la vague",
+  "moodWords": [
+    "Aventure",
+    "Océan",
+    "Vague",
+    "Vent",
+    "Sable"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "aventure-oceanique",
+  "brandDNA": {
+    "slogans": [
+      "Vive l'aventure",
+      "Plonge dans l'inconnu",
+      "Sens le vent",
+      "Laisse toi porter",
+      "Écoute l'océan"
+    ],
+    "palette": [
+      {
+        "name": "Bleu profond",
+        "hex": "#032B44",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable doré",
+        "hex": "#F5F5DC",
+        "role": "secondaire"
+      },
+      {
+        "name": "Corail vif",
+        "hex": "#FFC67D",
+        "role": "accent"
+      },
+      {
+        "name": "Eau calme",
+        "hex": "#87CEEB",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la liberté en mer",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur l'horizon, les vagues se brisent sur le rivage. La journée d'aventure commence.",
+    "gestures": [
+      "Le surfeur ajuste sa planche",
+      "Il plonge dans l'eau",
+      "Il se laisse porter par la vague"
+    ],
+    "voiceover": "Wach l'océan nous appelle, zwin avec le vent, dyal notre âme",
+    "hashtags": [
+      "#OceanLovers",
+      "#SurfAdventures",
+      "#TaghazoutVibes",
+      "#WaveRiders",
+      "#SeaSerenity",
+      "#CoastalLiving",
+      "#FreedomFound",
+      "#RideTheWave"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}
