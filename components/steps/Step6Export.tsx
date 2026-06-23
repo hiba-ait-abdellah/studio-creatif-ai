@@ -1400,14 +1400,14 @@ export default function Step6Export() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              className="relative w-full max-w-md bg-[#0f0e0c]/95 border border-neutral-800/80 rounded-3xl p-6 shadow-[0_20px_50px_rgba(249,115,22,0.15)] overflow-hidden z-10"
+              className="relative w-full max-w-md bg-bg-elevated/95 border border-border-default rounded-3xl p-6 shadow-[0_20px_50px_rgba(249,115,22,0.15)] overflow-hidden z-10"
             >
               {/* Close button */}
               <button
                 onClick={() => {
                   if (!isSendingEmail) setShowEmailModal(false);
                 }}
-                className="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors"
+                className="absolute top-4 right-4 text-text-tertiary hover:text-text-primary transition-colors"
                 aria-label="Fermer"
               >
                 <X size={16} />
@@ -1419,10 +1419,10 @@ export default function Step6Export() {
                   <Sparkles size={20} className="animate-pulse" />
                 </div>
 
-                <h3 className="text-lg font-bold text-white tracking-tight leading-snug">
+                <h3 className="text-lg font-bold text-text-primary tracking-tight leading-snug">
                   Send your Brand Kit to your email?
                 </h3>
-                <p className="text-xs text-neutral-400 mt-2 max-w-[280px]">
+                <p className="text-xs text-text-secondary mt-2 max-w-[280px]">
                   Optional — you can also skip and download directly.
                 </p>
 
@@ -1437,7 +1437,7 @@ export default function Step6Export() {
                         if (emailError) setEmailError("");
                       }}
                       disabled={isSendingEmail}
-                      className="w-full bg-[#141210]/60 border border-neutral-800 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-brand/50 focus:shadow-[0_0_15px_rgba(249,115,22,0.08)] transition-all"
+                      className="w-full bg-bg-surface/60 border border-border-default rounded-xl px-4 py-3 text-sm text-text-primary placeholder-text-tertiary/50 focus:outline-none focus:border-brand/50 focus:shadow-[0_0_15px_rgba(249,115,22,0.08)] transition-all"
                     />
                     {emailError && (
                       <span className="text-[10px] text-red-500 font-medium pl-1">
@@ -1472,7 +1472,7 @@ export default function Step6Export() {
                       type="button"
                       onClick={handleDownloadOnly}
                       disabled={isSendingEmail}
-                      className="w-full py-3 rounded-full text-xs font-bold uppercase tracking-widest border border-neutral-800 bg-[#141210]/60 hover:bg-[#141210]/90 text-neutral-400 hover:text-white transition-all cursor-pointer"
+                      className="w-full py-3 rounded-full text-xs font-bold uppercase tracking-widest border border-border-default bg-bg-surface/60 hover:bg-bg-surface/90 text-text-secondary hover:text-text-primary transition-all cursor-pointer"
                     >
                       Download only
                     </button>

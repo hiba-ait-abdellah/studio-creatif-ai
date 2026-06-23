@@ -99,7 +99,7 @@ export default function Step2Positioning() {
     <div className="relative w-full min-h-[calc(100vh-140px)] flex flex-col justify-center items-center py-8 font-sans">
       
       {/* 1. SEAMLESS AMBIENT BACKGROUND & THEME */}
-      <div className="fixed inset-0 bg-[#030303] pointer-events-none z-0">
+      <div className="fixed inset-0 bg-bg-base pointer-events-none z-0">
         
         {/* High-Contrast Liquid Smoke Blend Layer */}
         <div className="absolute inset-0 filter blur-[90px] opacity-75 mix-blend-screen">
@@ -151,7 +151,7 @@ export default function Step2Positioning() {
         </div>
         
         {/* Central Vignette Mask */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,#030303_85%)] z-10" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,var(--bg-base)_85%)] z-10" />
       </div>
 
       {/* 2. INTERFACE LAYERING */}
@@ -238,7 +238,7 @@ export default function Step2Positioning() {
               <div className="text-center flex flex-col items-center select-none">
                 
                 {/* Premium Step Micro-Badge */}
-                <span className="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/95 border border-white/5 text-xs font-mono tracking-[0.2em] font-semibold text-neutral-300 uppercase mb-4 shadow-md">
+                <span className="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-elevated border border-border-subtle text-xs font-mono tracking-[0.2em] font-semibold text-text-secondary uppercase mb-4 shadow-md">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
                   CRÉATION STRATÉGIQUE — ÉTAPE 02
                 </span>
@@ -284,7 +284,7 @@ export default function Step2Positioning() {
                       boxShadow: "0 15px 30px rgba(249, 115, 22, 0.15)"
                     }}
                     whileTap={{ scale: 0.97 }}
-                    className="p-6 rounded-2xl border bg-neutral-900/40 border-neutral-800 backdrop-blur-md flex flex-col items-center text-center cursor-pointer transition-all duration-300"
+                    className="p-6 rounded-2xl border bg-bg-surface/40 border-border-default backdrop-blur-md flex flex-col items-center text-center cursor-pointer transition-all duration-300"
                   >
                     <div className="text-5xl mb-5 select-none">{opt.emoji}</div>
                     <h3 className="font-display font-semibold text-xl text-text-primary tracking-tight">
@@ -304,7 +304,7 @@ export default function Step2Positioning() {
                   onClick={prevStep} 
                   whileHover={{ x: -2 }}
                   whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-text-secondary hover:text-text-primary border border-neutral-800 bg-[#141210]/60 hover:bg-[#141210]/90 transition-all duration-200 shadow-sm"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-text-secondary hover:text-text-primary border border-border-default bg-bg-surface/60 hover:bg-bg-surface/90 transition-all duration-200 shadow-sm"
                 >
                   <ArrowLeft size={12} className="text-brand" />
                   <span>Retour au brief</span>

@@ -23,7 +23,7 @@ export default function StepProgress() {
                 ? "w-8 bg-brand shadow-[0_0_8px_rgba(249,115,22,0.6)]"
                 : isCompleted
                 ? "w-4 bg-brand/50"
-                : "w-2 bg-neutral-700 hover:bg-neutral-600"
+                : "w-2 bg-border-default hover:bg-border-strong"
             } ${isSelectable ? "cursor-pointer" : "cursor-not-allowed opacity-40"}`}
             title={`Étape ${step}`}
           />
