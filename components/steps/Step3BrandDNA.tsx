@@ -1,12 +1,64 @@
-
-
-
 "use client";
 
 import { useStudioStore } from "../../store/useStudioStore";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Copy, Check, RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
+
+function AmbientBlobs() {
+  return (
+    <div className="absolute inset-0 pointer-events-none z-0">
+      {/* High-Contrast Liquid Smoke Blend Layer from Step 2 */}
+      <div className="absolute inset-0 filter blur-[90px] opacity-75 mix-blend-screen">
+        {/* Asymmetrical rotating smoke 1 */}
+        <motion.div
+          animate={{
+            rotate: [0, 360],
+            scale: [1, 1.15, 0.9, 1],
+            x: [0, 60, -30, 0],
+            y: [0, -40, 50, 0],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute top-1/4 left-1/4 w-[450px] h-[350px] rounded-full bg-gradient-to-tr from-neutral-200/25 via-neutral-300/15 to-transparent"
+        />
+        {/* Asymmetrical rotating smoke 2 */}
+        <motion.div
+          animate={{
+            rotate: [180, -180],
+            scale: [1.1, 0.9, 1.25, 1.1],
+            x: [0, -50, 60, 0],
+            y: [0, 50, -40, 0],
+          }}
+          transition={{
+            duration: 30,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute bottom-1/4 right-1/4 w-[500px] h-[400px] rounded-full bg-gradient-to-bl from-neutral-300/20 via-neutral-100/10 to-transparent"
+        />
+        {/* Asymmetrical rotating smoke 3 */}
+        <motion.div
+          animate={{
+            rotate: [0, -360],
+            scale: [0.9, 1.1, 0.85, 0.9],
+            x: [0, 30, -50, 0],
+            y: [0, 60, -30, 0],
+          }}
+          transition={{
+            duration: 22,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute top-1/3 right-1/3 w-[380px] h-[380px] rounded-full bg-gradient-to-br from-neutral-200/15 via-neutral-100/8 to-transparent"
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function Step3BrandDNA() {
   const { generatedBrand, nextStep, prevStep, selectedSlogan, setSelectedSlogan, briefText } = useStudioStore();
@@ -18,6 +70,12 @@ export default function Step3BrandDNA() {
   const [showAllSlogans, setShowAllSlogans] = useState(false);
   const [showAllPalettes, setShowAllPalettes] = useState(false);
   const [activeVariant, setActiveVariant] = useState<string>("Original");
+
+  // targetIndex is a float representing continuous position on the 3D wheel
+  const [targetIndex, setTargetIndex] = useState(0);
+  const [isInteracting, setIsInteracting] = useState(false);
+  const lastWheelTime = useRef(0);
+  const interactionTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   if (!generatedBrand) {
     return (
@@ -38,7 +96,7 @@ export default function Step3BrandDNA() {
   // Fetch 20 slogans + 20 palettes on mount
   const fetchAssets = async () => {
     setIsLoadingAssets(true);
-   try {
+    try {
       const res = await fetch("/api/generate-brand-assets", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -50,12 +108,10 @@ export default function Step3BrandDNA() {
         }),
       });
 
-
-
-
-
       const data = await res.json();
-      if (data.slogans) setAllSlogans(data.slogans);
+      if (Array.isArray(data.slogans)) {
+        setAllSlogans(data.slogans.filter(Boolean));
+      }
       if (data.palettes) setAllPalettes(data.palettes);
     }
      catch (e) {
@@ -75,10 +131,32 @@ export default function Step3BrandDNA() {
     setTimeout(() => setCopiedHex(null), 2000);
   };
 
-  // Which slogans to show
-  const displayedSlogans = showAllSlogans
-    ? allSlogans.length > 0 ? allSlogans : brandDNA.slogans
-    : (allSlogans.length > 0 ? allSlogans : brandDNA.slogans).slice(0, 3);
+  // Create a single clean array of slogans
+  const safeSlogans = useMemo(() => {
+    const base = allSlogans.length > 0 ? allSlogans : brandDNA.slogans;
+    return (base || [])
+      .filter(Boolean)
+      .filter((s) => typeof s === "string")
+      .map((s) => s.trim());
+  }, [allSlogans, brandDNA.slogans]);
+
+  // Which slogans to show (memoized to avoid dependency loop)
+  const displayedSlogans = useMemo(() => {
+    return showAllSlogans ? safeSlogans : safeSlogans.slice(0, 3);
+  }, [showAllSlogans, safeSlogans]);
+
+  // Ensure selected slogan always exists
+  useEffect(() => {
+    if (safeSlogans.length > 0) {
+      if (!selectedSlogan || !safeSlogans.includes(selectedSlogan)) {
+        setSelectedSlogan(safeSlogans[0]);
+      }
+    } else {
+      if (selectedSlogan) {
+        setSelectedSlogan("");
+      }
+    }
+  }, [safeSlogans, selectedSlogan, setSelectedSlogan]);
 
   // Which palettes to show — filter by active variant or show all
   const basePaletteToShow = brandDNA.palette; // always show original 4 first
@@ -87,6 +165,102 @@ export default function Step3BrandDNA() {
     ? allPalettes
     : allPalettes.filter((p) => p.variant === activeVariant);
   const displayedPalettes = showAllPalettes ? allPalettes : basePaletteToShow;
+
+  const n = displayedSlogans.length;
+
+  const activeIndex = Math.max(
+    0,
+    displayedSlogans.indexOf(selectedSlogan || "")
+  );
+
+  const centerIndex = ((Math.round(targetIndex) % n) + n) % n;
+
+  const lastSelectedRef = useRef<string | null>(selectedSlogan);
+
+  // Sync back active slogan selection to Zustand store safely
+  useEffect(() => {
+    const activeSlogan = displayedSlogans[centerIndex];
+    if (activeSlogan && activeSlogan !== selectedSlogan) {
+      lastSelectedRef.current = activeSlogan;
+      setSelectedSlogan(activeSlogan);
+    }
+  }, [centerIndex, displayedSlogans, selectedSlogan, setSelectedSlogan]);
+
+  // Sync targetIndex when selectedSlogan changes from outside
+  useEffect(() => {
+    if (selectedSlogan && selectedSlogan !== lastSelectedRef.current) {
+      lastSelectedRef.current = selectedSlogan;
+      const idx = displayedSlogans.indexOf(selectedSlogan);
+      if (idx !== -1) {
+        setTargetIndex(idx);
+      }
+    }
+  }, [selectedSlogan, displayedSlogans]);
+
+  // Sync targetIndex when the list of slogans updates
+  useEffect(() => {
+    if (selectedSlogan) {
+      const idx = displayedSlogans.indexOf(selectedSlogan);
+      if (idx !== -1) {
+        lastSelectedRef.current = selectedSlogan;
+        setTargetIndex(idx);
+      }
+    }
+  }, [displayedSlogans]);
+
+  const nextSlogan = () => {
+    setTargetIndex((prev) => prev + 1);
+  };
+
+  const prevSlogan = () => {
+    setTargetIndex((prev) => prev - 1);
+  };
+
+  const triggerInteractionPause = () => {
+    setIsInteracting(true);
+    if (interactionTimeoutRef.current) clearTimeout(interactionTimeoutRef.current);
+    interactionTimeoutRef.current = setTimeout(() => {
+      setIsInteracting(false);
+    }, 6000); // Resume auto-rotation after 6 seconds of no input
+  };
+
+  // Auto-rotation system
+  useEffect(() => {
+    if (isInteracting || n <= 1) return;
+    const interval = setInterval(() => {
+      nextSlogan();
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [isInteracting, n]);
+
+  // Keyboard navigation support
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        triggerInteractionPause();
+        prevSlogan();
+      } else if (e.key === "ArrowRight") {
+        triggerInteractionPause();
+        nextSlogan();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [centerIndex, displayedSlogans]);
+
+  // Mouse wheel rotation support
+  const handleWheel = (e: React.WheelEvent) => {
+    const now = Date.now();
+    if (now - lastWheelTime.current > 400) {
+      triggerInteractionPause();
+      if (e.deltaY > 0) {
+        nextSlogan();
+      } else if (e.deltaY < 0) {
+        prevSlogan();
+      }
+      lastWheelTime.current = now;
+    }
+  };
 
   const containerVariants = {
     hidden: {},
@@ -99,254 +273,363 @@ export default function Step3BrandDNA() {
   };
 
   return (
-    <motion.div
-      className="w-full max-w-2xl mx-auto py-10 flex flex-col gap-10"
-      variants={containerVariants}
-      initial="hidden"
-      animate="show"
-    >
-      {/* ── HEADER ── */}
-      <motion.div variants={itemVariants} className="text-center">
-        <span className="text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full"
-          style={{ background: "var(--brand-subtle)", color: "var(--brand)", border: "1px solid var(--brand)" }}>
-          ✦ Étape 03 — ADN de Marque
-        </span>
-        <motion.h1
-          className="mt-5 font-bold leading-none tracking-tight"
-          style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.5rem, 7vw, 5rem)", color: "var(--text-primary)" }}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
-        >
-          {brandName}
-        </motion.h1>
-        {tagline && (
-          <motion.p className="mt-3 text-xl italic"
-            style={{ fontFamily: "var(--font-display)", color: "var(--brand)" }}
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-            « {tagline} »
-          </motion.p>
-        )}
-      </motion.div>
+    <div className="relative w-full min-h-[calc(100vh-140px)] flex flex-col justify-center items-center py-8 font-sans">
+      {/* Floating Premium Ambient Lighting Blob (Liquid Smoke from Step 2) */}
+      <AmbientBlobs />
 
-      {/* ── SLOGANS ── */}
-      <motion.div id="slogans-container" variants={itemVariants}>
-        <div className="flex items-center justify-between mb-4">
-          <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>
-            ✦ Vos slogans{allSlogans.length > 0 ? ` (${allSlogans.length})` : ""}
-          </p>
-          <div className="flex items-center gap-2">
-            {isLoadingAssets && (
-              <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}>
-                <RefreshCw size={12} style={{ color: "var(--brand)" }} />
+      <motion.div
+        className="relative z-20 w-full max-w-2xl px-4 flex flex-col gap-10"
+        variants={containerVariants}
+        initial="hidden"
+        animate="show"
+      >
+        {/* ── HEADER ── */}
+        <motion.div variants={itemVariants} className="text-center">
+          <span className="text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full"
+            style={{ background: "rgba(232,81,10,0.1)", color: "#e8510a", border: "1px solid rgba(232,81,10,0.3)" }}>
+            ✦ Étape 03 — ADN de Marque
+          </span>
+          <motion.h1
+            className="mt-5 font-bold leading-none tracking-tight"
+            style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.5rem, 7vw, 5rem)", color: "var(--text-primary)" }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }}
+          >
+            {brandName}
+          </motion.h1>
+          {tagline && (
+            <motion.p className="mt-3 text-xl italic"
+              style={{ fontFamily: "var(--font-display)", color: "#e8510a" }}
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
+              « {tagline} »
+            </motion.p>
+          )}
+        </motion.div>
+
+        {/* ── SLOGANS (3D Interactive Carousel) ── */}
+        <motion.div id="slogans-container" variants={itemVariants} className="relative">
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
+              ✦ Vos slogans{safeSlogans.length > 0 ? ` (${safeSlogans.length})` : ""}
+            </p>
+            <div className="flex items-center gap-2">
+              {isLoadingAssets && (
+                <motion.div animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}>
+                  <RefreshCw size={12} style={{ color: "#e8510a" }} />
+                </motion.div>
+              )}
+              {safeSlogans.length > 3 && (
+                <button
+                  onClick={() => {
+                    triggerInteractionPause();
+                    setShowAllSlogans((v) => !v);
+                  }}
+                  className="flex items-center gap-1 text-xs px-3 py-1 rounded-full transition-all"
+                  style={{ background: "var(--bg-surface)", color: "var(--text-secondary)", border: "1px solid var(--border-default)" }}
+                >
+                  {showAllSlogans ? <><ChevronUp size={11} /> Réduire</> : <><ChevronDown size={11} /> Voir les {safeSlogans.length}</>}
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div 
+            className="flex items-center justify-between gap-4 w-full relative z-20"
+            onMouseEnter={() => setIsInteracting(true)}
+            onMouseLeave={() => setIsInteracting(false)}
+          >
+            {/* Left Button */}
+            <button
+              onClick={() => {
+                triggerInteractionPause();
+                prevSlogan();
+              }}
+              className="p-3.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-[#e8510a]/50 text-white transition-all z-30 shrink-0 shadow-lg"
+            >
+              ←
+            </button>
+
+            {/* Carousel Viewport */}
+            <div 
+              className="relative flex-1 h-[220px] overflow-hidden" 
+              style={{ perspective: 1200 }}
+              onWheel={handleWheel}
+            >
+              <motion.div
+                className="relative w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing"
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.4}
+                onDragStart={triggerInteractionPause}
+                onDrag={(event, info) => {
+                  setTargetIndex((prev) => prev - (info.delta.x / 240));
+                }}
+                onDragEnd={() => {
+                  setTargetIndex((prev) => Math.round(prev));
+                }}
+              >
+                <AnimatePresence>
+                  {displayedSlogans.map((slogan, idx) => {
+                    if (!slogan) return null;
+
+                    let relativeIndex = idx - targetIndex;
+                    const halfN = n / 2;
+                    relativeIndex = ((relativeIndex + halfN) % n);
+                    if (relativeIndex < 0) relativeIndex += n;
+                    relativeIndex -= halfN;
+
+                    const isActive = idx === activeIndex;
+                    const isVisible = Math.abs(relativeIndex) <= 1.5;
+
+                    const angleRad = relativeIndex * (90 * Math.PI / 180);
+
+                    return (
+                      <motion.div
+                        key={slogan + idx}
+                        onClick={() => {
+                          triggerInteractionPause();
+                          setTargetIndex(idx);
+                        }}
+                        className="absolute w-[280px] sm:w-[350px] p-6 rounded-2xl cursor-pointer flex flex-col justify-between select-none"
+                        style={{
+                          background: isActive ? "rgba(232, 81, 10, 0.05)" : "rgba(255, 255, 255, 0.01)",
+                          border: `1px solid ${isActive ? "#e8510a" : "rgba(255, 255, 255, 0.03)"}`,
+                          height: "150px",
+                          boxShadow: isActive ? "0 10px 30px rgba(232, 81, 10, 0.15)" : "none",
+                          pointerEvents: isVisible ? "auto" : "none",
+                        }}
+                        animate={{
+                          x: Math.sin(angleRad) * 240,
+                          z: Math.cos(angleRad) * 120 - 120,
+                          scale: isActive ? 1.05 : 0.75,
+                          opacity: isVisible ? Math.max(0.12, isActive ? 1.0 : 0.4 * Math.max(0, Math.cos(angleRad))) : 0,
+                          rotateY: -relativeIndex * 35,
+                          zIndex: Math.round(10 - Math.abs(relativeIndex) * 5),
+                        }}
+                        whileHover={isActive ? {
+                          scale: 1.08,
+                          y: -2,
+                          boxShadow: "0 15px 35px rgba(232, 81, 10, 0.25)"
+                        } : undefined}
+                        transition={{
+                          type: "spring",
+                          stiffness: 300,
+                          damping: 30
+                        }}
+                      >
+                        <div className="flex justify-between items-start">
+                          <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-500">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          {isActive && (
+                            <motion.span
+                              initial={{ opacity: 0, y: -5 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              className="text-[9px] px-2.5 py-1 rounded-full font-mono uppercase bg-[#e8510a] text-white"
+                            >
+                              Slogan Sélectionné
+                            </motion.span>
+                          )}
+                        </div>
+                        <p className="text-base md:text-lg italic leading-snug mt-2 overflow-hidden line-clamp-3 text-ellipsis text-white"
+                           style={{ fontFamily: "Georgia, serif" }}>
+                          « {slogan} »
+                        </p>
+                      </motion.div>
+                    );
+                  })}
+                </AnimatePresence>
               </motion.div>
-            )}
-            {allSlogans.length > 3 && (
+            </div>
+
+            {/* Right Button */}
+            <button
+              onClick={() => {
+                triggerInteractionPause();
+                nextSlogan();
+              }}
+              className="p-3.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-[#e8510a]/50 text-white transition-all z-30 shrink-0 shadow-lg"
+            >
+              →
+            </button>
+          </div>
+        </motion.div>
+
+        {/* ── PALETTE (Soft Floating Glass Pills) ── */}
+        <motion.div id="palette-container" variants={itemVariants}>
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
+              ✦ Votre palette{allPalettes.length > 0 ? ` (${allPalettes.length} variations)` : ""}
+            </p>
+            {allPalettes.length > 0 && (
               <button
-                onClick={() => setShowAllSlogans((v) => !v)}
+                onClick={() => {
+                  triggerInteractionPause();
+                  setShowAllPalettes((v) => !v);
+                }}
                 className="flex items-center gap-1 text-xs px-3 py-1 rounded-full transition-all"
                 style={{ background: "var(--bg-surface)", color: "var(--text-secondary)", border: "1px solid var(--border-default)" }}
               >
-                {showAllSlogans ? <><ChevronUp size={11} /> Réduire</> : <><ChevronDown size={11} /> Voir les {allSlogans.length}</>}
+                {showAllPalettes ? <><ChevronUp size={11} /> Palette originale</> : <><ChevronDown size={11} /> Voir les {allPalettes.length} variations</>}
               </button>
             )}
           </div>
-        </div>
 
-        <div className="flex flex-col gap-3">
+          {/* Variant filter tabs — only when expanded */}
           <AnimatePresence>
-            {displayedSlogans.map((slogan, idx) => (
-              <motion.button
-                key={slogan + idx}
-                onClick={() => setSelectedSlogan(slogan)}
-                className="w-full text-left px-6 py-5 rounded-2xl transition-all duration-200 relative"
-                style={{
-                  background: selectedSlogan === slogan ? "var(--brand-subtle)" : "var(--bg-elevated)",
-                  border: `2px solid ${selectedSlogan === slogan ? "var(--brand)" : "var(--border-subtle)"}`,
-                  borderLeft: `4px solid ${selectedSlogan === slogan ? "var(--brand)" : "var(--border-default)"}`,
-                }}
-                initial={{ opacity: 0, x: -24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ delay: Math.min(idx * 0.05, 0.5) }}
-                whileHover={{ x: 4 }}
+            {showAllPalettes && variantNames.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="flex flex-wrap gap-2 mb-4 overflow-hidden"
               >
-                <span className="absolute top-4 right-5 text-xs font-mono" style={{ color: "var(--text-tertiary)" }}>
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <p className="text-xl italic pr-8"
-                  style={{ fontFamily: "var(--font-display)", color: selectedSlogan === slogan ? "var(--brand)" : "var(--text-primary)" }}>
-                  {slogan}
-                </p>
-                {selectedSlogan === slogan && (
-                  <span className="text-xs mt-1 block" style={{ color: "var(--brand)" }}>✓ Slogan sélectionné</span>
-                )}
-              </motion.button>
-            ))}
+                {["Toutes", ...variantNames].map((v) => (
+                  <button
+                    key={v}
+                    onClick={() => setActiveVariant(v)}
+                    className="text-xs px-3 py-1.5 rounded-full transition-all"
+                    style={{
+                      background: activeVariant === v ? "#e8510a" : "var(--bg-surface)",
+                      color: activeVariant === v ? "#fff" : "var(--text-secondary)",
+                      border: `1px solid ${activeVariant === v ? "#e8510a" : "var(--border-default)"}`,
+                    }}
+                  >
+                    {v}
+                  </button>
+                ))}
+              </motion.div>
+            )}
           </AnimatePresence>
-        </div>
-      </motion.div>
 
-      {/* ── PALETTE ── */}
-      <motion.div id="palette-container" variants={itemVariants}>
-        <div className="flex items-center justify-between mb-4">
-          <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>
-            ✦ Votre palette{allPalettes.length > 0 ? ` (${allPalettes.length} variations)` : ""}
-          </p>
-          {allPalettes.length > 0 && (
-            <button
-              onClick={() => setShowAllPalettes((v) => !v)}
-              className="flex items-center gap-1 text-xs px-3 py-1 rounded-full transition-all"
-              style={{ background: "var(--bg-surface)", color: "var(--text-secondary)", border: "1px solid var(--border-default)" }}
-            >
-              {showAllPalettes ? <><ChevronUp size={11} /> Palette originale</> : <><ChevronDown size={11} /> Voir les {allPalettes.length} variations</>}
-            </button>
-          )}
-        </div>
-
-        {/* Variant filter tabs — only when expanded */}
-        <AnimatePresence>
-          {showAllPalettes && variantNames.length > 0 && (
+          <AnimatePresence mode="wait">
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="flex flex-wrap gap-2 mb-4 overflow-hidden"
+              key={showAllPalettes ? "all" + activeVariant : "base"}
+              className="flex gap-4 overflow-x-auto pb-4 scrollbar-none py-2 px-1 scroll-smooth flex-nowrap snap-x snap-mandatory"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
             >
-              {["Toutes", ...variantNames].map((v) => (
-                <button
-                  key={v}
-                  onClick={() => setActiveVariant(v)}
-                  className="text-xs px-3 py-1.5 rounded-full transition-all"
-                  style={{
-                    background: activeVariant === v ? "var(--brand)" : "var(--bg-surface)",
-                    color: activeVariant === v ? "#fff" : "var(--text-secondary)",
-                    border: `1px solid ${activeVariant === v ? "var(--brand)" : "var(--border-default)"}`,
+              {(showAllPalettes
+                ? (activeVariant === "Toutes" ? allPalettes : filteredPalettes)
+                : displayedPalettes
+              ).map((color, idx) => (
+                <motion.button
+                  key={(color as any).hex + idx}
+                  onClick={() => copyHex((color as any).hex)}
+                  className="flex flex-col items-center justify-between p-3 rounded-full border border-white/5 bg-white/[0.03] backdrop-blur-md shrink-0 w-24 h-48 relative group snap-center animate-none transition-all duration-300"
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: Math.min(idx * 0.04, 0.8), type: "spring", stiffness: 300, damping: 18 }}
+                  whileHover={{ 
+                    y: -2, 
+                    borderColor: (color as any).hex,
+                    boxShadow: `0 12px 24px ${(color as any).hex}35` 
                   }}
+                  title={`Copier ${(color as any).hex}`}
                 >
-                  {v}
-                </button>
+                  <div className="w-16 h-20 rounded-full relative"
+                    style={{
+                      backgroundColor: (color as any).hex,
+                      boxShadow: `0 4px 12px ${(color as any).hex}30`
+                    }}
+                  >
+                    <AnimatePresence>
+                      {copiedHex === (color as any).hex && (
+                        <motion.div
+                          className="absolute inset-0 rounded-full flex items-center justify-center"
+                          style={{ background: "rgba(0,0,0,0.45)" }}
+                          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                          <Check size={16} color="white" />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                  
+                  <div className="flex flex-col items-center text-center gap-0.5">
+                    <span className="text-[9px] font-mono font-medium truncate max-w-[70px] uppercase text-white">
+                      {color.name?.split(" ").slice(0, 2).join(" ")}
+                    </span>
+                    <span className="text-[8px] font-mono text-neutral-400">
+                      {(color as any).hex}
+                    </span>
+                  </div>
+
+                  {showAllPalettes && (color as any).variant && (
+                    <span className="text-[8px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-neutral-400">
+                      {(color as any).variant}
+                    </span>
+                  )}
+                  <span className="text-[9px] font-mono opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 text-[#e8510a]">
+                    <Copy size={9} /> copier
+                  </span>
+                </motion.button>
               ))}
             </motion.div>
+          </AnimatePresence>
+
+          {isLoadingAssets && allPalettes.length === 0 && (
+            <div className="flex gap-4 mt-2">
+              {[0,1,2,3].map((i) => (
+                <motion.div key={i} className="w-16 h-16 rounded-full"
+                  style={{ background: "var(--bg-surface)" }}
+                  animate={{ opacity: [0.4, 0.8, 0.4] }}
+                  transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.15 }} />
+              ))}
+            </div>
           )}
-        </AnimatePresence>
+        </motion.div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={showAllPalettes ? "all" + activeVariant : "base"}
-            className="flex gap-4 flex-wrap"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {(showAllPalettes
-              ? (activeVariant === "Toutes" ? allPalettes : filteredPalettes)
-              : displayedPalettes
-            ).map((color, idx) => (
-              <motion.button
-                key={(color as any).hex + idx}
-                onClick={() => copyHex((color as any).hex)}
-                className="flex flex-col items-center gap-2 group"
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: Math.min(idx * 0.04, 0.8), type: "spring", stiffness: 300, damping: 18 }}
-                whileHover={{ scale: 1.12 }}
-                title={`Copier ${(color as any).hex}`}
-              >
-                <div className="relative rounded-full shadow-lg"
-                  style={{
-                    width: showAllPalettes ? "48px" : "64px",
-                    height: showAllPalettes ? "48px" : "64px",
-                    backgroundColor: (color as any).hex,
-                    border: "3px solid var(--border-subtle)",
-                    boxShadow: `0 4px 20px ${(color as any).hex}50`
-                  }}>
-                  <AnimatePresence>
-                    {copiedHex === (color as any).hex && (
-                      <motion.div
-                        className="absolute inset-0 rounded-full flex items-center justify-center"
-                        style={{ background: "rgba(0,0,0,0.45)" }}
-                        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                        <Check size={16} color="white" />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-                <span className="text-xs font-semibold text-center max-w-[60px] leading-tight"
-                  style={{ color: "var(--text-primary)", fontSize: showAllPalettes ? "10px" : "12px" }}>
-                  {color.name?.split(" ").slice(0, 2).join(" ")}
-                </span>
-                <span className="text-xs font-mono" style={{ color: "var(--text-tertiary)", fontSize: "10px" }}>
-                  {(color as any).hex}
-                </span>
-                {showAllPalettes && (color as any).variant && (
-                  <span className="text-[9px] px-2 py-0.5 rounded-full"
-                    style={{ background: "var(--bg-surface)", color: "var(--text-tertiary)" }}>
-                    {(color as any).variant}
-                  </span>
-                )}
-                <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1"
-                  style={{ color: "var(--brand)", fontSize: "10px" }}>
-                  <Copy size={9} />copier
-                </span>
-              </motion.button>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        {/* ── BRAND TONE BOX (Glassmorphism Wrap) ── */}
+        <motion.div id="brand-tone-container" variants={itemVariants}
+          className="p-8 rounded-3xl relative overflow-hidden text-center bg-white/[0.03] border border-white/10 backdrop-blur-md"
+          style={{
+            boxShadow: "inset 0 1px 1px rgba(255, 255, 255, 0.1)"
+          }}
+        >
+          <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full opacity-10 pointer-events-none"
+            style={{ background: "#e8510a", filter: "blur(50px)" }} />
+          <p className="text-xs font-semibold uppercase tracking-widest mb-4 text-neutral-400">
+            ✦ Le ton de votre marque
+          </p>
+          <motion.p className="text-3xl md:text-4xl font-bold mb-5"
+            style={{ fontFamily: "var(--font-display)", color: "var(--text-primary)" }}
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.6 }}>
+            {brandDNA.tone || "—"}
+          </motion.p>
+          <motion.span
+            className="inline-block px-8 py-3 rounded-full text-sm font-medium"
+            style={{ background: "rgba(232,81,10,0.1)", color: "#e8510a", border: "1px solid rgba(232,81,10,0.3)" }}
+            initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.9, type: "spring", stiffness: 200 }}>
+            ✦ {brandDNA.tone || "—"} ✦
+          </motion.span>
+        </motion.div>
 
-        {isLoadingAssets && allPalettes.length === 0 && (
-          <div className="flex gap-4 mt-2">
-            {[0,1,2,3].map((i) => (
-              <motion.div key={i} className="w-16 h-16 rounded-full"
-                style={{ background: "var(--bg-surface)" }}
-                animate={{ opacity: [0.4, 0.8, 0.4] }}
-                transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.15 }} />
-            ))}
-          </div>
-        )}
+        {/* ── CTA BUTTONS ── */}
+        <motion.div variants={itemVariants} className="flex justify-between items-center pt-2">
+          <button onClick={prevStep} className="px-6 py-3 rounded-full text-sm transition-all"
+            style={{ border: "1.5px solid var(--border-default)", color: "var(--text-secondary)" }}>
+            ← Retour
+          </button>
+          <motion.button
+            id="dna-next-btn"
+            onClick={nextStep}
+            className="group px-8 py-4 rounded-full text-base font-semibold text-white flex items-center gap-2 relative transition-all duration-300"
+            style={{ backgroundColor: "#e8510a", fontFamily: "var(--font-ui)" }}
+            whileHover={{ 
+              scale: 1.02, 
+              boxShadow: "0 0 30px rgba(232, 81, 10, 0.5)" 
+            }}
+            whileTap={{ scale: 0.98 }}>
+            <span>Voir mon identité visuelle</span>
+            <span className="transform transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+          </motion.button>
+        </motion.div>
       </motion.div>
-
-      {/* ── TON DE MARQUE ── */}
-      <motion.div id="brand-tone-container" variants={itemVariants}
-        className="p-8 rounded-3xl relative overflow-hidden text-center"
-        style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-subtle)" }}>
-        <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full opacity-10 pointer-events-none"
-          style={{ background: "var(--brand)", filter: "blur(50px)" }} />
-        <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: "var(--text-tertiary)" }}>
-          ✦ Le ton de votre marque
-        </p>
-        <motion.p className="text-3xl md:text-4xl font-bold mb-5"
-          style={{ fontFamily: "var(--font-display)", color: "var(--text-primary)" }}
-          initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.6 }}>
-          {brandDNA.tone || "—"}
-        </motion.p>
-        <motion.span
-          className="inline-block px-8 py-3 rounded-full text-sm font-medium"
-          style={{ background: "var(--brand-subtle)", color: "var(--brand)", border: "1px solid var(--brand)" }}
-          initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.9, type: "spring", stiffness: 200 }}>
-          ✦ {brandDNA.tone || "—"} ✦
-        </motion.span>
-      </motion.div>
-
-      {/* ── CTA ── */}
-      <motion.div variants={itemVariants} className="flex justify-between items-center pt-2">
-        <button onClick={prevStep} className="px-6 py-3 rounded-full text-sm transition-all"
-          style={{ border: "1.5px solid var(--border-default)", color: "var(--text-secondary)" }}>
-          ← Retour
-        </button>
-        <motion.button
-          id="dna-next-btn"
-          onClick={nextStep}
-          className="px-8 py-4 rounded-full text-base font-semibold text-white"
-          style={{ background: "var(--brand)", fontFamily: "var(--font-ui)" }}
-          whileHover={{ scale: 1.03, boxShadow: "0 0 40px rgba(249,115,22,0.4)" }}
-          whileTap={{ scale: 0.97 }}>
-          Voir mon identité visuelle →
-        </motion.button>
-      </motion.div>
-    </motion.div>
+    </div>
   );
 }

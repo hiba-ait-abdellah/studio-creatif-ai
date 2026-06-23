@@ -1,31 +1,55 @@
-
-
-
 "use client";
-
 import { useStudioStore } from "../../store/useStudioStore";
 import dynamic from "next/dynamic";
 import { Download } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-
 const ThreeScene = dynamic(() => import("../ThreeScene"), { ssr: false });
-
+function AmbientVisualBlobs() {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+      <div className="absolute inset-0 filter blur-[120px] opacity-40 mix-blend-screen">
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 0.9, 1],
+            x: [-100, 100, -50, -100],
+            y: [-50, 50, 100, -50],
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/4 left-1/3 w-[500px] h-[500px] rounded-full bg-gradient-to-tr from-[#e8510a]/20 via-orange-500/10 to-transparent"
+        />
+        <motion.div
+          animate={{
+            scale: [1.1, 0.85, 1.2, 1.1],
+            x: [100, -100, 50, 100],
+            y: [50, -50, -100, 50],
+          }}
+          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-1/4 right-1/3 w-[600px] h-[600px] rounded-full bg-gradient-to-bl from-white/10 via-neutral-400/5 to-transparent"
+        />
+      </div>
+    </div>
+  );
+}
 export default function Step4VisualStudio() {
-  // --- FIX: Get the correct selectedSlogan from the store ---
   const { generatedBrand, selectedSlogan, nextStep, prevStep } = useStudioStore();
-
   if (!generatedBrand) {
-    return <div className="text-center py-12">Génération en cours...</div>;
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="flex flex-col items-center gap-4">
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+            className="w-8 h-8 border-2 border-t-transparent border-[#e8510a] rounded-full"
+          />
+          <p className="text-sm font-mono text-neutral-400 uppercase tracking-wider">Génération en cours...</p>
+        </div>
+      </div>
+    );
   }
-
   const { brandDNA, posterImageUrl, labelImageUrl, brandName } = generatedBrand;
-  
-  // --- FIX: Use the globally selected slogan, or fallback to the first one ---
   const posterSlogan = selectedSlogan || brandDNA.slogans[0] || "";
-
   const handleDownloadPoster = async () => {
-    // This is for downloading the background image. A full poster download would require html2canvas.
     if (!posterImageUrl) return;
     const response = await fetch(posterImageUrl);
     const blob = await response.blob();
@@ -36,71 +60,160 @@ export default function Step4VisualStudio() {
     a.click();
     window.URL.revokeObjectURL(url);
   };
-
+  const containerVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.15,
+      }
+    }
+  };
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 18
+      }
+    }
+  };
   return (
-    <div className="flex flex-col gap-8 w-full max-w-6xl mx-auto py-8">
-      <div className="text-center">
-        <span className="text-xs font-mono uppercase tracking-wider text-[var(--brand)]">Étape 04</span>
-        <h2 className="text-4xl font-display font-semibold mt-2">L'Atelier Visuel Live</h2>
-        <p className="text-[var(--text-secondary)] text-sm mt-1">Votre produit prend vie en 3D et en affiche publicitaire</p>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-8">
-        {/* LEFT: 3D Packaging */}
-        <motion.div id="packaging-3d-container" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="flex flex-col gap-4">
-          <h3 className="text-xl font-display font-semibold">Votre packaging</h3>
-          <div className="bg-[var(--bg-elevated)] rounded-[20px] border border-[var(--border-subtle)] overflow-hidden shadow-lg">
-            <ThreeScene modelType={brandDNA.modelType} labelUrl={labelImageUrl} paletteColors={brandDNA.palette} />
-          </div>
+    <div className="relative w-full min-h-[calc(100vh-140px)] flex flex-col justify-center items-center py-8 font-sans">
+      <AmbientVisualBlobs />
+      <motion.div
+        className="relative z-10 w-full max-w-6xl px-4 flex flex-col gap-12"
+        variants={containerVariants}
+        initial="hidden"
+        animate="show"
+      >
+        <motion.div variants={itemVariants} className="text-center">
+          <span className="text-xs font-mono uppercase tracking-widest px-4 py-1.5 rounded-full"
+            style={{ background: "rgba(232,81,10,0.1)", color: "#e8510a", border: "1px solid rgba(232,81,10,0.3)" }}>
+            ✦ Étape 04 — Atelier Visuel Live
+          </span>
+          <h1 className="mt-5 font-bold leading-none tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.5rem, 6vw, 4.5rem)" }}>
+            L'Atelier Visuel Live
+          </h1>
+          <p className="mt-3 text-neutral-400 text-sm md:text-base font-mono uppercase tracking-wider">
+            Votre produit prend vie en 3D et en affiche publicitaire
+          </p>
         </motion.div>
-
-        {/* RIGHT: Poster */}
-        <motion.div id="poster-container" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: 0.2 }} className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xl font-display font-semibold">Votre affiche</h3>
-            <button id="download-poster-btn" onClick={handleDownloadPoster} className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors">
-              <Download size={14} />
-              Télécharger l'image
-            </button>
-          </div>
-
-          <div className="relative group bg-[var(--bg-surface)] rounded-[20px] border border-[var(--border-subtle)] overflow-hidden shadow-lg aspect-square">
-            {posterImageUrl ? (
-              <>
-                <Image src={posterImageUrl} alt="Affiche produit" fill className="object-cover" unoptimized />
-                <div className="absolute inset-0 flex flex-col p-6 md:p-8 text-white bg-gradient-to-t from-black/50 via-black/10 to-transparent">
-                  <div className="flex justify-between items-start w-full">
-                    <h3 className="font-display text-5xl md:text-6xl font-bold leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-                      {brandName}
-                    </h3>
-                    <div className="text-xs uppercase bg-black/30 backdrop-blur-sm text-white font-mono px-3 py-1.5 rounded-full border border-white/20">
-                      Prêt à publier
+        <div className="flex flex-col lg:flex-row gap-16 items-center justify-center w-full z-10">
+          <motion.div
+            variants={itemVariants}
+            className="flex-1 flex flex-col items-center justify-center relative w-full"
+          >
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full bg-gradient-to-tr from-[#e8510a]/10 via-[#e8510a]/5 to-transparent filter blur-3xl opacity-75" />
+              <div className="absolute bottom-[20px] w-[260px] h-[60px] sm:w-[320px] sm:h-[80px] bg-white/[0.02] border border-white/10 rounded-full filter blur-[1px] shadow-[0_20px_50px_rgba(0,0,0,0.8),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
+                style={{ transform: "perspective(800px) rotateX(70deg)" }} />
+            </div>
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="relative w-full max-w-[340px] sm:max-w-[420px] h-[380px] sm:h-[460px] cursor-grab active:cursor-grabbing z-10"
+            >
+              <ThreeScene modelType={brandDNA.modelType} labelUrl={labelImageUrl} paletteColors={brandDNA.palette} />
+            </motion.div>
+            <div className="mt-6 text-center z-10">
+              <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-400 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-md">
+                ✦ Rendu 3D Interactif
+              </span>
+            </div>
+          </motion.div>
+          <motion.div
+            variants={itemVariants}
+            className="flex-1 flex flex-col items-center justify-center w-full"
+          >
+            <motion.div
+              className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[3/4] rounded-[24px] border border-white/10 bg-black/40 backdrop-blur-md overflow-hidden group shadow-[0_30px_60px_rgba(0,0,0,0.6),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
+              whileHover={{
+                scale: 1.02,
+                y: -5,
+                boxShadow: "0 40px 80px rgba(232,81,10,0.15), inset 0 1px 2px rgba(255,255,255,0.15)"
+              }}
+              transition={{ type: "spring", stiffness: 200, damping: 25 }}
+            >
+              {posterImageUrl ? (
+                <>
+                  <Image src={posterImageUrl} alt="Affiche produit" fill className="object-cover transition-transform duration-700 group-hover:scale-105" unoptimized />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-90 mix-blend-multiply pointer-events-none" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0)_20%,rgba(0,0,0,0.85)_100%)] pointer-events-none" />
+                  <button
+                    id="download-poster-btn"
+                    onClick={handleDownloadPoster}
+                    className="absolute top-4 right-4 z-30 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-medium tracking-wider uppercase border border-white/20 bg-black/40 hover:bg-white hover:text-black hover:border-white transition-all duration-300 backdrop-blur-md shadow-lg"
+                  >
+                    <Download size={12} />
+                    <span>Exporter</span>
+                  </button>
+                  <div className="absolute inset-0 bg-noise opacity-[0.015] pointer-events-none" />
+                  <div className="absolute inset-0 flex flex-col p-8 sm:p-10 text-white pointer-events-none justify-between">
+                    <div className="flex justify-between items-start w-full">
+                      <h3 className="font-bold tracking-tight uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] text-white"
+                        style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+                        {brandName}
+                      </h3>
+                      <div className="text-[9px] tracking-widest font-mono uppercase bg-white/10 border border-white/20 text-white px-3 py-1.5 rounded-full backdrop-blur-md">
+                        PRÊT À PUBLIER
+                      </div>
+                    </div>
+                    <div className="w-full text-center mt-auto">
+                      <p className="text-xl sm:text-2xl italic leading-relaxed text-neutral-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] max-w-[95%] mx-auto"
+                        style={{ fontFamily: "Georgia, serif" }}>
+                        « {posterSlogan} »
+                      </p>
                     </div>
                   </div>
-                  <div className="mt-auto">
-                    <p className="font-display text-2xl md:text-3xl italic drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-                      « {posterSlogan} »
-                    </p>
-                  </div>
+                </>
+              ) : (
+                <div className="flex flex-col items-center justify-center h-full gap-3 p-6 text-center">
+                  <motion.div
+                    animate={{ scale: [1, 1.05, 1], opacity: [0.5, 0.8, 0.5] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                    className="text-neutral-400 text-sm font-mono uppercase tracking-widest"
+                  >
+                    Création de l'affiche en cours...
+                  </motion.div>
                 </div>
-              </>
-            ) : (
-              <div className="flex items-center justify-center h-full">
-                <p className="animate-pulse text-[var(--text-tertiary)] text-sm">Génération en cours...</p>
-              </div>
-            )}
-          </div>
+              )}
+            </motion.div>
+            
+            <div className="mt-6 text-center z-10">
+              <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-400 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-md">
+                ✦ Campagne Editoriale
+              </span>
+            </div>
+          </motion.div>
+        </div>
+        <motion.div variants={itemVariants} className="flex justify-between items-center pt-6 z-20">
+          <button onClick={prevStep} className="px-6 py-3 rounded-full text-sm border border-white/10 hover:border-white/30 bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white transition-all">
+            ← Retour
+          </button>
+          <motion.button
+            id="studio-next-btn"
+            onClick={nextStep}
+            className="group px-8 py-4 rounded-full text-base font-semibold text-white flex items-center gap-2 relative overflow-hidden transition-all duration-300"
+            style={{ 
+              background: "linear-gradient(135deg, #e8510a 0%, #ff621e 100%)", 
+              boxShadow: "0 0 30px rgba(232, 81, 10, 0.4)",
+              fontFamily: "var(--font-ui)"
+            }}
+            whileHover={{ 
+              scale: 1.02, 
+              boxShadow: "0 0 40px rgba(232, 81, 10, 0.6)" 
+            }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <span>Voir le script réseaux sociaux</span>
+            <span className="transform transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+          </motion.button>
         </motion.div>
-      </div>
-
-      <div className="flex justify-between items-center mt-8">
-        <button onClick={prevStep} className="px-6 py-2.5 rounded-full border border-[var(--border-default)] hover:border-[var(--brand)]">
-          ← Retour
-        </button>
-        <button id="studio-next-btn" onClick={nextStep} className="px-8 py-2.5 rounded-full bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white font-medium">
-          Voir le script réseaux sociaux →
-        </button>
-      </div>
+      </motion.div>
     </div>
   );
 }

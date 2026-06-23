@@ -384,3 +384,17 @@ body::after {
     transform: scale(1.1);
   }
 }
+
+/* ── Step1Brief Redesign Custom Styles ── */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 2.5s infinite ease-in-out;
+}
+
+.text-glow {
+  text-shadow: 0 0 40px rgba(249, 115, 22, 0.15);
+}

@@ -1,14 +1,13 @@
 "use client";
 
 import { useStudioStore } from "../store/useStudioStore";
-import { Check } from "lucide-react";
 
 export default function StepProgress() {
   const { currentStep, maxStepReached, setStep } = useStudioStore();
   const steps = [1, 2, 3, 4, 5, 6];
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2" id="step-progress-dashes">
       {steps.map((step) => {
         const isCompleted = step < currentStep;
         const isActive = step === currentStep;
@@ -19,18 +18,18 @@ export default function StepProgress() {
             key={step}
             disabled={!isSelectable}
             onClick={() => setStep(step)}
-            className={`flex items-center justify-center w-8 h-8 rounded-full border text-xs font-medium transition-all ${
-              isCompleted
-                ? "bg-primary-500 border-primary-500 text-white"
-                : isActive
-                ? "border-primary-500 text-primary-500 font-semibold"
-                : "border-border-default text-text-tertiary"
-            } ${isSelectable ? "cursor-pointer" : "cursor-not-allowed opacity-50"}`}
-          >
-            {isCompleted ? <Check size={12} /> : step}
-          </button>
+            className={`h-1 rounded-full transition-all duration-300 ease-in-out ${
+              isActive
+                ? "w-8 bg-brand shadow-[0_0_8px_rgba(249,115,22,0.6)]"
+                : isCompleted
+                ? "w-4 bg-brand/50"
+                : "w-2 bg-neutral-700 hover:bg-neutral-600"
+            } ${isSelectable ? "cursor-pointer" : "cursor-not-allowed opacity-40"}`}
+            title={`Étape ${step}`}
+          />
         );
       })}
     </div>
   );
 }
+
