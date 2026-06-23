@@ -345,7 +345,7 @@ export default function Step3BrandDNA() {
                 triggerInteractionPause();
                 prevSlogan();
               }}
-              className="p-3.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-[#e8510a]/50 text-white transition-all z-30 shrink-0 shadow-lg"
+              className="p-3.5 rounded-full border border-border-default bg-bg-surface/50 hover:bg-bg-surface hover:border-brand/50 text-text-primary transition-all z-30 shrink-0 shadow-lg"
             >
               ←
             </button>
@@ -393,8 +393,8 @@ export default function Step3BrandDNA() {
                         }}
                         className="absolute w-[280px] sm:w-[350px] p-6 rounded-2xl cursor-pointer flex flex-col justify-between select-none"
                         style={{
-                          background: isActive ? "rgba(232, 81, 10, 0.05)" : "rgba(255, 255, 255, 0.01)",
-                          border: `1px solid ${isActive ? "#e8510a" : "rgba(255, 255, 255, 0.03)"}`,
+                          background: isActive ? "var(--brand-subtle)" : "var(--bg-surface)",
+                          border: `1px solid ${isActive ? "var(--brand)" : "var(--border-subtle)"}`,
                           height: "150px",
                           boxShadow: isActive ? "0 10px 30px rgba(232, 81, 10, 0.15)" : "none",
                           pointerEvents: isVisible ? "auto" : "none",
@@ -432,7 +432,7 @@ export default function Step3BrandDNA() {
                             </motion.span>
                           )}
                         </div>
-                        <p className="text-base md:text-lg italic leading-snug mt-2 overflow-hidden line-clamp-3 text-ellipsis text-white"
+                        <p className="text-base md:text-lg italic leading-snug mt-2 overflow-hidden line-clamp-3 text-ellipsis text-text-primary"
                            style={{ fontFamily: "Georgia, serif" }}>
                           « {slogan} »
                         </p>
@@ -449,7 +449,7 @@ export default function Step3BrandDNA() {
                 triggerInteractionPause();
                 nextSlogan();
               }}
-              className="p-3.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-[#e8510a]/50 text-white transition-all z-30 shrink-0 shadow-lg"
+              className="p-3.5 rounded-full border border-border-default bg-bg-surface/50 hover:bg-bg-surface hover:border-brand/50 text-text-primary transition-all z-30 shrink-0 shadow-lg"
             >
               →
             </button>
@@ -519,7 +519,7 @@ export default function Step3BrandDNA() {
                 <motion.button
                   key={(color as any).hex + idx}
                   onClick={() => copyHex((color as any).hex)}
-                  className="flex flex-col items-center justify-between p-3 rounded-full border border-white/5 bg-white/[0.03] backdrop-blur-md shrink-0 w-24 h-48 relative group snap-center animate-none transition-all duration-300"
+                  className="flex flex-col items-center justify-between p-3 rounded-full border border-border-subtle bg-bg-surface/30 backdrop-blur-md shrink-0 w-24 h-48 relative group snap-center animate-none transition-all duration-300"
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: Math.min(idx * 0.04, 0.8), type: "spring", stiffness: 300, damping: 18 }}
@@ -549,16 +549,16 @@ export default function Step3BrandDNA() {
                   </div>
                   
                   <div className="flex flex-col items-center text-center gap-0.5">
-                    <span className="text-[9px] font-mono font-medium truncate max-w-[70px] uppercase text-white">
+                    <span className="text-[9px] font-mono font-medium truncate max-w-[70px] uppercase text-text-primary">
                       {color.name?.split(" ").slice(0, 2).join(" ")}
                     </span>
-                    <span className="text-[8px] font-mono text-neutral-400">
+                    <span className="text-[8px] font-mono text-text-secondary">
                       {(color as any).hex}
                     </span>
                   </div>
 
                   {showAllPalettes && (color as any).variant && (
-                    <span className="text-[8px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-neutral-400">
+                    <span className="text-[8px] font-mono px-2 py-0.5 rounded-full bg-bg-surface border border-border-subtle text-text-secondary">
                       {(color as any).variant}
                     </span>
                   )}
@@ -584,7 +584,7 @@ export default function Step3BrandDNA() {
 
         {/* ── BRAND TONE BOX (Glassmorphism Wrap) ── */}
         <motion.div id="brand-tone-container" variants={itemVariants}
-          className="p-8 rounded-3xl relative overflow-hidden text-center bg-white/[0.03] border border-white/10 backdrop-blur-md"
+          className="p-8 rounded-3xl relative overflow-hidden text-center bg-bg-surface/30 border border-border-default backdrop-blur-md"
           style={{
             boxShadow: "inset 0 1px 1px rgba(255, 255, 255, 0.1)"
           }}

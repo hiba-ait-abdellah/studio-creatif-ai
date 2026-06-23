@@ -12,10 +12,10 @@ const ALL_SECTORS = [
   { id: "mode", icon: "👗", label: "Mode" },
   { id: "agriculture", icon: "🌿", label: "Agriculture" },
   { id: "tourisme", icon: "🏄", label: "Tourisme" },
-  { id: "boisson", icon: "🍯", label: "Boisson" },
+  { id: "boisson", icon: "🍶", label: "Boisson" },
   { id: "bien-être", icon: "✨", label: "Bien-être" },
-  { id: "gastronomie", icon: "🍽️", label: "Gastronomie" },
-  { id: "tech", icon: "💡", label: "Tech & Digital" },
+  { id: "gastronomie", icon: "🍽️", label: "Restauration" },
+  { id: "tech", icon: "💡", label: "Tech" },
 ];
 
 function scoreSectors(text: string): Array<{ sector: typeof ALL_SECTORS[0]; score: number; reason: string }> {
@@ -494,7 +494,7 @@ export default function Step1Brief() {
                   transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
                   className="mb-6 self-start"
                 >
-                  <span className="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/60 border border-brand/20 text-brand shadow-[0_0_15px_rgba(249,115,22,0.08)] overflow-hidden group">
+                  <span className="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-surface border border-brand/20 text-brand shadow-[0_0_15px_rgba(249,115,22,0.08)] overflow-hidden group">
                     <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-brand/10 to-transparent -translate-x-full animate-shimmer" />
                     <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
                     <span className="text-[9px] font-mono tracking-[0.22em] font-bold uppercase text-neutral-200">
@@ -539,7 +539,7 @@ export default function Step1Brief() {
                   </label>
                   
                   {/* Glassmorphic Textarea Container */}
-                  <div className="relative rounded-2xl border border-neutral-800 bg-[#141210]/40 backdrop-blur-md p-5 transition-all duration-300 focus-within:border-brand/40 focus-within:shadow-[0_0_20px_rgba(249,115,22,0.12)] hover:border-neutral-700">
+                  <div className="relative rounded-2xl border border-border-default bg-bg-surface/40 backdrop-blur-md p-5 transition-all duration-300 focus-within:border-brand/40 focus-within:shadow-[0_0_20px_rgba(249,115,22,0.12)] hover:border-border-strong">
                     <textarea
                       ref={textareaRef}
                       id="brief-textarea"
@@ -561,7 +561,7 @@ export default function Step1Brief() {
                         className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 border ${
                           isRecording
                             ? "bg-red-500 border-red-500 text-white shadow-[0_0_15px_rgba(239,68,68,0.4)]"
-                            : "bg-neutral-900/80 border-neutral-800 text-text-secondary hover:text-text-primary hover:border-neutral-700"
+                            : "bg-bg-elevated/80 border-border-default text-text-secondary hover:text-text-primary hover:border-border-strong"
                         }`}
                         title={isRecording ? "Arrêter l'enregistrement" : "Dicter votre brief"}
                       >
@@ -619,16 +619,16 @@ export default function Step1Brief() {
                         <motion.button
                           key={ex}
                           onClick={() => setBriefText(ex.replace(/^[^\s]+ /, ""))}
-                          whileHover={{ y: -2, boxShadow: "0 4px 10px rgba(0,0,0,0.15)", borderColor: "rgba(255,255,255,0.12)" }}
+                          whileHover={{ y: -2, boxShadow: "0 4px 10px rgba(0,0,0,0.15)", borderColor: "var(--border-default)" }}
                           whileTap={{ scale: 0.96 }}
-                          className="text-xs px-3 py-1.5 rounded-lg border border-neutral-800 bg-[#141210]/60 text-text-secondary hover:text-text-primary transition-all duration-200"
+                          className="text-xs px-3 py-1.5 rounded-lg border border-border-default bg-bg-surface/60 text-text-secondary hover:text-text-primary transition-all duration-200"
                         >
                           {ex}
                         </motion.button>
                       ))}
                     </div>
                     
-                    <span className="text-[10px] font-mono text-text-tertiary self-end sm:self-center bg-neutral-900/60 px-2.5 py-1 rounded-md border border-neutral-800">
+                    <span className="text-[10px] font-mono text-text-tertiary self-end sm:self-center bg-bg-surface border border-border-default px-2.5 py-1 rounded-md">
                       {briefText.length} car.
                     </span>
                   </div>
@@ -636,7 +636,7 @@ export default function Step1Brief() {
 
                 {/* 2. SECTOR SELECTION */}
                 <div id="sector-section-container" className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between border-b border-neutral-900 pb-2">
+                  <div className="flex items-center justify-between border-b border-border-subtle pb-2">
                     <label className="text-[10px] font-bold font-sans uppercase tracking-[0.2em] text-text-tertiary">
                       Secteur d'activité
                     </label>
@@ -684,52 +684,29 @@ export default function Step1Brief() {
                           <span>Secteurs recommandés d'après votre brief</span>
                         </div>
 
-                        {/* Suggestion cards */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {/* Suggestion pills */}
+                        <div className="flex flex-wrap gap-2.5">
                           {suggestions.map((s, i) => {
                             const isSelected = selectedSector === s.sector.id && !customSectorLabel;
-                            const isJust = justSelected === s.sector.id;
                             
                             return (
                               <motion.button
                                 key={s.sector.id}
                                 onClick={() => handleSelectSector(s.sector.id)}
-                                initial={{ opacity: 0, y: 10 }}
+                                initial={{ opacity: 0, y: 5 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.05, duration: 0.35 }}
-                                whileHover={{ y: -3, borderColor: isSelected ? "var(--brand)" : "rgba(255,255,255,0.15)" }}
+                                whileHover={{ y: -1, borderColor: isSelected ? "var(--brand)" : "var(--border-strong)" }}
                                 whileTap={{ scale: 0.98 }}
-                                className={`relative text-left p-4 rounded-xl border transition-all duration-300 overflow-hidden ${
+                                className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-medium transition-all duration-300 ${
                                   isSelected
-                                    ? "bg-brand/5 border-brand shadow-[0_0_15px_rgba(249,115,22,0.15)] text-text-primary"
-                                    : "bg-[#141210]/40 border-neutral-800 text-text-secondary hover:text-text-primary"
+                                    ? "bg-brand/15 border-brand text-brand font-semibold shadow-[0_0_15px_rgba(249,115,22,0.15)]"
+                                    : "bg-bg-surface/40 border-border-default text-text-secondary hover:text-text-primary hover:border-border-strong"
                                 }`}
                               >
-                                <AnimatePresence>
-                                  {isSelected && (
-                                    <motion.div
-                                      initial={{ scale: 0, opacity: 0 }}
-                                      animate={{ scale: 1, opacity: 1 }}
-                                      exit={{ scale: 0, opacity: 0 }}
-                                      className="absolute top-3 right-3 w-4.5 h-4.5 rounded-full flex items-center justify-center"
-                                      style={{ background: "var(--brand)" }}
-                                    >
-                                      <Check size={10} className="text-white stroke-[3]" />
-                                    </motion.div>
-                                  )}
-                                </AnimatePresence>
-
-                                <div className="flex items-start gap-3">
-                                  <span className="text-2xl mt-0.5">{s.sector.icon}</span>
-                                  <div>
-                                    <p className="text-sm font-semibold">
-                                      {s.sector.label}
-                                    </p>
-                                    <p className="text-[11px] text-text-tertiary mt-0.5 font-medium leading-tight">
-                                      {s.reason}
-                                    </p>
-                                  </div>
-                                </div>
+                                <span className="text-base">{s.sector.icon}</span>
+                                <span className="font-sans font-medium">{s.sector.label}</span>
+                                <span className="text-[10px] text-text-tertiary font-normal">({s.reason})</span>
                               </motion.button>
                             );
                           })}
@@ -743,7 +720,7 @@ export default function Step1Brief() {
                         </button>
                       </motion.div>
                     ) : (
-                      // ALL SECTORS GRID
+                      // ALL SECTORS PILLS
                       <motion.div
                         key="all"
                         initial={{ opacity: 0, y: 10 }}
@@ -768,7 +745,7 @@ export default function Step1Brief() {
                           </button>
                         )}
 
-                        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
+                        <div className="flex flex-wrap gap-2.5">
                           {ALL_SECTORS.map((sec) => {
                             const isSelected = selectedSector === sec.id && !customSectorLabel;
                             
@@ -776,29 +753,16 @@ export default function Step1Brief() {
                               <motion.button
                                 key={sec.id}
                                 onClick={() => handleSelectSector(sec.id)}
-                                whileHover={{ y: -3, borderColor: isSelected ? "var(--brand)" : "rgba(255,255,255,0.15)" }}
-                                whileTap={{ scale: 0.97 }}
-                                className={`relative flex flex-col items-center justify-center p-5 rounded-xl border text-center transition-all duration-300 ${
+                                whileHover={{ y: -1, borderColor: isSelected ? "var(--brand)" : "var(--border-strong)" }}
+                                whileTap={{ scale: 0.98 }}
+                                className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-medium transition-all duration-300 ${
                                   isSelected
-                                    ? "bg-brand/5 border-brand shadow-[0_0_15px_rgba(249,115,22,0.15)] text-text-primary"
-                                    : "bg-[#141210]/40 border-neutral-800 text-text-secondary hover:text-text-primary hover:border-neutral-700"
+                                    ? "bg-brand/15 border-brand text-brand font-semibold shadow-[0_0_15px_rgba(249,115,22,0.15)]"
+                                    : "bg-bg-surface/40 border-border-default text-text-secondary hover:text-text-primary hover:border-border-strong"
                                 }`}
                               >
-                                <AnimatePresence>
-                                  {isSelected && (
-                                    <motion.div
-                                      initial={{ scale: 0, opacity: 0 }}
-                                      animate={{ scale: 1, opacity: 1 }}
-                                      exit={{ scale: 0, opacity: 0 }}
-                                      className="absolute top-2.5 right-2.5 w-4 h-4 rounded-full bg-brand flex items-center justify-center"
-                                    >
-                                      <Check size={10} className="text-white stroke-[3]" />
-                                    </motion.div>
-                                  )}
-                                </AnimatePresence>
-
-                                <span className="text-2xl mb-2.5">{sec.icon}</span>
-                                <span className="text-[11px] font-bold font-sans uppercase tracking-wider">{sec.label}</span>
+                                <span className="text-base">{sec.icon}</span>
+                                <span className="font-sans font-medium">{sec.label}</span>
                               </motion.button>
                             );
                           })}
@@ -885,12 +849,12 @@ export default function Step1Brief() {
                         <motion.button
                           key={kw}
                           onClick={() => toggleKeyword(kw)}
-                          whileHover={{ y: -2, borderColor: isSelected ? "var(--brand)" : "rgba(255,255,255,0.12)" }}
+                          whileHover={{ y: -2, borderColor: isSelected ? "var(--brand)" : "var(--border-default)" }}
                           whileTap={{ scale: 0.96 }}
                           className={`px-3.5 py-1.5 rounded-lg border text-xs font-medium transition-all duration-300 ${
                             isSelected
                               ? "bg-brand/10 border-brand text-brand font-semibold shadow-[0_0_10px_rgba(249,115,22,0.1)]"
-                              : "bg-[#141210]/60 border-neutral-800 text-text-secondary hover:text-text-primary"
+                              : "bg-bg-surface/60 border-border-default text-text-secondary hover:text-text-primary"
                           }`}
                         >
                           #{kw}
@@ -911,7 +875,7 @@ export default function Step1Brief() {
                     className={`relative px-8 py-4 rounded-full text-sm font-bold uppercase tracking-widest transition-all duration-300 flex items-center gap-2 overflow-hidden ${
                       selectedSector
                         ? "bg-gradient-to-r from-brand to-[#C1440E] text-white"
-                        : "bg-neutral-800/40 border border-neutral-700 text-neutral-500 cursor-not-allowed"
+                        : "bg-bg-surface border border-border-default text-text-tertiary/50 cursor-not-allowed"
                     }`}
                   >
                     {/* Shimmer sweeping shine effect when active */}

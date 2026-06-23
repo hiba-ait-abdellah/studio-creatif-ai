@@ -125,7 +125,7 @@ export default function GuideAvatar() {
             }}
           >
             {/* Minimalist Glassmorphic Hint Tooltip Bubble */}
-            <div className="bg-[#0f0e0c]/90 border border-neutral-800/80 backdrop-blur-md px-2.5 py-0.5 rounded-lg text-[9px] font-bold tracking-widest text-[#e8510a] uppercase shadow-md mb-1.5 font-mono select-none">
+            <div className="bg-bg-elevated/90 border border-border-default backdrop-blur-md px-2.5 py-0.5 rounded-lg text-[9px] font-bold tracking-widest text-brand uppercase shadow-md mb-1.5 font-mono select-none">
               {config.hint}
             </div>
 

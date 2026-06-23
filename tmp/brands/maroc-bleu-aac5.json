@@ -1,0 +1,82 @@
+{
+  "id": "maroc-bleu-aac5",
+  "brandName": "Maroc Bleu",
+  "tagline": "Vagues de liberté",
+  "moodWords": [
+    "serein",
+    "authentique",
+    "libre",
+    "sauvage",
+    "lumineux"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "vivre-le-maroc",
+  "brandDNA": {
+    "slogans": [
+      "Ride les vagues",
+      "Soleil sur peau",
+      "Mer sans fin",
+      "Vent dans cheveux",
+      "Côte sauvage"
+    ],
+    "palette": [
+      {
+        "name": "Azur profond",
+        "hex": "#3498db",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable chaud",
+        "hex": "#f5f5dc",
+        "role": "secondaire"
+      },
+      {
+        "name": "Coral vif",
+        "hex": "#ff99cc",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit étoilée",
+        "hex": "#2f4f7f",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'essence de la liberté absolue",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur les vagues, les surfeurs se préparent pour une journée de liberté. La mer étend ses bras, invitante et sauvage.",
+    "gestures": [
+      "main tendue",
+      "cheveux au vent",
+      " regards vers l'horizon"
+    ],
+    "voiceover": "Je vais wach le soleil se coucher sur les vagues, zwin avec le vent, dyal la mer qui m'appelle, bghit vivre ce moment, kayen dans mon cœur",
+    "hashtags": [
+      "#MarocBleu",
+      "#SurfTaghazout",
+      "#VaguesDeLiberte",
+      "#CoteSauvage",
+      "#SoleilSurPeau",
+      "#VentDansCheveux",
+      "#MerSansFin",
+      "#LiberteAbsolue"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

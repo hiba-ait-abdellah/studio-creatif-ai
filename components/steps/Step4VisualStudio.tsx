@@ -94,7 +94,7 @@ export default function Step4VisualStudio() {
             style={{ background: "rgba(232,81,10,0.1)", color: "#e8510a", border: "1px solid rgba(232,81,10,0.3)" }}>
             ✦ Étape 04 — Atelier Visuel Live
           </span>
-          <h1 className="mt-5 font-bold leading-none tracking-tight text-white"
+          <h1 className="mt-5 font-bold leading-none tracking-tight text-text-primary"
             style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.5rem, 6vw, 4.5rem)" }}>
             L'Atelier Visuel Live
           </h1>
@@ -109,7 +109,7 @@ export default function Step4VisualStudio() {
           >
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <div className="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full bg-gradient-to-tr from-[#e8510a]/10 via-[#e8510a]/5 to-transparent filter blur-3xl opacity-75" />
-              <div className="absolute bottom-[20px] w-[260px] h-[60px] sm:w-[320px] sm:h-[80px] bg-white/[0.02] border border-white/10 rounded-full filter blur-[1px] shadow-[0_20px_50px_rgba(0,0,0,0.8),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
+              <div className="absolute bottom-[20px] w-[260px] h-[60px] sm:w-[320px] sm:h-[80px] bg-text-primary/[0.02] border border-text-primary/10 rounded-full filter blur-[1px] shadow-[0_20px_50px_rgba(0,0,0,0.8),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
                 style={{ transform: "perspective(800px) rotateX(70deg)" }} />
             </div>
             <motion.div
@@ -120,7 +120,7 @@ export default function Step4VisualStudio() {
               <ThreeScene modelType={brandDNA.modelType} labelUrl={labelImageUrl} paletteColors={brandDNA.palette} />
             </motion.div>
             <div className="mt-6 text-center z-10">
-              <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-400 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-md">
+              <span className="text-[10px] font-mono tracking-widest uppercase text-text-secondary bg-bg-surface/50 border border-border-default px-3.5 py-1.5 rounded-full backdrop-blur-md">
                 ✦ Rendu 3D Interactif
               </span>
             </div>
@@ -130,7 +130,7 @@ export default function Step4VisualStudio() {
             className="flex-1 flex flex-col items-center justify-center w-full"
           >
             <motion.div
-              className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[3/4] rounded-[24px] border border-white/10 bg-black/40 backdrop-blur-md overflow-hidden group shadow-[0_30px_60px_rgba(0,0,0,0.6),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
+              className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[3/4] rounded-[24px] border border-border-default bg-bg-surface/40 backdrop-blur-md overflow-hidden group shadow-[0_30px_60px_rgba(0,0,0,0.6),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
               whileHover={{
                 scale: 1.02,
                 y: -5,
@@ -184,14 +184,14 @@ export default function Step4VisualStudio() {
             </motion.div>
             
             <div className="mt-6 text-center z-10">
-              <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-400 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-md">
+              <span className="text-[10px] font-mono tracking-widest uppercase text-text-secondary bg-bg-surface/50 border border-border-default px-3.5 py-1.5 rounded-full backdrop-blur-md">
                 ✦ Campagne Editoriale
               </span>
             </div>
           </motion.div>
         </div>
         <motion.div variants={itemVariants} className="flex justify-between items-center pt-6 z-20">
-          <button onClick={prevStep} className="px-6 py-3 rounded-full text-sm border border-white/10 hover:border-white/30 bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white transition-all">
+          <button onClick={prevStep} className="px-6 py-3 rounded-full text-sm border border-border-default bg-bg-surface/50 hover:bg-bg-surface hover:border-border-strong text-text-secondary hover:text-text-primary transition-all">
             ← Retour
           </button>
           <motion.button
