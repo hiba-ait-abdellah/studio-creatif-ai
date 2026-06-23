@@ -1,0 +1,82 @@
+{
+  "id": "onde-libre-yvrh",
+  "brandName": "Onde Libre",
+  "tagline": "Vagues sans fin",
+  "moodWords": [
+    "serein",
+    "libre",
+    "puissant",
+    "éternel",
+    "marin"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "lifestyle-oceanique",
+  "brandDNA": {
+    "slogans": [
+      "Surf éternel",
+      "Océan libre",
+      "Vagues puissantes",
+      "Rythme marin",
+      "Sérénité bleue"
+    ],
+    "palette": [
+      {
+        "name": "Eau calme",
+        "hex": "#4567b7",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable doré",
+        "hex": "#f5f5dc",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel bleu",
+        "hex": "#87ceeb",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit marine",
+        "hex": "#2f4f7f",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la mer en liberté",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur l'océan, les vagues se forment à l'horizon. La brise marine apporte l'odeur du sel et des algues.",
+    "gestures": [
+      "main levée",
+      "pied nu",
+      "cheveux au vent"
+    ],
+    "voiceover": "Wach l'océan, zwin les vagues, dyal notre âme, bghit kayen liberté",
+    "hashtags": [
+      "#OndeLibre",
+      "#SurfEternel",
+      "#Oceanique",
+      "#VaguesPuissantes",
+      "#RythmeMarin",
+      "#SereniteBleue",
+      "#LuxeMarin",
+      "#LiberteSurLaMer"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

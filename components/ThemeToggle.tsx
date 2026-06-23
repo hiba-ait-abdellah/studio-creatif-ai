@@ -16,7 +16,7 @@ export default function ThemeToggle() {
   // Avoid hydration mismatch — render a placeholder until mounted
   if (!mounted) {
     return (
-      <div className="fixed top-5 right-5 z-50 w-10 h-10 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]" />
+      <div className="w-10 h-10 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]" />
     );
   }
 
@@ -25,7 +25,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="fixed top-5 right-5 z-50 w-10 h-10 rounded-full flex items-center justify-center
+      className="w-10 h-10 rounded-full flex items-center justify-center
                  bg-[var(--bg-surface)] border border-[var(--border-subtle)]
                  hover:border-[var(--brand)] hover:shadow-glow
                  transition-all duration-200 ease-[var(--ease-spring)]

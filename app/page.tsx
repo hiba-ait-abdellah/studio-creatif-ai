@@ -5,6 +5,7 @@ import TimerBar from "../components/TimerBar";
 import StepProgress from "../components/StepProgress";
 import ThemeToggle from "../components/ThemeToggle";
 import InteractiveGuide from "../components/InteractiveGuide";
+import GuideAvatar from "../components/GuideAvatar";
 
 // Steps imports
 import Step1Brief from "../components/steps/Step1Brief";
@@ -77,6 +78,7 @@ export default function Home() {
 
       {/* Interactive Guide Overlay */}
       <InteractiveGuide />
+      <GuideAvatar />
 
       {/* Footer */}
       {hasStarted && (

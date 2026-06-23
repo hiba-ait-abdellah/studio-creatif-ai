@@ -1,0 +1,82 @@
+{
+  "id": "kairos-jr9y",
+  "brandName": "Kairos",
+  "tagline": "Vagues intérieures",
+  "moodWords": [
+    "liberté",
+    "sauvage",
+    "océan",
+    "vagues",
+    "serenity"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "aventure-pure",
+  "brandDNA": {
+    "slogans": [
+      "Ride la liberté",
+      "Surf en soi",
+      "Vagues sans fin",
+      "Côte sauvage",
+      "Esprit océan"
+    ],
+    "palette": [
+      {
+        "name": "Aube marine",
+        "hex": "#3498db",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable chaud",
+        "hex": "#f5f5dc",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel de feu",
+        "hex": "#e74c3c",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit profonde",
+        "hex": "#2c3e50",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la mer en nous",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur la côte, les vagues se brisent sur le sable. La journée de surf commence, les rêves deviennent réels.",
+    "gestures": [
+      "se lever tôt",
+      "prendre la planche",
+      "sentir les vagues"
+    ],
+    "voiceover": "Wach l'océan qui nous appelle, zwin avec les vagues, dyal le vent qui nous porte, bghit kayen la liberté",
+    "hashtags": [
+      "#SurfTaghazout",
+      "#VaguesLibres",
+      "#CoteSauvage",
+      "#EspritOcean",
+      "#RideLaLiberte",
+      "#SurfEnSoi",
+      "#VaguesSansFin",
+      "#OceansEternels"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

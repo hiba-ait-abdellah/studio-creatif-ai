@@ -1,0 +1,82 @@
+{
+  "id": "azur-y4v0",
+  "brandName": "Azur",
+  "tagline": "Vagues de liberté",
+  "moodWords": [
+    "liberté",
+    "aventure",
+    "sérénité",
+    "puissance",
+    " beauté"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "aventure-pure",
+  "brandDNA": {
+    "slogans": [
+      "Surf sans limites",
+      "Ride les vents",
+      "Vive l'aventure",
+      "Laisse aller",
+      "Esprit de mer"
+    ],
+    "palette": [
+      {
+        "name": "Bleu profond",
+        "hex": "#032B44",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable chaud",
+        "hex": "#F5F5DC",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel dégagé",
+        "hex": "#87CEEB",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit étoilée",
+        "hex": "#2F4F7F",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la marque est libre et sauvage",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur l'océan, les vagues se forment à l'horizon, un nouveau jour d'aventure commence",
+    "gestures": [
+      "le surfeur ajuste sa planche",
+      "il regarde l'horizon",
+      "il se jette à l'eau"
+    ],
+    "voiceover": "Wach l'océan m'appelle, zwin mon cœur bat fort, dyal chaque vague je me sens vivant, bghit kayen l'aventure",
+    "hashtags": [
+      "#SurfTaghazout",
+      "#AventurePure",
+      "#VaguesDeLiberté",
+      "#EspritDeMer",
+      "#RideLesVents",
+      "#LaisseAller",
+      "#ViveLAvanture",
+      "#MerEtLiberté"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

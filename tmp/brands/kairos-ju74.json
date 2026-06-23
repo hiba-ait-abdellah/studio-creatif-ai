@@ -1,0 +1,82 @@
+{
+  "id": "kairos-ju74",
+  "brandName": "Kairos",
+  "tagline": "Ride la vague",
+  "moodWords": [
+    "liberté",
+    "aventure",
+    "élite",
+    "vague",
+    "force"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "adventure-elite",
+  "brandDNA": {
+    "slogans": [
+      "Vive l'aventure",
+      "Surf sans limites",
+      "Elite des mers",
+      "Vague par vague",
+      "Libre et fort"
+    ],
+    "palette": [
+      {
+        "name": "Ciel d'azur",
+        "hex": "#87CEEB",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable chaud",
+        "hex": "#F5F5DC",
+        "role": "secondaire"
+      },
+      {
+        "name": "Corail vif",
+        "hex": "#FFC67D",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit étoilée",
+        "hex": "#2F4F7F",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'élite de la vague libre",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur les vagues de Taghazout, un jour nouveau commence pour les surfeurs.",
+    "gestures": [
+      "main tendue",
+      "pied sur la planche",
+      "regard vers l'horizon"
+    ],
+    "voiceover": "Je suis venu ici pour rider les vagues, wach les sensations fortes, zwin les défis, dyal la liberté, bghit kayen la vie",
+    "hashtags": [
+      "#SurfTaghazout",
+      "#VagueLibre",
+      "#EliteDesMers",
+      "#AventureMarine",
+      "#ForceDeLaNature",
+      "#LiberteSurLaVague",
+      "#RideLaVague",
+      "#KairosSurf"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}
