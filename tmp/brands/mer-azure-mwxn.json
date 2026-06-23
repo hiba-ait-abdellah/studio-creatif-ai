@@ -1,0 +1,82 @@
+{
+  "id": "mer-azure-mwxn",
+  "brandName": "Mer Azure",
+  "tagline": "Vagues de rêve",
+  "moodWords": [
+    "libre",
+    "marine",
+    "aventure",
+    "rêve",
+    "serein"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "aventure-oceanique",
+  "brandDNA": {
+    "slogans": [
+      "Surf libre",
+      "Vagues sans fin",
+      "Rêve océanique",
+      "Aventure marine",
+      "Esprit de mer"
+    ],
+    "palette": [
+      {
+        "name": "Bleu profond",
+        "hex": "#032B44",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable doré",
+        "hex": "#F5F5DC",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel azur",
+        "hex": "#87CEEB",
+        "role": "accent"
+      },
+      {
+        "name": "Eau calme",
+        "hex": "#456778",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la liberté marine",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur l'horizon marin, les vagues se brisent sur le rivage. La scène s'anime avec les premiers surfeurs qui prennent la mer.",
+    "gestures": [
+      "main levée pour saluer",
+      "pieds nus dans le sable",
+      "regard vers l'horizon"
+    ],
+    "voiceover": "Je suis venu ici pour trouver la paix, wach les vagues me parlent, zwin avec le vent, dyal mon âme est libre, bghit kayen la sérénité",
+    "hashtags": [
+      "#SurfLibre",
+      "#MerAzure",
+      "#VaguesDeRêve",
+      "#AventureMarine",
+      "#EspritDeMer",
+      "#RêveOcéanique",
+      "#SereinEtLibre",
+      "#MarineSerenité"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

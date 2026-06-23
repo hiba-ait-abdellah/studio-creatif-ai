@@ -1,0 +1,82 @@
+{
+  "id": "ecoride-ix6a",
+  "brandName": "EcoRide",
+  "tagline": "Vagues de liberté",
+  "moodWords": [
+    "serein",
+    "pur",
+    "libre",
+    "authentique",
+    "naturel"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "eco-ecole",
+  "brandDNA": {
+    "slogans": [
+      "Surf en harmonie",
+      "Ride avec nous",
+      "Vagues pures",
+      "Nature en mouvement",
+      "École de vie"
+    ],
+    "palette": [
+      {
+        "name": "Mer de saphir",
+        "hex": "#3498db",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable doré",
+        "hex": "#f7d2c4",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel de cobalt",
+        "hex": "#032b44",
+        "role": "accent"
+      },
+      {
+        "name": "Pierre de lune",
+        "hex": "#cccccc",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Respirer l'air de la liberté",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Sur la côte sauvage, les vagues se brisent sur le rivage. Le soleil se lève sur l'horizon, illuminant la scène.",
+    "gestures": [
+      "mouvement fluide du surf",
+      "main tendue pour aider",
+      "sourire de joie"
+    ],
+    "voiceover": "Wach les vagues, zwin avec le vent, dyal la mer qui nous appelle, bghit kayen l'équilibre",
+    "hashtags": [
+      "#EcoSurf",
+      "#TaghazoutVibes",
+      "#SurfEnHarmonie",
+      "#VaguesPures",
+      "#NatureEnMouvement",
+      "#ÉcoleDeVie",
+      "#RideAvecNous",
+      "#LibertéSurLaMer"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}
