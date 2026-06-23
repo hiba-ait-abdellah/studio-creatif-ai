@@ -163,6 +163,47 @@ export default function Step1Brief() {
     }
   }, [briefText, selectedSector, setHasStarted]);
 
+  useEffect(() => {
+    if (hasStarted) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      if (e.deltaY > 10) {
+        setHasStarted(true);
+      }
+    };
+
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setHasStarted(true);
+      }
+    };
+
+    let touchStartY = 0;
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const touchEndY = e.touches[0].clientY;
+      const diffY = touchStartY - touchEndY;
+      if (diffY > 20) {
+        setHasStarted(true);
+      }
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+    };
+  }, [hasStarted, setHasStarted]);
+
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [audioError, setAudioError] = useState<string | null>(null);

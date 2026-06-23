@@ -1,0 +1,82 @@
+{
+  "id": "azur-9ayo",
+  "brandName": "Azur",
+  "tagline": "Ride la vague",
+  "moodWords": [
+    "sérénité",
+    "aventure",
+    "pur",
+    "intense",
+    "sauvage"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "experience-unique",
+  "brandDNA": {
+    "slogans": [
+      "Surf libre",
+      "Vague pure",
+      "Côte sauvage",
+      "Mer intense",
+      "Ride fort"
+    ],
+    "palette": [
+      {
+        "name": "Bleu infini",
+        "hex": "#4567b7",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable chaud",
+        "hex": "#f5f5dc",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel éclat",
+        "hex": "#87ceeb",
+        "role": "accent"
+      },
+      {
+        "name": "Eau profonde",
+        "hex": "#2f4f7f",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la liberté sur l'océan",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur la côte, les vagues se forment à l'horizon. La journée de surf commence.",
+    "gestures": [
+      "prendre la planche",
+      "nager vers les vagues",
+      "se lever sur la planche"
+    ],
+    "voiceover": "Wach, le surf c'est la liberté, zwin avec chaque vague, dyal l'océan qui nous appelle, bghit kayen pour toujours",
+    "hashtags": [
+      "#SurfTaghazout",
+      "#VagueLibre",
+      "#CoteSauvage",
+      "#MerIntense",
+      "#RideLaVague",
+      "#AzurSurf",
+      "#SurfExperience",
+      "#OceanLover"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}
