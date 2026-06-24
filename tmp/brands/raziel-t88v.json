@@ -1,0 +1,82 @@
+{
+  "id": "raziel-t88v",
+  "brandName": "Raziel",
+  "tagline": "Vagues intérieures",
+  "moodWords": [
+    "Libre",
+    "Sauvage",
+    "Pur",
+    "Fort",
+    "Élégant"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "aventure-pure",
+  "brandDNA": {
+    "slogans": [
+      "Surf libre",
+      "Côte sauvage",
+      "Ride vents",
+      "Marée haute",
+      "Soleil couch"
+    ],
+    "palette": [
+      {
+        "name": "Ciel océan",
+        "hex": "#87CEEB",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable chaud",
+        "hex": "#F5F5DC",
+        "role": "secondaire"
+      },
+      {
+        "name": "Corsaire",
+        "hex": "#3498DB",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit étoilée",
+        "hex": "#2F4F7F",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la liberté sauvage",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "La lumière du soleil couchant danse sur les vagues, tandis que le vent murmure des secrets aux dunes de sable chaud. Les surfeurs glissent sur l'eau, leurs silhouettes se découpant sur le ciel enflammé.",
+    "gestures": [
+      "Le bras tendu vers l'horizon",
+      "La main qui caresse l'eau",
+      "Le sourire qui éclaire le visage"
+    ],
+    "voiceover": "Wach, le vent est avec nous, zwin et dyal la mer qui nous appelle, bghit vivre ce moment, kayen dans notre âme",
+    "hashtags": [
+      "#VaguesLibres",
+      "#CoteSauvage",
+      "#SurfTaghazout",
+      "#MaréeHaute",
+      "#SoleilCouchant",
+      "#RideVents",
+      "#LuxeSurf",
+      "#AventurePure"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

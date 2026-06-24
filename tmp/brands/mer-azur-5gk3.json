@@ -1,0 +1,82 @@
+{
+  "id": "mer-azur-5gk3",
+  "brandName": "Mer Azur",
+  "tagline": "Ride les vagues",
+  "moodWords": [
+    "sérénité",
+    "aventure",
+    "passion",
+    "liberté",
+    "soleil"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "ride-les-vagues",
+  "brandDNA": {
+    "slogans": [
+      "Vagues de liberté",
+      "Ride avec passion",
+      "Mer sans fin",
+      "Vague par vague",
+      "Soleil sur l'eau"
+    ],
+    "palette": [
+      {
+        "name": "Eau calme",
+        "hex": "#4567b7",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable doré",
+        "hex": "#f5f5dc",
+        "role": "secondaire"
+      },
+      {
+        "name": "Ciel azur",
+        "hex": "#87ceeb",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit étoilée",
+        "hex": "#2f4f7f",
+        "role": "neutre"
+      }
+    ],
+    "tone": "La liberté sur l'eau est totale",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur l'océan, les vagues se forment à l'horizon. La journée de surf commence.",
+    "gestures": [
+      "prendre la planche",
+      "nager vers les vagues",
+      "se lever sur la planche"
+    ],
+    "voiceover": "Wach les vagues, zwin avec le vent, dyal la liberté, bghit kayen l'aventure",
+    "hashtags": [
+      "#SurfTaghazout",
+      "#RideLesVagues",
+      "#LibertéSurLEau",
+      "#SoleilSurLEau",
+      "#VaguesDeLiberté",
+      "#AventureMarine",
+      "#PassionDeSurf",
+      "#MerAzurEternel"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}
