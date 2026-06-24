@@ -44,11 +44,20 @@ export default function Home() {
 
       {/* Header */}
       {hasStarted && (
-        <header className="border-b border-border-subtle py-4 px-6 bg-bg-surface/50 backdrop-blur-sm sticky top-0 z-10 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <h1 className="text-xl font-display font-bold tracking-tight text-text-primary">
-              Studio Créatif <span className="text-primary-500 text-sm font-sans font-normal ml-1">v1.0</span>
-            </h1>
+        <header className="border-b border-border-subtle py-1.5 md:py-2 px-4 md:px-6 bg-bg-surface/50 backdrop-blur-sm sticky top-0 z-10 flex justify-between items-center">
+          <div className="flex items-center">
+            <div className="relative h-12 sm:h-16 flex items-center transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer">
+              <img
+                src="/logo-dark.png"
+                alt="Le Studio Créatif"
+                className="h-12 sm:h-16 w-auto object-contain hidden dark:block filter drop-shadow-[0_0_0.5px_rgba(255,255,255,0.35)]"
+              />
+              <img
+                src="/logo-light.png"
+                alt="Le Studio Créatif"
+                className="h-12 sm:h-16 w-auto object-contain block dark:hidden filter drop-shadow-[0_0_0.5px_rgba(20,18,16,0.35)]"
+              />
+            </div>
           </div>
           <div className="flex items-center gap-4">
             <StepProgress />

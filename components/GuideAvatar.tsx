@@ -5,13 +5,42 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useStudioStore } from "../store/useStudioStore";
 
-const STEP_CONFIG: Record<number, { target: string; hint: string }> = {
-  1: { target: "[data-step1-target], #brief-textarea, #start-wizard-btn", hint: "Start here" },
-  2: { target: "[data-step2-target], #positioning-options-container", hint: "Choose your style" },
-  3: { target: "[data-step3-target], #slogans-container, #dna-next-btn", hint: "Continue" },
-  4: { target: "#download-poster-btn", hint: "Export" },
-  5: { target: "[data-step5-target], #script-next-btn, #phone-mockup-container", hint: "Preview video" },
-  6: { target: "[data-step6-target], #download-pdf-btn, #qr-code-container", hint: "Download PDF" },
+const STEP_CONFIG: Record<number, { target: string; hint: string; message: string }> = {
+  1: {
+    target: "[data-step1-target], #brief-textarea, #start-wizard-btn",
+    hint: "BRIEF",
+    message: "Décrivez votre projet pour lancer la création."
+  },
+
+  2: {
+    target: "[data-step2-target], #positioning-options-container",
+    hint: "POSITIONNEMENT",
+    message: "Choisissez la direction qui correspond à votre vision."
+  },
+
+  3: {
+    target: "[data-step3-target], #slogans-container, #dna-next-btn",
+    hint: "SLOGAN",
+    message: "Sélectionnez le slogan qui représente votre marque."
+  },
+
+  4: {
+    target: "#download-poster-btn",
+    hint: "AFFICHE 3D",
+    message: "Téléchargez votre affiche 3D prête à partager."
+  },
+
+  5: {
+    target: "[data-step5-target], #script-next-btn, #phone-mockup-container",
+    hint: "APERÇU VIDÉO",
+    message: "Découvrez votre première vidéo promotionnelle."
+  },
+
+  6: {
+    target: "[data-step6-target], #download-pdf-btn, #qr-code-container",
+    hint: "BRAND KIT",
+    message: "Récupérez votre brand kit complet."
+  },
 };
 
 export default function GuideAvatar() {
@@ -129,21 +158,45 @@ export default function GuideAvatar() {
               {config.hint}
             </div>
 
-            {/* Premium Moroccan Robot Pointer */}
-            <div className="w-[64px] h-[64px] relative">
-              <Image
-                src="/avatar.png"
-                alt="Guide Assistant"
-                fill
-                sizes="64px"
-                style={{
-                  objectFit: "contain",
-                  transform: `scaleX(${coords.isRightSide ? -1 : 1})`,
-                  transition: "transform 0.3s ease",
-                }}
-                priority
-                className="filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]"
-              />
+            <div className="flex items-center justify-center">
+              {/* Premium Moroccan Robot Pointer wrapper */}
+              <div className="w-[64px] h-[64px] relative shrink-0">
+                <Image
+                  src="/avatar.png"
+                  alt="Guide Assistant"
+                  fill
+                  sizes="64px"
+                  style={{
+                    objectFit: "contain",
+                    transform: `scaleX(${coords.isRightSide ? -1 : 1})`,
+                    transition: "transform 0.3s ease",
+                  }}
+                  priority
+                  className="filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]"
+                />
+
+                {/* Floating Speech Bubble next to Avatar */}
+                <motion.div
+                  key={`helper-bubble-${currentStep}`}
+                  initial={{ opacity: 0, x: coords.isRightSide ? 8 : -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  className={`hidden sm:block absolute top-1/2 -translate-y-1/2 max-w-[190px] w-max bg-bg-elevated border border-border-default px-3.5 py-2.5 rounded-2xl shadow-md text-[11px] font-sans text-text-secondary leading-normal backdrop-blur-md text-left select-none ${
+                    coords.isRightSide ? "right-[calc(100%+14px)]" : "left-[calc(100%+14px)]"
+                  }`}
+                >
+                  {config.message}
+
+                  {/* Speech Bubble Arrow Tail */}
+                  <div
+                    className={`absolute top-1/2 -translate-y-1/2 w-2 h-2 rotate-45 bg-bg-elevated border-border-default ${
+                      coords.isRightSide
+                        ? "-right-[5px] border-t border-r"
+                        : "-left-[5px] border-b border-l"
+                    }`}
+                  />
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         </motion.div>

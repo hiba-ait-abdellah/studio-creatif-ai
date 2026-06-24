@@ -376,10 +376,13 @@ export default function Step1Brief() {
             <SmokeBackground />
 
             {/* Navbar */}
-            <nav className="w-full py-5 px-6 md:px-12 flex justify-between items-center bg-transparent backdrop-blur-md z-30 border-b border-white/5">
-              <div className="flex items-center gap-2 cursor-pointer">
-                <span className="text-xl text-[#e8510a]">✦</span>
-                <span className="text-lg font-bold font-display tracking-tight text-white">Studio Créatif</span>
+            <nav className="w-full py-3 md:py-4 px-6 md:px-12 flex justify-between items-center bg-transparent backdrop-blur-md z-30 border-b border-white/5">
+              <div className="flex items-center cursor-pointer" onClick={() => setHasStarted(false)}>
+                <img
+                  src="/logo-dark.png"
+                  alt="Le Studio Créatif"
+                  className="h-12 sm:h-16 w-auto object-contain transition-transform duration-300 hover:scale-[1.03]"
+                />
               </div>
               <div className="flex items-center gap-4">
                 <button

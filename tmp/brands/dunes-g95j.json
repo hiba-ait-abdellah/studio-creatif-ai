@@ -1,0 +1,82 @@
+{
+  "id": "dunes-g95j",
+  "brandName": "Dunes",
+  "tagline": "Vagues dorées",
+  "moodWords": [
+    "serein",
+    "authentique",
+    "libre",
+    "sensible",
+    "émouvant"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "moroccan-vibes",
+  "brandDNA": {
+    "slogans": [
+      "Ride les vagues",
+      "Soleil sur mer",
+      "Vagues intérieures",
+      "Liberté sur l'eau",
+      "Mer sauvage"
+    ],
+    "palette": [
+      {
+        "name": "Sable chaud",
+        "hex": "#F5F5DC",
+        "role": "primaire"
+      },
+      {
+        "name": "Ciel azur",
+        "hex": "#87CEEB",
+        "role": "secondaire"
+      },
+      {
+        "name": "Corail vif",
+        "hex": "#FF99CC",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit étoilée",
+        "hex": "#2F4F7F",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la liberté sur l'océan",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://picsum.photos/seed/1/800/800",
+  "labelImageUrl": "https://picsum.photos/seed/70/512/512",
+  "socialScript": {
+    "opening": "Le soleil se lève sur l'horizon, les vagues se brisent sur le rivage. La journée commence avec la promesse d'une aventure.",
+    "gestures": [
+      "levant les bras",
+      "fermant les yeux",
+      "sentant le vent"
+    ],
+    "voiceover": "Je ressens wach la beauté de la nature, zwin avec chaque vague, dyal mon âme qui se libère, bghit kayen une connexion profonde",
+    "hashtags": [
+      "#VaguesDorées",
+      "#SurfTaghazout",
+      "#MerSauvage",
+      "#LibertéSurLOcéan",
+      "#SoleilSurMer",
+      "#RideLesVagues",
+      "#VaguesIntérieures",
+      "#SérénitéMarine"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}
