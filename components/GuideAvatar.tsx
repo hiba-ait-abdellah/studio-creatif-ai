@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useStudioStore } from "../store/useStudioStore";
 
-const STEP_CONFIG: Record<number, { target: string; hint: string; message: string }> = {
+const STEP_CONFIG: Record<number, { target: string; hint: string; message: string; preferredSide?: "left" | "right" }> = {
   1: {
     target: "[data-step1-target], #brief-textarea, #start-wizard-btn",
     hint: "BRIEF",
@@ -31,9 +31,10 @@ const STEP_CONFIG: Record<number, { target: string; hint: string; message: strin
   },
 
   5: {
-    target: "[data-step5-target], #script-next-btn, #phone-mockup-container",
+    target: "#phone-mockup-container",
     hint: "APERÇU VIDÉO",
-    message: "Découvrez votre première vidéo promotionnelle."
+    message: "Découvrez votre première vidéo promotionnelle.",
+    preferredSide: "left"
   },
 
   6: {
@@ -65,7 +66,12 @@ export default function GuideAvatar() {
         const rect = el.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
           const centerX = rect.left + rect.width / 2;
-          const isRightSide = centerX > window.innerWidth / 2;
+          let isRightSide = centerX > window.innerWidth / 2;
+          if (config.preferredSide === "left") {
+            isRightSide = true;
+          } else if (config.preferredSide === "right") {
+            isRightSide = false;
+          }
 
           let x = rect.right + 12;
           if (isRightSide) {

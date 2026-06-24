@@ -17,6 +17,64 @@ function isDark(hex: string): boolean {
   return (r * 299 + g * 587 + b * 114) / 1000 < 128;
 }
 
+// Helper: get image as data URL (Base64)
+async function getImageDataUrl(url: string): Promise<{ dataUrl: string; ext: string }> {
+  if (url.startsWith("data:")) {
+    const ext = url.split(";")[0].split("/")[1] || "JPEG";
+    return { dataUrl: url, ext: ext.toUpperCase() };
+  }
+
+  const ext = url.includes(".png") ? "PNG" : url.includes(".webp") ? "WEBP" : "JPEG";
+
+  if (url.startsWith("http")) {
+    const response = await fetch(url);
+    const arrayBuffer = await response.arrayBuffer();
+    const base64 = typeof btoa === "function"
+      ? btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)))
+      : Buffer.from(arrayBuffer).toString("base64");
+    return {
+      dataUrl: `data:image/${ext.toLowerCase()};base64,${base64}`,
+      ext,
+    };
+  }
+
+  if (url.startsWith("/")) {
+    if (typeof window !== "undefined") {
+      const absoluteUrl = window.location.origin + url;
+      const response = await fetch(absoluteUrl);
+      const arrayBuffer = await response.arrayBuffer();
+      const base64 = btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)));
+      return {
+        dataUrl: `data:image/${ext.toLowerCase()};base64,${base64}`,
+        ext,
+      };
+    } else {
+      try {
+        const fs = eval("require")("fs");
+        const path = eval("require")("path");
+        let filePath = "";
+        if (url.startsWith("/data/")) {
+          filePath = path.join(process.cwd(), url);
+        } else {
+          filePath = path.join(process.cwd(), "public", url);
+        }
+        if (fs.existsSync(filePath)) {
+          const fileBuffer = fs.readFileSync(filePath);
+          const base64 = fileBuffer.toString("base64");
+          return {
+            dataUrl: `data:image/${ext.toLowerCase()};base64,${base64}`,
+            ext,
+          };
+        }
+      } catch (err) {
+        console.error("Error reading local image file on server:", err);
+      }
+    }
+  }
+
+  throw new Error(`Unsupported image path or URL: ${url}`);
+}
+
 export async function generateBrandPDF(brand: GeneratedBrand, _elementId?: string): Promise<Blob> {
   const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   const W = 210;
@@ -77,48 +135,8 @@ export async function generateBrandPDF(brand: GeneratedBrand, _elementId?: strin
   const pos = (brand as any).positioning || "premium";
   pdf.text(`${brand.brandDNA.tone}  ·  ${pos.toUpperCase()}  ·  SOUSS-MASSA`, 22, 100);
 
-  // Poster image if available
-  if (brand.posterImageUrl && brand.posterImageUrl.startsWith("http")) {
-    try {
-      const response = await fetch(brand.posterImageUrl);
-      const arrayBuffer = await response.arrayBuffer();
-      const base64 = btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)));
-      const ext = brand.posterImageUrl.includes(".png") ? "PNG" : "JPEG";
-      pdf.addImage(`data:image/${ext.toLowerCase()};base64,${base64}`, ext, 16, 108, W - 32, 80);
-    } catch {
-      // Skip image if fetch fails
-      pdf.setFillColor(28, 26, 23);
-      pdf.roundedRect(16, 108, W - 32, 80, 4, 4, "F");
-      pdf.setFontSize(10);
-      pdf.setTextColor(80, 75, 70);
-      pdf.text("Visual Identity", W / 2, 150, { align: "center" });
-    }
-  } else {
-    pdf.setFillColor(28, 26, 23);
-    pdf.roundedRect(16, 108, W - 32, 80, 4, 4, "F");
-  }
-
-  // Color palette on cover
-  const swatchY = 200;
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(7);
-  pdf.setTextColor(120, 115, 108);
-  pdf.text("PALETTE", 16, swatchY - 4);
-
-  brand.brandDNA.palette.forEach((color, i) => {
-    const x = 16 + i * 46;
-    const [cr, cg, cb] = hexToRgb(color.hex);
-    pdf.setFillColor(cr, cg, cb);
-    pdf.roundedRect(x, swatchY, 38, 20, 3, 3, "F");
-    pdf.setFontSize(6);
-    pdf.setTextColor(isDark(color.hex) ? 240 : 30, isDark(color.hex) ? 235 : 25, isDark(color.hex) ? 230 : 20);
-    pdf.text(color.name.slice(0, 12), x + 3, swatchY + 8);
-    pdf.setTextColor(isDark(color.hex) ? 200 : 60, isDark(color.hex) ? 195 : 55, isDark(color.hex) ? 190 : 50);
-    pdf.text(color.hex.toUpperCase(), x + 3, swatchY + 14);
-  });
-
-  // Slogans on cover
-  const sloganY = 235;
+  // Slogans on cover (moved UP)
+  const sloganY = 108;
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(7);
   pdf.setTextColor(120, 115, 108);
@@ -136,7 +154,55 @@ export async function generateBrandPDF(brand: GeneratedBrand, _elementId?: strin
     pdf.text(`« ${slogan} »`, 28, sloganY + i * 12 + 6.5);
   });
 
-  // Footer
+  // Color palette on cover (moved UP)
+  const swatchY = 154;
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(7);
+  pdf.setTextColor(120, 115, 108);
+  pdf.text("PALETTE", 16, swatchY - 4);
+
+  brand.brandDNA.palette.forEach((color, i) => {
+    const x = 16 + i * 46;
+    const [cr, cg, cb] = hexToRgb(color.hex);
+    pdf.setFillColor(cr, cg, cb);
+    pdf.roundedRect(x, swatchY, 38, 20, 3, 3, "F");
+    pdf.setFontSize(6);
+    pdf.setTextColor(isDark(color.hex) ? 240 : 30, isDark(color.hex) ? 235 : 25, isDark(color.hex) ? 230 : 20);
+    pdf.text(color.name.slice(0, 12), x + 3, swatchY + 8);
+    pdf.setTextColor(isDark(color.hex) ? 200 : 60, isDark(color.hex) ? 195 : 55, isDark(color.hex) ? 190 : 50);
+    pdf.text(color.hex.toUpperCase(), x + 3, swatchY + 14);
+  });
+
+  // Poster Image on cover (moved DOWN, full-width, cover fit)
+  const imageY = 185;
+  const imageH = 80;
+  if (brand.posterImageUrl) {
+    try {
+      const { dataUrl, ext } = await getImageDataUrl(brand.posterImageUrl);
+      pdf.saveGraphicsState();
+      pdf.rect(0, imageY, W, imageH);
+      pdf.clip();
+      // Cover fit: assume square 1:1 image, draw full W width, centered vertically
+      pdf.addImage(dataUrl, ext, 0, imageY - (W - imageH) / 2, W, W);
+      pdf.restoreGraphicsState();
+    } catch (err) {
+      console.error("Failed to render poster image:", err);
+      // Skip image if fetch/read fails, draw dark placeholder
+      pdf.setFillColor(28, 26, 23);
+      pdf.rect(0, imageY, W, imageH, "F");
+    }
+  } else {
+    pdf.setFillColor(28, 26, 23);
+    pdf.rect(0, imageY, W, imageH, "F");
+  }
+
+  // Small caption below the poster image
+  pdf.setFont("helvetica", "italic");
+  pdf.setFontSize(8);
+  pdf.setTextColor(120, 115, 108);
+  pdf.text("Affiche Publicitaire Générée par IA", W / 2, imageY + imageH + 6, { align: "center" });
+
+  // Footer page 1
   pdf.setFont("helvetica", "normal");
   pdf.setFontSize(7);
   pdf.setTextColor(60, 55, 50);
@@ -156,16 +222,45 @@ export async function generateBrandPDF(brand: GeneratedBrand, _elementId?: strin
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(28);
   pdf.setTextColor(245, 245, 240);
-  pdf.text("Brand Identity", 16, 30);
+  pdf.text("Brand Identity", 16, 20);
   pdf.setFont("helvetica", "normal");
   pdf.setFontSize(9);
   pdf.setTextColor(120, 115, 108);
-  pdf.text("System complet de l'identité de marque", 16, 38);
+  pdf.text("System complet de l'identité de marque", 16, 28);
   pdf.setDrawColor(40, 38, 35);
-  pdf.line(16, 44, W - 16, 44);
+  pdf.line(16, 34, W - 16, 34);
 
-  // SOCIAL SCRIPT section
-  let y2 = 54;
+  // Centered circular label image at the top of Page 2 (before Script)
+  const labelD = 50; // Diameter in mm
+  const labelX = (W - labelD) / 2; // Centered
+  const labelY = 40; 
+  if (brand.labelImageUrl) {
+    try {
+      const { dataUrl, ext } = await getImageDataUrl(brand.labelImageUrl);
+      pdf.saveGraphicsState();
+      pdf.circle(W / 2, labelY + labelD / 2, labelD / 2);
+      pdf.clip();
+      pdf.addImage(dataUrl, ext, labelX, labelY, labelD, labelD);
+      pdf.restoreGraphicsState();
+    } catch (err) {
+      console.error("Failed to render label image:", err);
+      // Draw circular placeholder
+      pdf.setFillColor(28, 26, 23);
+      pdf.circle(W / 2, labelY + labelD / 2, labelD / 2, "F");
+    }
+  } else {
+    pdf.setFillColor(28, 26, 23);
+    pdf.circle(W / 2, labelY + labelD / 2, labelD / 2, "F");
+  }
+
+  // Label caption
+  pdf.setFont("helvetica", "italic");
+  pdf.setFontSize(8);
+  pdf.setTextColor(120, 115, 108);
+  pdf.text("Identité Visuelle Produit", W / 2, labelY + labelD + 6, { align: "center" });
+
+  // SOCIAL SCRIPT section (moved down to fit the label image)
+  let y2 = labelY + labelD + 16; 
 
   const sectionTitle = (title: string, yPos: number) => {
     pdf.setFillColor(pr, pg, pb);
@@ -220,7 +315,13 @@ export async function generateBrandPDF(brand: GeneratedBrand, _elementId?: strin
   pdf.setFont("helvetica", "italic");
   pdf.setFontSize(9);
   pdf.setTextColor(200, 195, 190);
-  const voLines = pdf.splitTextToSize(`"${brand.socialScript.voiceover}"`, W - 48);
+
+  const rawVo = brand.socialScript.voiceover;
+  const voText = typeof rawVo === "string" 
+    ? rawVo 
+    : (rawVo ? [rawVo.darija, rawVo.fr].filter(Boolean).join(" / ") : "");
+
+  const voLines = pdf.splitTextToSize(`"${voText}"`, W - 48);
   pdf.text(voLines.slice(0, 2), 22, y2 + 14);
   y2 += 28;
 

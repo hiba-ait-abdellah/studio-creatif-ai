@@ -18,7 +18,7 @@ RÈGLES ABSOLUES :
 3. Si le brief dit "aucun mot X" — le mot X ne doit apparaître NULLE PART dans le JSON
 4. Si le brief dit "aucun nom contenant Y" — le brandName ne doit pas contenir Y
 5. Si le brief dit "slogans max N mots" — chaque slogan doit avoir EXACTEMENT N mots ou moins
-6. Français obligatoire sauf darija dans voiceover
+6. Pour la voiceover, génère un objet avec "fr" (français ultra-premium de 10-25 mots, poétique et engageant) et "darija" (pure adaptation marocaine naturelle écrite en alphabet latin/Arabizi). La version Darija doit être fluide, percutante, et sonner comme le script d'un spot publicitaire lu par un artiste voix-off marocain professionnel. Évite absolument les traductions littérales mot-à-mot du français, la syntaxe robotique et l'insertion forcée ou aléatoire de mots isolés comme 'wach', 'zwin', 'dyal', 'kayen', 'bghit' sans contexte grammatical naturel. Assure-toi que le ton et l'émotion marketing de la version française sont parfaitement transposés en Darija authentique.
 7. Le tone doit être une phrase COMPLÈTE de 5 à 8 mots
 8. Les hashtags doivent être 8 éléments SÉPARÉS dans un tableau
 
@@ -99,7 +99,10 @@ Génère l'identité de marque en JSON strict :
   "socialScript": {
     "opening": "description cinématique de la scène d'ouverture, 1-2 phrases immersives",
     "gestures": ["geste précis 1", "geste précis 2", "geste précis 3"],
-    "voiceover": "voix off poétique, mélange français + 2-3 mots darija naturels (wach, zwin, dyal, bghit, kayen)",
+    "voiceover": {
+      "fr": "script de voix off premium en français, captivant et poétique, de 10-25 mots (1-2 phrases max) adapté pour Reels/TikTok, reflétant le brief et le positionnement de la marque",
+      "darija": "Pure adaptation en Darija marocain naturel écrit en caractères latins (Arabizi), de 10-25 mots max (1-2 phrases courtes). Doit être fluide, accrocheuse, rythmée pour TikTok/Reels, et digne d'être lue directement par un artiste voix-off marocain dans une publicité haut de gamme. Évite absolument la traduction littérale ou l'utilisation forcée de mots isolés comme 'wach', 'zwin', 'dyal', 'kayen', 'bghit' sans lien grammatical naturel."
+    },
     "hashtags": ["#tag1", "#tag2", "#tag3", "#tag4", "#tag5", "#tag6", "#tag7", "#tag8"]
   }
 }
@@ -110,7 +113,7 @@ VÉRIFICATION FINALE AVANT DE RÉPONDRE :
 - Est-ce que les hashtags contiennent des mots interdits ? Si oui, change-les.
 - Est-ce que tone est une phrase complète de 5-8 mots ? Si non, complète-la.
 - Est-ce qu'il y a exactement 8 hashtags séparés ? Si non, complète le tableau.
-`
+- Est-ce qu'un artiste voix-off marocain lirait naturellement la version Darija dans une publicité ? Si ce n'est pas le cas ou si elle sonne robotique, adapte-la pour qu'elle soit authentique.`
 
   const completion = await groq.chat.completions.create({
     model: "llama-3.3-70b-versatile",

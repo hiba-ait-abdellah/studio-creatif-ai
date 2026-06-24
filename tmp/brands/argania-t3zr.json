@@ -1,0 +1,85 @@
+{
+  "id": "argania-t3zr",
+  "brandName": "Argania",
+  "tagline": "Terre de saveur",
+  "moodWords": [
+    "chaleur",
+    "authenticité",
+    "sensation",
+    "terroir",
+    "luxe"
+  ],
+  "sector": "boisson",
+  "keywords": [],
+  "positioning": "terroir-maroc",
+  "brandDNA": {
+    "slogans": [
+      "Saveur marocaine",
+      "Café d'exception",
+      "Terroir bio",
+      "Luxe discret",
+      "Pure argan"
+    ],
+    "palette": [
+      {
+        "name": "Aurore d'Agadir",
+        "hex": "#F7D2C4",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable doré",
+        "hex": "#F5F5DC",
+        "role": "secondaire"
+      },
+      {
+        "name": "Feu de terre",
+        "hex": "#FF9900",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit étoilée",
+        "hex": "#2F4F7F",
+        "role": "neutre"
+      }
+    ],
+    "tone": "Délicieux voyage sensoriel",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://replicate.delivery/xezq/5RsrERYWdTrXLl6g01MaTCNG8wbDepEEgYuFHxcAWKfWJgyWA/out-0.webp",
+  "labelImageUrl": "https://replicate.delivery/xezq/FIfMe9esZZQVCIfgYmQrFzyNeD9ac1NNn3VvEHwH71nJMBU2C/out-0.webp",
+  "socialScript": {
+    "opening": "Sous le soleil d'Agadir, où les arganiers s'étendent à perte de vue, découvrez le café argan bio qui vous transporte dans un monde de saveurs.",
+    "gestures": [
+      "le geste de la main qui cueille les fruits d'argan",
+      "le mouvement précis de la torréfaction",
+      "le geste délicat de la dégustation"
+    ],
+    "voiceover": {
+      "fr": "Laissez-vous emporter par le parfum envoûtant de notre café argan bio, un voyage sensoriel à travers le terroir marocain.",
+      "darija": "Kan tji bghiti taza hadak l cafè dyal argan, lli kayjibak f tafraja zwin, hada howa rihla lina khdina f bladna lghrib."
+    },
+    "hashtags": [
+      "#CafeArganBio",
+      "#TerroirMaroc",
+      "#LuxeDiscret",
+      "#SaveurMarocaine",
+      "#ArganiaPure",
+      "#BioEtElegant",
+      "#MarocEnSaveurs",
+      "#AgadirTerroir"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

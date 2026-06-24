@@ -1,0 +1,85 @@
+{
+  "id": "onde-libre-1kai",
+  "brandName": "Onde Libre",
+  "tagline": "Vagues Intérieures",
+  "moodWords": [
+    "libre",
+    "vague",
+    "sérénité",
+    "aventure",
+    "mer"
+  ],
+  "sector": "tourisme",
+  "keywords": [],
+  "positioning": "aventure-oceanique",
+  "brandDNA": {
+    "slogans": [
+      "Ride L'Onde",
+      "Surf En Harmonie",
+      "L'Onde Est Vie",
+      "Vagues Sans Fin",
+      "Libre Sur L'Onde"
+    ],
+    "palette": [
+      {
+        "name": "Ciel de Mer",
+        "hex": "#87CEEB",
+        "role": "primaire"
+      },
+      {
+        "name": "Sable Chaud",
+        "hex": "#F5F5DC",
+        "role": "secondaire"
+      },
+      {
+        "name": "Corail Vibrant",
+        "hex": "#FFC67D",
+        "role": "accent"
+      },
+      {
+        "name": "Nuit Étoilée",
+        "hex": "#2F4F7F",
+        "role": "neutre"
+      }
+    ],
+    "tone": "L'âme de la liberté sur l'onde",
+    "modelType": "bottle"
+  },
+  "posterImageUrl": "https://replicate.delivery/xezq/Ctul5qy7yMKlKtjIQexhYloWaTfrOEFeqQTVaojXy5sd8CltA/out-0.webp",
+  "labelImageUrl": "https://replicate.delivery/xezq/XPatf9KIpLTRZC1B49iEzPNh5oDStTljk6jeSQAkpa7ZeCltA/out-0.webp",
+  "socialScript": {
+    "opening": "La scène s'ouvre sur une aube dorée qui se lève sur les vagues de Taghazout, les planches de surf alignées sur la plage comme des sentinelles de l'aventure. Les premiers rayons du soleil dansent sur les crêtes des vagues, invitant à plonger dans l'océan.",
+    "gestures": [
+      "levez les bras",
+      "fermez les yeux",
+      "respirez profondément"
+    ],
+    "voiceover": {
+      "fr": "Laissez-vous porter par les vagues, libres et sans attaches, dans le rythme de la mer.",
+      "darija": "Khdem fi lbahr, 3ich 3ala lbard, had chi maji m3ak likay tkhli lbahra tkhli nafsak."
+    },
+    "hashtags": [
+      "#SurfTaghazout",
+      "#VaguesLibres",
+      "#AventureOcean",
+      "#SereniteMarine",
+      "#OndeDeVie",
+      "#LiberationSurLeau",
+      "#RideLOnde",
+      "#VaguesSansFin"
+    ],
+    "soundtrack": {
+      "trackName": "Original Score",
+      "description": "Atmospheric texture",
+      "tempo": "60 BPM",
+      "texture": "Organic",
+      "instruments": []
+    },
+    "cinematography": {
+      "colorGrade": "Cinematic",
+      "lens": "35mm",
+      "lighting": "Natural"
+    }
+  },
+  "isFallback": false
+}

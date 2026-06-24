@@ -43,7 +43,7 @@ function computeViralScore(hashtags: string[], gestures: string[], voiceover: st
 }
 
 // ─── Voiceover Audio Button ───────────────────────────────────────────────────
-function VoiceoverButton({ text, accentColor }: { text: string; accentColor: string }) {
+function VoiceoverButton({ text, accentColor, lang = "fr" }: { text: string; accentColor: string; lang?: "fr" | "darija" }) {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isSupported, setIsSupported] = useState(false);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -69,15 +69,27 @@ function VoiceoverButton({ text, accentColor }: { text: string; accentColor: str
     const utterance = new SpeechSynthesisUtterance(text);
     utteranceRef.current = utterance;
 
-    // Use French voice if available
     const voices = window.speechSynthesis.getVoices();
-    const frVoice = voices.find(
-      (v) => v.lang.startsWith("fr") && !v.name.toLowerCase().includes("enhanced")
-    ) || voices.find((v) => v.lang.startsWith("fr"));
-    if (frVoice) utterance.voice = frVoice;
+    const isDarija = lang === "darija";
+    let selectedVoice = null;
 
-    utterance.lang = "fr-FR";
-    utterance.rate = 0.88;   // slightly slow = more dramatic
+    if (isDarija) {
+      selectedVoice = voices.find(
+        (v) => v.lang.startsWith("ar")
+      ) || voices.find(
+        (v) => v.lang.startsWith("fr")
+      );
+      utterance.lang = "ar-MA";
+    } else {
+      selectedVoice = voices.find(
+        (v) => v.lang.startsWith("fr") && !v.name.toLowerCase().includes("enhanced")
+      ) || voices.find((v) => v.lang.startsWith("fr"));
+      utterance.lang = "fr-FR";
+    }
+
+    if (selectedVoice) utterance.voice = selectedVoice;
+
+    utterance.rate = isDarija ? 0.95 : 0.88;   // slightly slow = more dramatic
     utterance.pitch = 0.95;  // slightly deep = more authoritative
     utterance.volume = 1;
 
@@ -277,13 +289,16 @@ function PanelLabel({ icon, label, color = "var(--brand)" }: { icon: string; lab
   );
 }
 
-// ─── Main ─────────────────────────────────────────────────────────────────────
 export default function Step5SocialScript() {
   const { generatedBrand, nextStep, prevStep } = useStudioStore();
   const [activeScene, setActiveScene] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [copiedTag, setCopiedTag] = useState<string | null>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  const [showFullScript, setShowFullScript] = useState(false);
+  const [showFullNotes, setShowFullNotes] = useState(false);
+  const [showAllHashtags, setShowAllHashtags] = useState(false);
 
   if (!generatedBrand) return null;
 
@@ -294,34 +309,46 @@ export default function Step5SocialScript() {
   const accentColor = brandDNA.palette[0]?.hex || "var(--brand)";
   const accentColor2 = brandDNA.palette[2]?.hex || "var(--brand)";
 
+  const [voiceoverLang, setVoiceoverLang] = useState<"fr" | "darija">("fr");
+  const rawVo = socialScript.voiceover;
+  const voiceoverFr = typeof rawVo === "string" ? rawVo : (rawVo?.fr || "");
+  const voiceoverDarija = typeof rawVo === "string" ? rawVo : (rawVo?.darija || "");
+  const activeVoiceoverText = voiceoverLang === "fr" ? voiceoverFr : voiceoverDarija;
+
   const sceneGradients = buildSceneGradients(brandDNA.palette);
 
   const scenes = [
     { label: "OUVERTURE", timeRange: "00:00 → 00:08", gradient: sceneGradients[0], voiceover: socialScript.opening || "", gesture: socialScript.gestures[0] || "" },
     { label: "GESTE",     timeRange: "00:08 → 00:16", gradient: sceneGradients[1], voiceover: socialScript.gestures[0] || "", gesture: socialScript.gestures[1] || "" },
-    { label: "VOIX OFF",  timeRange: "00:16 → 00:24", gradient: sceneGradients[2], voiceover: socialScript.voiceover || "", gesture: socialScript.gestures[2] || "" },
-    { label: "IDENTITÉ",  timeRange: "00:24 → 00:30", gradient: sceneGradients[3], voiceover: socialScript.voiceover.slice(-50) || "", gesture: socialScript.gestures[2] || "" },
+    { label: "VOIX OFF",  timeRange: "00:16 → 00:24", gradient: sceneGradients[2], voiceover: activeVoiceoverText || "", gesture: socialScript.gestures[2] || "" },
+    { label: "IDENTITÉ",  timeRange: "00:24 → 00:30", gradient: sceneGradients[3], voiceover: activeVoiceoverText.length > 50 ? activeVoiceoverText.slice(-50) : activeVoiceoverText, gesture: socialScript.gestures[2] || "" },
   ];
 
-  const viralScore = computeViralScore(socialScript.hashtags, socialScript.gestures, socialScript.voiceover);
+  const viralScore = computeViralScore(socialScript.hashtags, socialScript.gestures, activeVoiceoverText);
+
+  const soundtrack = socialScript.soundtrack || {
+    trackName: "Original Score",
+    description: "Atmospheric texture",
+    tempo: "60 BPM",
+    texture: "Organic",
+    instruments: []
+  };
+
+  const hasSoundtrack = !!soundtrack.trackName && soundtrack.trackName !== "Original Score";
+  const soundtrackName = hasSoundtrack ? soundtrack.trackName : `${brandName} — Score Original`;
+  const soundtrackTempo = hasSoundtrack ? soundtrack.tempo : (positioning === "premium" ? "64 BPM · Lent" : "90 BPM · Dynamique");
 
   const directorNotes = [
-    `Ouvrez avec : ${socialScript.opening.slice(0, 80)}`,
-    socialScript.gestures[0] ? `Plan rapproché sur : ${socialScript.gestures[0]}` : null,
-    socialScript.gestures[1] ? `Enchaînez avec : ${socialScript.gestures[1]}` : null,
-    `Voix off : silence d'abord, puis « ${socialScript.voiceover.slice(0, 50)}... »`,
+    `Ouvrez avec : ${socialScript.opening ? socialScript.opening.slice(0, 80) : ""}`,
+    socialScript.gestures && socialScript.gestures[0] ? `Plan rapproché sur : ${socialScript.gestures[0]}` : null,
+    socialScript.gestures && socialScript.gestures[1] ? `Enchaînez avec : ${socialScript.gestures[1]}` : null,
+    `Voix off : silence d'abord, puis « ${activeVoiceoverText ? activeVoiceoverText.slice(0, 50) : ""}... »`,
   ].filter(Boolean) as string[];
 
-  const hasSoundtrack = !!(socialScript as any).soundtrack?.trackName && (socialScript as any).soundtrack.trackName !== "Original Score";
-  const soundtrackName = hasSoundtrack ? (socialScript as any).soundtrack.trackName : `${brandName} — Score Original`;
-  const soundtrackDesc = hasSoundtrack ? (socialScript as any).soundtrack.description : `Ambiance ${brandDNA.tone.toLowerCase()}, inspirée du ${positioning}`;
-  const soundtrackTempo = hasSoundtrack ? (socialScript as any).soundtrack.tempo : positioning === "premium" ? "64 BPM · Lent" : "90 BPM · Dynamique";
-
-  // Full voiceover text to read aloud
   const fullVoiceoverText = [
     socialScript.opening,
-    ...socialScript.gestures,
-    socialScript.voiceover,
+    ...(socialScript.gestures || []),
+    activeVoiceoverText,
   ].filter(Boolean).join(". ");
 
   useEffect(() => {
@@ -381,7 +408,7 @@ export default function Step5SocialScript() {
         </div>
 
         {/* Panels */}
-        <div className="flex-1 flex flex-col gap-3 w-full min-w-0">
+        <div className="flex-1 flex flex-col gap-5 w-full min-w-0">
 
           {/* Current scene */}
           <PanelCard accent={accentColor}>
@@ -430,50 +457,122 @@ export default function Step5SocialScript() {
           {/* ── VOICEOVER PANEL WITH AUDIO BUTTON ── */}
           <PanelCard id="voiceover-container" delay={0.14} accent={accentColor}>
             <div className="flex items-center justify-between mb-3">
-              <PanelLabel icon="🎙️" label="Voix Off — Script" color={accentColor} />
-              <VoiceoverButton text={fullVoiceoverText} accentColor={accentColor} />
+              <div className="flex items-center gap-2">
+                <span className="text-xs">🎙️</span>
+                <span className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase" style={{ color: accentColor }}>Voix Off — Script</span>
+              </div>
+              <VoiceoverButton text={activeVoiceoverText} accentColor={accentColor} lang={voiceoverLang} />
             </div>
-            <p className="text-sm leading-relaxed italic"
-              style={{ color: "var(--text-primary)", fontFamily: "serif" }}
-              dangerouslySetInnerHTML={{
-                __html: socialScript.voiceover.replace(
-                  /\b(wach|zwin|dyal|bghit|kayen|zwina|mazel|safi|hna|mzian|ntuma|wash|fhamt|mzian)\b/gi,
-                  (match) => `<span style="color:${accentColor};font-weight:600;font-style:normal">${match}</span>`
-                ),
-              }}
-            />
+
+            <div className="flex flex-col gap-2">
+              {/* French version row */}
+              <div className="flex items-center justify-between gap-3 bg-bg-surface/40 border border-border-subtle rounded-xl p-3">
+                <span className="text-xs text-text-secondary font-medium flex items-center gap-1.5">
+                  <span className="text-sm">🇫🇷</span>
+                  Français
+                </span>
+                <button
+                  onClick={() => {
+                    if (voiceoverLang === "fr") {
+                      setShowFullScript(!showFullScript);
+                    } else {
+                      setVoiceoverLang("fr");
+                      setShowFullScript(true);
+                    }
+                  }}
+                  className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand hover:underline cursor-pointer"
+                  style={{ color: accentColor }}
+                >
+                  {showFullScript && voiceoverLang === "fr" ? "Masquer" : "Afficher"}
+                </button>
+              </div>
+
+              {/* Darija version row */}
+              <div className="flex items-center justify-between gap-3 bg-bg-surface/40 border border-border-subtle rounded-xl p-3">
+                <span className="text-xs text-text-secondary font-medium flex items-center gap-1.5">
+                  <span className="text-sm">🇲🇦</span>
+                  Darija
+                </span>
+                <button
+                  onClick={() => {
+                    if (voiceoverLang === "darija") {
+                      setShowFullScript(!showFullScript);
+                    } else {
+                      setVoiceoverLang("darija");
+                      setShowFullScript(true);
+                    }
+                  }}
+                  className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand hover:underline cursor-pointer"
+                  style={{ color: accentColor }}
+                >
+                  {showFullScript && voiceoverLang === "darija" ? "Masquer" : "Afficher"}
+                </button>
+              </div>
+            </div>
+
+            <AnimatePresence mode="wait">
+              {showFullScript && (
+                <motion.div
+                  key={voiceoverLang}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  className="overflow-hidden mt-2"
+                >
+                  <p className="text-sm leading-relaxed italic border-t border-border-subtle pt-3"
+                    style={{ color: "var(--text-primary)", fontFamily: "serif" }}
+                    dangerouslySetInnerHTML={{
+                      __html: activeVoiceoverText.replace(
+                        /\b(wach|zwin|dyal|bghit|kayen|zwina|mazel|safi|hna|mzian|ntuma|wash|fhamt|mzian)\b/gi,
+                        (match: string) => `<span style="color:${accentColor};font-weight:600;font-style:normal">${match}</span>`
+                      ),
+                    }}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </PanelCard>
 
           {/* Soundtrack */}
           <PanelCard id="soundtrack-container" delay={0.16} accent={accentColor}>
-            <PanelLabel icon="🎵" label="Identité Sonore" color={accentColor} />
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-base font-bold italic" style={{ fontFamily: "serif", color: "var(--text-primary)" }}>
+                <PanelLabel icon="🎵" label="Identité Sonore" color={accentColor} />
+                <p className="text-sm font-bold italic -mt-1" style={{ fontFamily: "serif", color: "var(--text-primary)" }}>
                   "{soundtrackName}"
                 </p>
-                <p className="text-[10px] font-mono mt-1 uppercase" style={{ color: "var(--text-tertiary)" }}>
-                  {soundtrackTempo}
+                <p className="text-[9px] font-mono mt-1 uppercase" style={{ color: "var(--text-tertiary)" }}>
+                  {soundtrackTempo} · {brandDNA.tone}
                 </p>
               </div>
-              <Waveform isPlaying={isPlaying} color={accentColor} />
+              <div className="flex items-center h-full">
+                <Waveform isPlaying={isPlaying} color={accentColor} />
+              </div>
             </div>
-            <p className="text-[11px] mt-3 leading-relaxed border-l-2 pl-3"
-              style={{ color: "var(--text-secondary)", borderColor: accentColor + "40" }}>
-              {soundtrackDesc}
-            </p>
           </PanelCard>
 
-          {/* Hashtags */}
+          {/* Trends / Hashtags */}
           <PanelCard id="trends-container" delay={0.2} accent={accentColor2}>
-            <PanelLabel icon="#" label="Trends" color={accentColor2} />
+            <div className="flex items-center justify-between mb-3">
+              <PanelLabel icon="#" label="Trends" color={accentColor2} />
+              {socialScript.hashtags.length > 3 && (
+                <button
+                  onClick={() => setShowAllHashtags(!showAllHashtags)}
+                  className="text-[10px] font-mono font-bold uppercase tracking-wider hover:underline cursor-pointer"
+                  style={{ color: accentColor2 }}
+                >
+                  {showAllHashtags ? "Masquer" : `+ Voir tous (${socialScript.hashtags.length})`}
+                </button>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
-              {socialScript.hashtags.map((tag, i) => (
+              {(showAllHashtags ? socialScript.hashtags : socialScript.hashtags.slice(0, 3)).map((tag, i) => (
                 <motion.button key={i} onClick={() => copyTag(tag)}
                   className="px-3 py-1.5 rounded-full text-[11px] font-mono transition-all"
                   style={{ background: copiedTag === tag ? accentColor2 : "var(--bg-surface)", color: copiedTag === tag ? "var(--bg-base)" : accentColor2, border: `1px solid ${accentColor2}35` }}
                   initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.22 + i * 0.04 }}
+                  transition={{ delay: i * 0.03 }}
                   whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   {tag}
                 </motion.button>
@@ -483,24 +582,48 @@ export default function Step5SocialScript() {
 
           {/* Director notes */}
           <PanelCard delay={0.25} accent="var(--border-strong)">
-            <PanelLabel icon="(●)" label="AI Director Notes" color="var(--text-tertiary)" />
-            <div className="flex flex-col gap-2">
-              {directorNotes.map((note, i) => (
-                <motion.div key={i} className="flex gap-3 items-start"
-                  initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 + i * 0.08 }}>
-                  <div className="w-1 h-1 rounded-full mt-2 flex-shrink-0" style={{ background: accentColor }} />
-                  <p className="text-[11px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>{note}</p>
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs">📋</span>
+                <span className="text-[10px] font-mono font-bold tracking-[0.18em] uppercase text-text-tertiary">Instructions de tournage</span>
+              </div>
+              <button
+                onClick={() => setShowFullNotes(!showFullNotes)}
+                className="text-[10px] font-mono font-bold uppercase tracking-wider text-text-secondary hover:text-text-primary hover:underline cursor-pointer"
+              >
+                {showFullNotes ? "Masquer" : "Afficher"}
+              </button>
+            </div>
+
+            <AnimatePresence>
+              {showFullNotes && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  className="overflow-hidden mt-2"
+                >
+                  <div className="flex flex-col gap-2 border-t border-border-subtle pt-2">
+                    {directorNotes.map((note, i) => (
+                      <motion.div key={i} className="flex gap-3 items-start"
+                        initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.05 }}>
+                        <div className="w-1 h-1 rounded-full mt-2 flex-shrink-0" style={{ background: accentColor }} />
+                        <p className="text-[11px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>{note}</p>
+                      </motion.div>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2 mt-4">
+                    <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#22C55E" }}
+                      animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
+                    <span className="text-[9px] font-mono uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>
+                      AI Director Active — Analyzing composition
+                    </span>
+                  </div>
                 </motion.div>
-              ))}
-            </div>
-            <div className="flex items-center gap-2 mt-4">
-              <motion.div className="w-1.5 h-1.5 rounded-full" style={{ background: "#22C55E" }}
-                animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
-              <span className="text-[9px] font-mono uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>
-                AI Director Active — Analyzing composition
-              </span>
-            </div>
+              )}
+            </AnimatePresence>
           </PanelCard>
         </div>
       </div>

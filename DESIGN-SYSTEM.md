@@ -416,7 +416,7 @@ GROQ_API_KEY=your_groq_api_key_here
 # REPLICATE — Image Generation
 # Get key: https://replicate.com/account/api-tokens
 # ═══════════════════════════════════
-REPLICATE_API_TOKEN=your_replicate_token_here
+REPLICATE_API_TOKEN=r8_egUC5kc8TpnVDIFrTgTBPRzpE1mcSfO2cRWST
 
 # ═══════════════════════════════════
 # APP CONFIG
