@@ -36,7 +36,7 @@ export interface Cinematography {
 export interface SocialScript {
   opening: string;
   gestures: string[];
-  voiceover: string;
+  voiceover: string | { fr: string; darija: string };
   hashtags: string[];
   // NEW FIELDS
   soundtrack: Soundtrack;
