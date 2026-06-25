@@ -46,97 +46,76 @@ function scoreSectors(text: string): Array<{ sector: typeof ALL_SECTORS[0]; scor
 
 function SmokeBackground() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      <SmokeCanvas />
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 bg-[#0a0907]">
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes driftHorizontal {
+          0% { transform: translate3d(-10%, -10%, 0); }
+          50% { transform: translate3d(10%, -5%, 0); }
+          100% { transform: translate3d(-10%, -10%, 0); }
+        }
+        @keyframes driftDiagonal {
+          0% { transform: translate3d(-5%, 10%, 0); }
+          50% { transform: translate3d(10%, -10%, 0); }
+          100% { transform: translate3d(-5%, 10%, 0); }
+        }
+        @keyframes driftUpward {
+          0% { transform: translate3d(5%, 15%, 0); }
+          50% { transform: translate3d(-5%, -15%, 0); }
+          100% { transform: translate3d(5%, 15%, 0); }
+        }
+        @keyframes driftOrganic {
+          0% { transform: translate3d(-15%, -15%, 0) rotate(0deg); }
+          25% { transform: translate3d(15%, -5%, 0) rotate(90deg); }
+          50% { transform: translate3d(5%, 15%, 0) rotate(180deg); }
+          75% { transform: translate3d(-10%, 5%, 0) rotate(270deg); }
+          100% { transform: translate3d(-15%, -15%, 0) rotate(360deg); }
+        }
+      `}} />
+      <div 
+        className="absolute top-0 left-0" 
+        style={{
+          width: "130vw",
+          height: "130vh",
+          background: "radial-gradient(circle, rgba(130, 130, 130, 0.05) 0%, rgba(90, 90, 90, 0.01) 70%, transparent 100%)",
+          filter: "blur(180px)",
+          animation: "driftHorizontal 40s ease-in-out infinite",
+          willChange: "transform"
+        }}
+      />
+      <div 
+        className="absolute bottom-0 right-0" 
+        style={{
+          width: "140vw",
+          height: "140vh",
+          background: "radial-gradient(circle, rgba(120, 120, 120, 0.04) 0%, rgba(80, 80, 80, 0.01) 70%, transparent 100%)",
+          filter: "blur(200px)",
+          animation: "driftDiagonal 55s ease-in-out infinite",
+          willChange: "transform"
+        }}
+      />
+      <div 
+        className="absolute bottom-0 left-0" 
+        style={{
+          width: "120vw",
+          height: "120vh",
+          background: "radial-gradient(circle, rgba(110, 110, 110, 0.04) 0%, rgba(70, 70, 70, 0.01) 70%, transparent 100%)",
+          filter: "blur(160px)",
+          animation: "driftUpward 70s ease-in-out infinite",
+          willChange: "transform"
+        }}
+      />
+      <div 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" 
+        style={{
+          width: "150vw",
+          height: "150vh",
+          background: "radial-gradient(circle, rgba(130, 130, 130, 0.05) 0%, rgba(80, 80, 80, 0.01) 70%, transparent 100%)",
+          filter: "blur(220px)",
+          animation: "driftOrganic 90s ease-in-out infinite",
+          willChange: "transform"
+        }}
+      />
     </div>
-  );
-}
-
-function SmokeCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationId: number;
-    let time = 0;
-
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    const particles: Array<{
-      x: number; y: number; vx: number; vy: number;
-      size: number; opacity: number; angle: number; angleSpeed: number;
-    }> = [];
-
-    for (let i = 0; i < 18; i++) {
-      particles.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.3,
-        size: 200 + Math.random() * 350,
-        opacity: 0.04 + Math.random() * 0.08,
-        angle: Math.random() * Math.PI * 2,
-        angleSpeed: (Math.random() - 0.5) * 0.003,
-      });
-    }
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      time += 0.005;
-
-      particles.forEach((p) => {
-        p.x += p.vx + Math.sin(time + p.angle) * 0.5;
-        p.y += p.vy + Math.cos(time * 0.7 + p.angle) * 0.4;
-        p.angle += p.angleSpeed;
-
-        if (p.x < -p.size) p.x = canvas.width + p.size;
-        if (p.x > canvas.width + p.size) p.x = -p.size;
-        if (p.y < -p.size) p.y = canvas.height + p.size;
-        if (p.y > canvas.height + p.size) p.y = -p.size;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-
-        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size);
-        grad.addColorStop(0, `rgba(200, 200, 200, ${p.opacity})`);
-        grad.addColorStop(0.4, `rgba(160, 160, 160, ${p.opacity * 0.6})`);
-        grad.addColorStop(1, `rgba(100, 100, 100, 0)`);
-
-        ctx.scale(1, 0.45);
-        ctx.beginPath();
-        ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.restore();
-      });
-
-      animationId = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full"
-      style={{ opacity: 1 }}
-    />
   );
 }
 

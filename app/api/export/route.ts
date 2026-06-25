@@ -142,12 +142,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import os from "os";
 
-// Define a directory for our temporary brand data
-const brandsDir = path.join(process.cwd(), "tmp", "brands");
+// Detect Vercel KV REST API credentials
+const kvUrl = process.env.KV_REST_API_URL;
+const kvToken = process.env.KV_REST_API_TOKEN;
 
-// Ensure the directory exists when the server starts
-fs.mkdirSync(brandsDir, { recursive: true });
+// Local temporary directory fallback (use os.tmpdir() instead of process.cwd() to support read-only lambda filesystems)
+const brandsDir = path.join(os.tmpdir(), "brands");
+
+// Ensure the local directory exists when the server starts
+try {
+  fs.mkdirSync(brandsDir, { recursive: true });
+} catch (e) {
+  console.error("Failed to create local tmp brands dir:", e);
+}
 
 function getBrandFilePath(id: string): string {
   // Sanitize ID to prevent directory traversal attacks
@@ -164,23 +173,42 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "brandId requis." }, { status: 400 });
     }
 
-    // Write the brand data to a JSON file
-    const filePath = getBrandFilePath(brandId);
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
-
     // Use request host so QR works on any network (LAN, ngrok, production)
     const proto = request.headers.get("x-forwarded-proto") || "http";
     const host = request.headers.get("host") || "localhost:3000";
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || `${proto}://${host}`;
     const shareUrl = `${baseUrl}/share/${brandId}`;
 
-    console.log(`✅ Brand saved to file: ${filePath}`);
-    console.log(`   URL: ${shareUrl}`);
+    if (kvUrl && kvToken) {
+      console.log(`💾 Saving brand ${brandId} to Vercel KV...`);
+      // We store the data in Vercel KV/Upstash Redis using the HTTP REST API.
+      // We set an expiration of 2 hours (7200 seconds) to match the QR code lifecycle.
+      const response = await fetch(kvUrl, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${kvToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(["SET", `brand:${brandId}`, JSON.stringify(data), "EX", 7200]),
+      });
+
+      if (!response.ok) {
+        throw new Error(`KV API returned ${response.status}: ${await response.text()}`);
+      }
+      console.log(`✅ Brand saved to Vercel KV: ${brandId}`);
+      console.log(`   URL: ${shareUrl}`);
+    } else {
+      // Fallback: write to local temp directory
+      const filePath = getBrandFilePath(brandId);
+      fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+      console.log(`✅ Brand saved to local temp file: ${filePath}`);
+      console.log(`   URL: ${shareUrl}`);
+    }
 
     return NextResponse.json({ success: true, shareUrl, qrData: shareUrl });
   } catch (error: any) {
     console.error("❌ Export failed:", error);
-    return NextResponse.json({ error: "Erreur export." }, { status: 500 });
+    return NextResponse.json({ error: "Erreur export.", details: error.message }, { status: 500 });
   }
 }
 
@@ -192,24 +220,46 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "ID requis." }, { status: 400 });
   }
 
-  const filePath = getBrandFilePath(id);
-
   try {
-    // Check if the brand file exists
-    if (fs.existsSync(filePath)) {
-      // Read the data from the file
-      const fileContents = fs.readFileSync(filePath, "utf-8");
-      const data = JSON.parse(fileContents);
+    if (kvUrl && kvToken) {
+      console.log(`🔍 Retrieving brand ${id} from Vercel KV...`);
+      const response = await fetch(kvUrl, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${kvToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(["GET", `brand:${id}`]),
+      });
 
-      console.log(`✅ Brand retrieved from file: ${filePath}`);
-      return NextResponse.json({ data });
+      if (!response.ok) {
+        throw new Error(`KV API returned ${response.status}`);
+      }
+
+      const resBody = await response.json();
+      if (resBody.result) {
+        const data = JSON.parse(resBody.result);
+        console.log(`✅ Brand retrieved from Vercel KV: ${id}`);
+        return NextResponse.json({ data });
+      } else {
+        console.warn(`❌ Brand not found in Vercel KV: ${id}`);
+        return NextResponse.json({ error: "Introuvable ou expiré." }, { status: 404 });
+      }
     } else {
-      // File not found
-      console.warn(`❌ Brand file not found: ${filePath}`);
-      return NextResponse.json({ error: "Introuvable ou expiré." }, { status: 404 });
+      // Fallback: read from local temp directory
+      const filePath = getBrandFilePath(id);
+      if (fs.existsSync(filePath)) {
+        const fileContents = fs.readFileSync(filePath, "utf-8");
+        const data = JSON.parse(fileContents);
+        console.log(`✅ Brand retrieved from local temp file: ${filePath}`);
+        return NextResponse.json({ data });
+      } else {
+        console.warn(`❌ Brand temp file not found: ${filePath}`);
+        return NextResponse.json({ error: "Introuvable ou expiré." }, { status: 404 });
+      }
     }
-  } catch (error) {
-    console.error(`❌ Error reading brand file ${filePath}:`, error);
-    return NextResponse.json({ error: "Erreur lors de la lecture des données." }, { status: 500 });
+  } catch (error: any) {
+    console.error(`❌ Error reading brand ${id}:`, error);
+    return NextResponse.json({ error: "Erreur lors de la lecture des données.", details: error.message }, { status: 500 });
   }
 }

@@ -69,6 +69,26 @@ async function getImageDataUrl(url: string): Promise<{ dataUrl: string; ext: str
       } catch (err) {
         console.error("Error reading local image file on server:", err);
       }
+
+      // Fallback on server: if fs fails or file does not exist, fetch over HTTP using NEXT_PUBLIC_APP_URL
+      try {
+        const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+        const absoluteUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) + url : baseUrl + url;
+        console.log(`🌐 Server fetching fallback for local image: ${absoluteUrl}`);
+        const response = await fetch(absoluteUrl);
+        if (response.ok) {
+          const arrayBuffer = await response.arrayBuffer();
+          const base64 = Buffer.from(arrayBuffer).toString("base64");
+          return {
+            dataUrl: `data:image/${ext.toLowerCase()};base64,${base64}`,
+            ext,
+          };
+        } else {
+          console.warn(`⚠️ Fetching local image fallback returned status: ${response.status}`);
+        }
+      } catch (err) {
+        console.error("Error fetching local image fallback on server:", err);
+      }
     }
   }
 
