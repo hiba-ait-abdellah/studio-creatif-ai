@@ -176,9 +176,24 @@ function CircularProgress({ value, color }: { value: number; color: string }) {
 }
 
 // ─── Phone Mockup ─────────────────────────────────────────────────────────────
-function PhoneMockup({ scenes, activeScene, brandName, accentColor, isPlaying }: {
+function PhoneMockup({ 
+  scenes, 
+  activeScene, 
+  brandName, 
+  accentColor, 
+  isPlaying,
+  imageUrl,
+  isLoaded,
+  isGenerating
+}: {
   scenes: { gradient: string; voiceover: string; label: string; timeRange: string; gesture: string }[];
-  activeScene: number; brandName: string; accentColor: string; isPlaying: boolean;
+  activeScene: number; 
+  brandName: string; 
+  accentColor: string; 
+  isPlaying: boolean;
+  imageUrl: string | null;
+  isLoaded: boolean;
+  isGenerating: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
@@ -215,6 +230,34 @@ function PhoneMockup({ scenes, activeScene, brandName, accentColor, isPlaying }:
           <motion.div key={activeScene} className="absolute inset-0"
             initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.5 }}>
             <div className="absolute inset-0" style={{ background: scene.gradient }} />
+            
+            {/* Shimmer overlay while generating/loading */}
+            {isGenerating && (
+              <div 
+                className="absolute inset-0 animate-shimmer"
+                style={{
+                  background: "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%)",
+                  backgroundSize: "200% 100%"
+                }}
+              />
+            )}
+
+            {/* Smooth crossfade to the ready image */}
+            <AnimatePresence mode="wait">
+              {imageUrl && isLoaded && (
+                <motion.img
+                  key={imageUrl}
+                  src={imageUrl}
+                  alt={scene.label}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.8, ease: "easeInOut" }}
+                />
+              )}
+            </AnimatePresence>
+
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/30" />
             <div className="absolute top-12 left-4 flex items-center gap-1.5 z-10">
               <motion.div className="w-2 h-2 rounded-full bg-red-500" animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1.2, repeat: Infinity }} />
@@ -300,6 +343,10 @@ export default function Step5SocialScript() {
   const [showFullNotes, setShowFullNotes] = useState(false);
   const [showAllHashtags, setShowAllHashtags] = useState(false);
 
+  const [imageUrls, setImageUrls] = useState<(string | null)[]>(Array(4).fill(null));
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [loadedImages, setLoadedImages] = useState<boolean[]>(Array(4).fill(false));
+
   if (!generatedBrand) return null;
 
   const { socialScript, brandDNA, moodWords = [] } = generatedBrand;
@@ -323,6 +370,88 @@ export default function Step5SocialScript() {
     { label: "VOIX OFF",  timeRange: "00:16 → 00:24", gradient: sceneGradients[2], voiceover: activeVoiceoverText || "", gesture: socialScript.gestures[2] || "" },
     { label: "IDENTITÉ",  timeRange: "00:24 → 00:30", gradient: sceneGradients[3], voiceover: activeVoiceoverText.length > 50 ? activeVoiceoverText.slice(-50) : activeVoiceoverText, gesture: socialScript.gestures[2] || "" },
   ];
+
+  useEffect(() => {
+    if (!generatedBrand) return;
+
+    let active = true;
+
+    const prefetchImages = async () => {
+      setIsGenerating(true);
+
+      for (let i = 0; i < scenes.length; i++) {
+        if (!active) break;
+
+        try {
+          const res = await fetch("/api/step5-images", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              brand: {
+                brandName,
+                brandTone: brandDNA.tone,
+                positioning,
+                audienceEmotion: moodWords.join(", "),
+                colorPalette: brandDNA.palette.map((c: any) => c.hex)
+              },
+              scene: {
+                label: scenes[i].label,
+                gesture: scenes[i].gesture,
+                voiceover: scenes[i].voiceover
+              },
+              sceneIndex: i
+            })
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP status ${res.status}`);
+          }
+
+          const data = await res.json();
+          if (!active) break;
+
+          if (data && data.url) {
+            const url = data.url;
+
+            // Set URL in state immediately
+            setImageUrls(prev => {
+              const next = [...prev];
+              next[i] = url;
+              return next;
+            });
+
+            // Preload the image in the background
+            const img = new Image();
+            img.src = url;
+            img.onload = () => {
+              if (active) {
+                setLoadedImages(prev => {
+                  const next = [...prev];
+                  next[i] = true;
+                  return next;
+                });
+              }
+            };
+            img.onerror = () => {
+              console.error(`Failed to load image for scene ${i}`);
+            };
+          }
+        } catch (err) {
+          console.error(`Failed to prefetch image for scene ${i}:`, err);
+        }
+      }
+
+      if (active) {
+        setIsGenerating(false);
+      }
+    };
+
+    prefetchImages();
+
+    return () => {
+      active = false;
+    };
+  }, [generatedBrand, voiceoverLang]);
 
   const viralScore = computeViralScore(socialScript.hashtags, socialScript.gestures, activeVoiceoverText);
 
@@ -365,6 +494,16 @@ export default function Step5SocialScript() {
 
   return (
     <div className="w-full min-h-screen flex flex-col px-4 md:px-8 py-8" style={{ background: "var(--bg-base)" }}>
+      {/* Shimmer animation keyframes style block */}
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes shimmer {
+          0% { background-position: -200% 0; }
+          100% { background-position: 200% 0; }
+        }
+        .animate-shimmer {
+          animation: shimmer 2s infinite linear;
+        }
+      `}} />
 
       {/* Header */}
       <motion.div className="mb-10" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }}>
@@ -385,7 +524,16 @@ export default function Step5SocialScript() {
 
         {/* Phone */}
         <div id="phone-mockup-container" className="flex flex-col items-center gap-5 flex-shrink-0 mx-auto lg:mx-0">
-          <PhoneMockup scenes={scenes} activeScene={activeScene} brandName={brandName} accentColor={accentColor} isPlaying={isPlaying} />
+          <PhoneMockup 
+            scenes={scenes} 
+            activeScene={activeScene} 
+            brandName={brandName} 
+            accentColor={accentColor} 
+            isPlaying={isPlaying}
+            imageUrl={imageUrls[activeScene]}
+            isLoaded={loadedImages[activeScene]}
+            isGenerating={isGenerating && !loadedImages[activeScene]}
+          />
           <div className="flex items-center gap-3">
             {scenes.map((s, idx) => (
               <button key={idx} onClick={() => { setActiveScene(idx); setIsPlaying(false); }}
