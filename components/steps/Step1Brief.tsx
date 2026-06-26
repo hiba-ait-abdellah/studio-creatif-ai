@@ -44,77 +44,24 @@ function scoreSectors(text: string): Array<{ sector: typeof ALL_SECTORS[0]; scor
     .slice(0, 4);
 }
 
-function SmokeBackground() {
+function VideoBackground() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 bg-[#0a0907]">
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes driftHorizontal {
-          0% { transform: translate3d(-10%, -10%, 0); }
-          50% { transform: translate3d(10%, -5%, 0); }
-          100% { transform: translate3d(-10%, -10%, 0); }
-        }
-        @keyframes driftDiagonal {
-          0% { transform: translate3d(-5%, 10%, 0); }
-          50% { transform: translate3d(10%, -10%, 0); }
-          100% { transform: translate3d(-5%, 10%, 0); }
-        }
-        @keyframes driftUpward {
-          0% { transform: translate3d(5%, 15%, 0); }
-          50% { transform: translate3d(-5%, -15%, 0); }
-          100% { transform: translate3d(5%, 15%, 0); }
-        }
-        @keyframes driftOrganic {
-          0% { transform: translate3d(-15%, -15%, 0) rotate(0deg); }
-          25% { transform: translate3d(15%, -5%, 0) rotate(90deg); }
-          50% { transform: translate3d(5%, 15%, 0) rotate(180deg); }
-          75% { transform: translate3d(-10%, 5%, 0) rotate(270deg); }
-          100% { transform: translate3d(-15%, -15%, 0) rotate(360deg); }
-        }
-      `}} />
-      <div 
-        className="absolute top-0 left-0" 
-        style={{
-          width: "130vw",
-          height: "130vh",
-          background: "radial-gradient(circle, rgba(130, 130, 130, 0.05) 0%, rgba(90, 90, 90, 0.01) 70%, transparent 100%)",
-          filter: "blur(180px)",
-          animation: "driftHorizontal 40s ease-in-out infinite",
-          willChange: "transform"
-        }}
-      />
-      <div 
-        className="absolute bottom-0 right-0" 
-        style={{
-          width: "140vw",
-          height: "140vh",
-          background: "radial-gradient(circle, rgba(120, 120, 120, 0.04) 0%, rgba(80, 80, 80, 0.01) 70%, transparent 100%)",
-          filter: "blur(200px)",
-          animation: "driftDiagonal 55s ease-in-out infinite",
-          willChange: "transform"
-        }}
-      />
-      <div 
-        className="absolute bottom-0 left-0" 
-        style={{
-          width: "120vw",
-          height: "120vh",
-          background: "radial-gradient(circle, rgba(110, 110, 110, 0.04) 0%, rgba(70, 70, 70, 0.01) 70%, transparent 100%)",
-          filter: "blur(160px)",
-          animation: "driftUpward 70s ease-in-out infinite",
-          willChange: "transform"
-        }}
-      />
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" 
-        style={{
-          width: "150vw",
-          height: "150vh",
-          background: "radial-gradient(circle, rgba(130, 130, 130, 0.05) 0%, rgba(80, 80, 80, 0.01) 70%, transparent 100%)",
-          filter: "blur(220px)",
-          animation: "driftOrganic 90s ease-in-out infinite",
-          willChange: "transform"
-        }}
-      />
+    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none scale-[1.05] origin-top-left"
+        style={{ pointerEvents: "none" }}
+      >
+        <source src="/videos/hero-background.mp4" type="video/mp4" />
+      </video>
+      {/* Base overlay for general readability */}
+      <div className="absolute inset-0 bg-black/40 pointer-events-none" />
+      {/* Vignette-like gradient overlay to hide the bottom-right corner watermark and add depth */}
+      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-black/20 to-black/90 pointer-events-none" />
     </div>
   );
 }
@@ -352,7 +299,7 @@ export default function Step1Brief() {
       <AnimatePresence mode="wait">
         {!hasStarted ? (
           <div className="w-full min-h-screen flex flex-col justify-between items-center bg-[#0a0907] text-white relative overflow-hidden z-10 font-sans">
-            <SmokeBackground />
+            <VideoBackground />
 
             {/* Navbar */}
             <nav className="w-full py-3 md:py-4 px-6 md:px-12 flex justify-between items-center bg-transparent backdrop-blur-md z-30 border-b border-white/5">
