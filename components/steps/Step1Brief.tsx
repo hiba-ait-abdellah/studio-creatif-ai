@@ -53,12 +53,15 @@ function VideoBackground() {
         loop
         playsInline
         preload="auto"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none scale-[1.05] origin-top-left"
         style={{ pointerEvents: "none" }}
       >
         <source src="/videos/hero-background.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-black/50 pointer-events-none" />
+      {/* Base overlay for general readability */}
+      <div className="absolute inset-0 bg-black/40 pointer-events-none" />
+      {/* Vignette-like gradient overlay to hide the bottom-right corner watermark and add depth */}
+      <div className="absolute inset-0 bg-gradient-to-br from-transparent via-black/20 to-black/90 pointer-events-none" />
     </div>
   );
 }
