@@ -374,58 +374,83 @@ export default function Step5SocialScript() {
   useEffect(() => {
     if (!generatedBrand) return;
 
+    let active = true;
+
     const prefetchImages = async () => {
       setIsGenerating(true);
-      try {
-        const res = await fetch("/api/step5-images", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            brand: {
-              brandName,
-              brandTone: brandDNA.tone,
-              positioning,
-              audienceEmotion: moodWords.join(", "),
-              colorPalette: brandDNA.palette.map((c: any) => c.hex)
-            },
-            scenes: scenes.map(s => ({
-              label: s.label,
-              gesture: s.gesture,
-              voiceover: s.voiceover
-            }))
-          })
-        });
 
-        const data = await res.json();
-        if (data && Array.isArray(data.images)) {
-          setImageUrls(data.images);
-          
-          // Preload images
-          data.images.forEach((url: string | null, index: number) => {
-            if (url) {
-              const img = new Image();
-              img.src = url;
-              img.onload = () => {
+      for (let i = 0; i < scenes.length; i++) {
+        if (!active) break;
+
+        try {
+          const res = await fetch("/api/step5-images", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              brand: {
+                brandName,
+                brandTone: brandDNA.tone,
+                positioning,
+                audienceEmotion: moodWords.join(", "),
+                colorPalette: brandDNA.palette.map((c: any) => c.hex)
+              },
+              scene: {
+                label: scenes[i].label,
+                gesture: scenes[i].gesture,
+                voiceover: scenes[i].voiceover
+              },
+              sceneIndex: i
+            })
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP status ${res.status}`);
+          }
+
+          const data = await res.json();
+          if (!active) break;
+
+          if (data && data.url) {
+            const url = data.url;
+
+            // Set URL in state immediately
+            setImageUrls(prev => {
+              const next = [...prev];
+              next[i] = url;
+              return next;
+            });
+
+            // Preload the image in the background
+            const img = new Image();
+            img.src = url;
+            img.onload = () => {
+              if (active) {
                 setLoadedImages(prev => {
                   const next = [...prev];
-                  next[index] = true;
+                  next[i] = true;
                   return next;
                 });
-              };
-              img.onerror = () => {
-                console.error(`Failed to load image for scene ${index}`);
-              };
-            }
-          });
+              }
+            };
+            img.onerror = () => {
+              console.error(`Failed to load image for scene ${i}`);
+            };
+          }
+        } catch (err) {
+          console.error(`Failed to prefetch image for scene ${i}:`, err);
         }
-      } catch (err) {
-        console.error("Failed to prefetch scene images:", err);
-      } finally {
+      }
+
+      if (active) {
         setIsGenerating(false);
       }
     };
 
     prefetchImages();
+
+    return () => {
+      active = false;
+    };
   }, [generatedBrand, voiceoverLang]);
 
   const viralScore = computeViralScore(socialScript.hashtags, socialScript.gestures, activeVoiceoverText);

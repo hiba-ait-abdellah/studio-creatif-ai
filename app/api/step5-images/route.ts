@@ -61,7 +61,7 @@ function getCacheKey(scene: any, brand: any) {
 async function runWithRetry(
   model: string,
   input: Record<string, unknown>,
-  retries = 3
+  retries = 5
 ): Promise<string[]> {
   if (!replicate) throw new Error("Replicate not configured");
   
@@ -70,12 +70,25 @@ async function runWithRetry(
       const output = await replicate.run(model as `${string}/${string}`, { input });
       return output as string[];
     } catch (err: any) {
-      const status = err?.response?.status;
-      const retryAfter = parseInt(err?.response?.headers?.get?.("retry-after") || "10");
+      const status = err.status || err.response?.status || err.statusCode;
+      
+      let retryAfterSeconds = 10; // Default fallback if headers are missing
+      const headers = err.headers || err.response?.headers;
+      if (headers) {
+        const retryAfterVal = typeof headers.get === "function" 
+          ? headers.get("retry-after") 
+          : headers["retry-after"];
+        if (retryAfterVal) {
+          const parsed = parseInt(retryAfterVal, 10);
+          if (!isNaN(parsed) && parsed > 0) {
+            retryAfterSeconds = parsed;
+          }
+        }
+      }
 
       if (status === 429 && i < retries - 1) {
-        console.log(`⏳ Rate limited - waiting ${retryAfter}s before retry ${i + 1}/${retries - 1}...`);
-        await new Promise((r) => setTimeout(r, retryAfter * 1000));
+        console.log(`⏳ Replicate Rate limited (429) - waiting exactly ${retryAfterSeconds}s before retry ${i + 1}/${retries}...`);
+        await new Promise((r) => setTimeout(r, retryAfterSeconds * 1000));
       } else {
         throw err;
       }
@@ -91,16 +104,24 @@ async function translateSceneDescription(scene: any, brand: any): Promise<string
 
   try {
     const prompt = `
+Generate a purely visual description in English for a cinematic scene based on the following context.
 Context:
 - Brand Name: ${brandName}
-- Brand Tone: ${brandTone}
+- Brand Tone/Style: ${brandTone}
 - Brand Positioning: ${positioning}
-- Scene: ${label}
-- Gesture: ${gesture}
-- Voiceover: ${voiceover}
+- Scene Type: ${label}
+- Physical Action/Gesture: ${gesture}
+- Voiceover Narrative: ${voiceover}
 
-Create a visually descriptive, concrete English sentence that visualizes exactly what this scene narrates. Focus on a single premium visual subject, action, and setting. Keep it descriptive, realistic, and commercial-style, suitable for image generation prompts. Do NOT include style parameters (no quality buzzwords, no aspect ratios, no rendering engines). Max 25 words.
-    `;
+Instructions:
+1. Translate any French/Darija elements into clear visual English.
+2. Focus entirely on visual description: describe the subject, their visual action, and the specific environment/setting.
+3. NEVER include any dialogue, spoken words, or text.
+4. Keep the sentence concise, direct, and concrete.
+5. Max 35 words.
+
+Example Output: "A close-up shot of a hand gently pouring golden argan oil from a sleek black glass dropper onto dark slate stones, soft steam rising in a luxury spa environment."
+`;
 
     const completion = await groq.chat.completions.create({
       model: "llama-3.3-70b-versatile",
@@ -125,101 +146,62 @@ Create a visually descriptive, concrete English sentence that visualizes exactly
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { brand, scenes } = body;
+    const { brand, scene, sceneIndex } = body;
 
-    if (!brand || !scenes || !Array.isArray(scenes)) {
-      return NextResponse.json({ error: "Brand and scenes are required" }, { status: 400 });
+    if (!brand || !scene) {
+      return NextResponse.json({ error: "Brand and scene are required" }, { status: 400 });
     }
 
     const cache = await getCache();
-    let cacheUpdated = false;
+    const key = getCacheKey(scene, brand);
 
-    // First, map keys to see what is already cached
-    const resultUrls: (string | null)[] = [];
-    const jobs: Promise<{ index: number; url: string | null; key: string }>[] = [];
+    if (cache[key]) {
+      console.log(`🎯 Cache hit for Scene ${sceneIndex}:`, cache[key]);
+      return NextResponse.json({ url: cache[key] });
+    }
 
-    scenes.forEach((scene, index) => {
-      const key = getCacheKey(scene, brand);
-      if (cache[key]) {
-        resultUrls[index] = cache[key];
-      } else {
-        resultUrls[index] = null; // placeholder for async job
-        // Push a job to generate
-        const job = (async () => {
-          try {
-            if (!replicate) {
-              console.log("Replicate client not initialized (missing token)");
-              return { index, url: null, key };
-            }
+    if (!replicate) {
+      console.log("Replicate client not initialized (missing token)");
+      return NextResponse.json({ error: "Replicate client not configured" }, { status: 500 });
+    }
 
-            console.log(`🎨 Translating and generating image for Scene ${index} (${scene.label})...`);
-            const visualDesc = await translateSceneDescription(scene, brand);
-            const brandColors = brand.colorPalette && brand.colorPalette.length
-              ? `color palette matching ${brand.colorPalette.join(", ")}`
-              : "luxury color palette matching the brand";
+    console.log(`🎨 Translating and generating image for Scene ${sceneIndex} (${scene.label})...`);
+    const visualDesc = await translateSceneDescription(scene, brand);
+    
+    const brandColors = brand.colorPalette && brand.colorPalette.length
+      ? `brand color palette matching ${brand.colorPalette.join(", ")}`
+      : "premium luxury brand color palette";
 
-            // Compose the detailed prompt based on exact prompt specifications
-            const prompt = [
-              visualDesc,
-              brand.audienceEmotion ? `${brand.audienceEmotion} atmosphere` : "",
-              brand.brandTone ? `${brand.brandTone} brand tone` : "",
-              `brand: ${brand.brandName}`,
-              `positioning: ${brand.positioning}`,
-              `scene: ${scene.label}`,
-              `gesture: ${scene.gesture}`,
-              `voiceover: ${scene.voiceover}`,
-              brandColors,
-              "cinematic lighting",
-              "premium composition",
-              "realistic photography",
-              "vertical 9:16",
-              "luxury commercial quality",
-              "no text",
-              "no logos",
-              "no watermark",
-              "no UI",
-              "no collage",
-              "no split screen"
-            ].filter(Boolean).join(", ");
+    // Compose the visually descriptive prompt (Requirements: subject, action, environment, mood, cinematic lighting, premium commercial photography, brand color palette, realistic, vertical 9:16)
+    const prompt = [
+      visualDesc,
+      brand.audienceEmotion ? `mood: ${brand.audienceEmotion}` : "",
+      "cinematic lighting",
+      "premium commercial photography",
+      brandColors,
+      "realistic",
+      "vertical 9:16 aspect ratio"
+    ].filter(Boolean).join(", ");
 
-            console.log(`🚀 Triggering Replicate for Scene ${index} prompt: "${prompt}"`);
-            const output = await runWithRetry(
-              "black-forest-labs/flux-schnell",
-              {
-                prompt,
-                num_outputs: 1,
-                aspect_ratio: "9:16"
-              }
-            );
-
-            if (output && output[0]) {
-              return { index, url: output[0], key };
-            }
-          } catch (e) {
-            console.error(`Error generating image for scene ${index}:`, e);
-          }
-          return { index, url: null, key };
-        })();
-        jobs.push(job);
+    console.log(`🚀 Triggering Replicate for Scene ${sceneIndex} prompt: "${prompt}"`);
+    
+    const output = await runWithRetry(
+      "black-forest-labs/flux-schnell",
+      {
+        prompt,
+        num_outputs: 1,
+        aspect_ratio: "9:16"
       }
-    });
+    );
 
-    if (jobs.length > 0) {
-      const jobResults = await Promise.all(jobs);
-      jobResults.forEach(({ index, url, key }) => {
-        if (url) {
-          resultUrls[index] = url;
-          cache[key] = url;
-          cacheUpdated = true;
-        }
-      });
-    }
-
-    if (cacheUpdated) {
+    if (output && output[0]) {
+      const imageUrl = output[0];
+      cache[key] = imageUrl;
       await saveCache(cache);
+      return NextResponse.json({ url: imageUrl });
+    } else {
+      throw new Error("Empty output from Replicate");
     }
-
-    return NextResponse.json({ images: resultUrls });
 
   } catch (error: any) {
     console.error("Step5 image endpoint error:", error);
