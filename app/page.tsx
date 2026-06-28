@@ -16,7 +16,7 @@ import Step5SocialScript from "../components/steps/Step5SocialScript";
 import Step6Export from "../components/steps/Step6Export";
 
 export default function Home() {
-  const { currentStep, isGuideEnabled, setGuideEnabled, hasStarted } = useStudioStore();
+  const { currentStep, isGuideEnabled, setGuideEnabled, hasStarted, resetAll } = useStudioStore();
 
   const renderActiveStep = () => {
     switch (currentStep) {
@@ -46,7 +46,10 @@ export default function Home() {
       {hasStarted && (
         <header className="border-b border-border-subtle py-1.5 md:py-2 px-4 md:px-6 bg-bg-surface/50 backdrop-blur-sm sticky top-0 z-10 flex justify-between items-center">
           <div className="flex items-center">
-            <div className="relative h-12 sm:h-16 flex items-center transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer">
+            <div 
+              onClick={resetAll}
+              className="relative h-12 sm:h-16 flex items-center transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+            >
               <img
                 src="/logo-dark.png"
                 alt="Le Studio Créatif"

@@ -4,6 +4,7 @@ import { useStudioStore } from "../../store/useStudioStore";
 import { useState, useRef, useEffect } from "react";
 import { Mic, MicOff, Loader2, Sparkles, Check, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import LandingPage from "../landing/LandingPage";
 
 const ALL_SECTORS = [
   { id: "cosmétique", icon: "🧴", label: "Cosmétique" },
@@ -89,46 +90,7 @@ export default function Step1Brief() {
     }
   }, [briefText, selectedSector, setHasStarted]);
 
-  useEffect(() => {
-    if (hasStarted) return;
 
-    const handleWheel = (e: WheelEvent) => {
-      if (e.deltaY > 10) {
-        setHasStarted(true);
-      }
-    };
-
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setHasStarted(true);
-      }
-    };
-
-    let touchStartY = 0;
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      const touchEndY = e.touches[0].clientY;
-      const diffY = touchStartY - touchEndY;
-      if (diffY > 20) {
-        setHasStarted(true);
-      }
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: true });
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
-
-    return () => {
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
-    };
-  }, [hasStarted, setHasStarted]);
 
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
@@ -298,113 +260,7 @@ export default function Step1Brief() {
 
       <AnimatePresence mode="wait">
         {!hasStarted ? (
-          <div className="w-full min-h-screen flex flex-col justify-between items-center bg-[#0a0907] text-white relative overflow-hidden z-10 font-sans">
-            <VideoBackground />
-
-            {/* Navbar */}
-            <nav className="w-full py-3 md:py-4 px-6 md:px-12 flex justify-between items-center bg-transparent backdrop-blur-md z-30 border-b border-white/5">
-              <div className="flex items-center cursor-pointer" onClick={() => setHasStarted(false)}>
-                <img
-                  src="/logo-dark.png"
-                  alt="Le Studio Créatif"
-                  className="h-12 sm:h-16 w-auto object-contain transition-transform duration-300 hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex items-center gap-4">
-                <button
-                  onClick={() => setGuideEnabled(!isGuideEnabled)}
-                  className="px-4 py-2 rounded-full text-xs font-bold tracking-wide uppercase transition-all border duration-300 flex items-center gap-1.5"
-                  style={{
-                    borderColor: isGuideEnabled ? "#e8510a" : "rgba(255,255,255,0.1)",
-                    color: isGuideEnabled ? "#e8510a" : "rgba(255,255,255,0.8)",
-                    background: isGuideEnabled ? "rgba(232,81,10,0.1)" : "transparent",
-                  }}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${isGuideEnabled ? "bg-[#e8510a] animate-pulse" : "bg-neutral-500"}`} />
-                  {isGuideEnabled ? "Guide activé" : "Utiliser le Guide"}
-                </button>
-                <button
-                  onClick={() => setHasStarted(true)}
-                  className="px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all border border-[#e8510a]/50 text-white bg-transparent hover:bg-[#e8510a]/10 hover:border-[#e8510a] hover:shadow-[0_0_20px_rgba(232,81,10,0.35)] duration-300"
-                >
-                  Lancer le Kit
-                </button>
-              </div>
-            </nav>
-
-            {/* Landing Hero */}
-            <div className="flex-1 flex flex-col justify-center items-center px-4 max-w-4xl w-full mx-auto z-10 py-16">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1, duration: 0.6 }}
-                className="mb-8"
-              >
-                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900/95 border border-white/10 text-white shadow-lg backdrop-blur-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#e8510a] animate-pulse" />
-                  <span className="text-[10px] font-mono tracking-[0.25em] font-semibold text-neutral-300 uppercase">
-                    Crafting Unique Brand Identities
-                  </span>
-                </span>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.7 }}
-                className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-[1.15] text-white font-display max-w-2xl text-center text-glow"
-              >
-                Branding that you need Indeed
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-                className="text-xs md:text-sm font-normal max-w-xl mb-12 text-neutral-400 font-sans leading-relaxed text-center"
-              >
-                Elevate your brand with custom identity and package design. Showcase your story through bold visuals and strategic design solutions.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="flex justify-center"
-              >
-                <motion.button
-                  id="start-wizard-btn"
-                  onClick={() => setHasStarted(true)}
-                  whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(232, 81, 10, 0.4)" }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-8 py-4 rounded-full text-base font-bold text-white bg-[#e8510a] hover:bg-[#e8510a]/90 transition-all duration-200 shadow-lg flex items-center justify-center gap-2"
-                  style={{ fontFamily: "var(--font-ui)" }}
-                >
-                  Get Started Now
-                </motion.button>
-              </motion.div>
-            </div>
-
-            {/* Scroll Down */}
-            <div
-              onClick={() => setHasStarted(true)}
-              className="w-full pb-8 flex flex-col items-center gap-2 z-20 cursor-pointer group"
-            >
-              <span className="text-[9px] font-mono tracking-[0.25em] text-neutral-500 group-hover:text-neutral-300 uppercase transition-colors select-none">Scroll down</span>
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                className="w-5 h-8 rounded-full border-2 border-neutral-700 group-hover:border-neutral-500 flex justify-center p-1 transition-colors"
-              >
-                <motion.div
-                  animate={{ y: [0, 4, 0] }}
-                  transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                  className="w-1.5 h-1.5 rounded-full bg-[#e8510a]"
-                />
-              </motion.div>
-              <span className="text-[9px] font-mono tracking-[0.25em] text-neutral-500 group-hover:text-neutral-300 uppercase transition-colors select-none">to start generator</span>
-            </div>
-          </div>
+          <LandingPage onStart={() => setHasStarted(true)} />
         ) : (
           <div className="relative w-full min-h-[calc(100vh-140px)] flex flex-col justify-center items-center py-6">
             
