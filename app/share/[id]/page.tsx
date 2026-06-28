@@ -7,6 +7,20 @@ import { Download, Home, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { generateBrandPDF } from "../../../lib/pdfGenerator";
 
+// Helper: hex to RGB
+function hexToRgb(hex: string): [number, number, number] {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result
+    ? [parseInt(result[1], 16), parseInt(result[2], 16), parseInt(result[3], 16)]
+    : [249, 115, 22];
+}
+
+// Helper: is color dark?
+function isDark(hex: string): boolean {
+  const [r, g, b] = hexToRgb(hex);
+  return (r * 299 + g * 587 + b * 114) / 1000 < 128;
+}
+
 export default function SharePage() {
   const params = useParams();
   const id = params?.id as string;
@@ -68,7 +82,7 @@ export default function SharePage() {
     return (
       <div
         className="flex items-center justify-center min-h-screen"
-        style={{ background: "var(--bg-base)" }}
+        style={{ backgroundColor: "#fafaf8" }}
       >
         <motion.div
           className="text-center"
@@ -80,8 +94,8 @@ export default function SharePage() {
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
           />
-          <p className="mt-6 text-lg" style={{ color: "var(--text-secondary)" }}>
-            Loading your brand...
+          <p className="mt-6 text-lg text-[#57534E]">
+            Génération de votre kit de marque...
           </p>
         </motion.div>
       </div>
@@ -93,7 +107,7 @@ export default function SharePage() {
     return (
       <div
         className="flex flex-col items-center justify-center min-h-screen gap-6 px-6"
-        style={{ background: "var(--bg-base)" }}
+        style={{ backgroundColor: "#fafaf8" }}
       >
         <motion.div
           className="text-center max-w-md"
@@ -107,293 +121,282 @@ export default function SharePage() {
             <AlertCircle size={32} color="white" />
           </div>
           <h1
-            className="text-3xl font-bold mb-2"
-            style={{ color: "var(--text-primary)" }}
+            className="text-3xl font-bold mb-2 text-[#141210]"
           >
-            Brand Not Found
+            Kit de marque introuvable
           </h1>
-          <p style={{ color: "var(--text-secondary)" }} className="mb-2">
-            {error || "This brand kit has expired or doesn't exist."}
+          <p className="mb-2 text-[#57534E]">
+            {error || "Ce kit de marque a expiré ou n'existe pas."}
           </p>
-          <p style={{ color: "var(--text-tertiary)" }} className="text-sm">
-            QR codes expire after 2 hours
+          <p className="text-sm text-[#7a7670]">
+            Les codes QR expirent après 2 heures
           </p>
         </motion.div>
 
         <Link
           href="/"
-          className="px-8 py-3 rounded-full font-bold text-white flex items-center gap-2 mt-4"
-          style={{ background: "var(--primary, #F97316)" }}
+          className="px-8 py-3 rounded-full font-bold text-white flex items-center gap-2 mt-4 cursor-pointer"
+          style={{ background: "#F97316" }}
         >
-          <Home size={18} /> Create New Brand
+          <Home size={18} /> Créer une nouvelle marque
         </Link>
       </div>
     );
   }
 
   const brandName = brandData.brandName || id;
+  const tagline = brandData.tagline || brandData.brandDNA?.tone || "Pureté du terroir";
   const primary = brandData.brandDNA?.palette?.[0]?.hex || "#F97316";
-  const secondary = brandData.brandDNA?.palette?.[1]?.hex || "#D4A017";
+  const secondary = brandData.brandDNA?.palette?.[1]?.hex || "#1C1A17";
   const palette = brandData.brandDNA?.palette || [];
+  const positioning = brandData.positioning || "premium";
+  const moodWords = brandData.moodWords || [];
 
   return (
-    <div className="min-h-screen w-full" style={{ background: "var(--bg-base)" }}>
-      {/* Ambient glow */}
+    <div className="min-h-screen w-full pb-20 bg-[#fafaf8] text-[#141210]" style={{ fontFamily: "Helvetica, Arial, sans-serif" }}>
+      
+      {/* Top sticky bar */}
       <div
-        className="fixed top-0 left-0 w-96 h-96 rounded-full blur-[120px] opacity-10 pointer-events-none"
-        style={{
-          background: `linear-gradient(135deg, ${primary}88, ${secondary}44)`,
-          transform: "translate(-30%, -30%)",
-        }}
-      />
-
-      {/* Top Bar */}
-      <div
-        className="relative z-10 flex justify-between items-center px-8 py-6"
-        style={{ borderBottom: "1px solid var(--border-subtle)" }}
+        className="sticky top-0 z-50 flex justify-between items-center px-8 py-4 bg-white/95 backdrop-blur-md shadow-sm border-b border-[#e8e6df]"
       >
         <motion.h1
-          className="font-bold text-2xl"
-          style={{ color: "var(--text-primary)" }}
+          className="font-bold text-lg text-[#141210]"
+          style={{ fontFamily: "serif" }}
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
         >
-          {brandName}
+          {brandName.toUpperCase()}
         </motion.h1>
-        <Link
-          href="/"
-          className="px-4 py-2 rounded-full text-sm transition-all"
-          style={{
-            border: "1px solid var(--border-default)",
-            color: "var(--text-secondary)",
-          }}
-        >
-          ← New Brand
-        </Link>
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 grid lg:grid-cols-2 gap-12 px-8 py-12 items-start">
-        {/* Left - Info */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="flex flex-col gap-6 pt-8"
-        >
-          <div>
-            <h2
-              className="text-5xl font-light mb-4"
-              style={{ color: "var(--text-primary)" }}
-            >
-              Your Brand Kit
-            </h2>
-            <p style={{ color: "var(--text-secondary)" }} className="text-lg">
-              Complete identity system ready to download. All colors, typography,
-              and brand guidelines included.
-            </p>
-          </div>
-
-          {/* Color Palette */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="p-6 rounded-2xl"
-            style={{
-              background: "var(--bg-elevated)",
-              border: "1px solid var(--border-default)",
-            }}
-          >
-            <p
-              className="text-xs uppercase tracking-widest mb-4 font-bold"
-              style={{ color: primary }}
-            >
-              Brand Palette
-            </p>
-            <div className="grid grid-cols-5 gap-3">
-              {palette.slice(0, 5).map((color: any, i: number) => (
-                <motion.div
-                  key={i}
-                  className="flex flex-col items-center gap-2"
-                  whileHover={{ scale: 1.1 }}
-                >
-                  <div
-                    className="w-16 h-16 rounded-lg shadow-lg transition-transform cursor-pointer"
-                    style={{
-                      backgroundColor: color.hex,
-                      border: `2px solid ${color.hex}`,
-                    }}
-                    title={color.hex}
-                  />
-                  <span
-                    className="text-xs font-mono text-center"
-                    style={{ color: "var(--text-tertiary)" }}
-                  >
-                    {color.name?.split(" ")[0]}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Download Button */}
+        <div className="flex items-center gap-4">
           <motion.button
             onClick={handleDownloadPDF}
             disabled={isExporting}
-            className="flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-white text-lg"
+            className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-full font-bold text-white text-sm cursor-pointer transition-all hover:opacity-90 shadow-sm"
             style={{ background: downloaded ? "#22C55E" : primary }}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
           >
             {downloaded ? (
-              <>✓ Downloaded!</>
+              <>✓ Téléchargé !</>
             ) : isExporting ? (
               <>
                 <motion.div
-                  className="w-5 h-5 border-2 border-t-transparent rounded-full border-white"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                  className="w-4 h-4 border-2 border-t-transparent rounded-full border-white animate-spin"
                 />
-                Generating PDF...
+                Génération...
               </>
             ) : (
               <>
-                <Download size={20} /> Télécharger le kit PDF
+                <Download size={16} /> Télécharger le kit PDF
               </>
             )}
           </motion.button>
-
-          <p
-            className="text-xs font-mono"
-            style={{ color: "var(--text-tertiary)" }}
+          <Link
+            href="/"
+            className="px-4 py-2 rounded-full text-xs font-semibold border border-[#d4d0c6] text-[#57534E] hover:bg-[#f4f3ef] transition-all"
           >
-            · 2 Pages · Système d'identité de marque
-            <br />· High Quality Export · Ready to Share
-          </p>
-        </motion.div>
-
-        {/* Right - Brand Details */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="space-y-6 pt-8"
-        >
-          {/* Slogans */}
-          {brandData.brandDNA?.slogans && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="p-6 rounded-2xl"
-              style={{
-                background: `linear-gradient(135deg, ${primary}15 0%, ${secondary}08 100%)`,
-                border: `1px solid ${primary}30`,
-              }}
-            >
-              <p
-                className="text-xs uppercase tracking-widest mb-4 font-bold"
-                style={{ color: primary }}
-              >
-                Brand Slogans
-              </p>
-              <ul className="space-y-3">
-                {brandData.brandDNA.slogans.slice(0, 3).map((slogan: string, i: number) => (
-                  <li
-                    key={i}
-                    className="text-sm font-medium italic"
-                    style={{ color: "var(--text-secondary)" }}
-                  >
-                    "{slogan}"
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-
-          {/* Personality Traits */}
-          {brandData.brandDNA?.personality?.traits && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="p-6 rounded-2xl"
-              style={{
-                background: "var(--bg-elevated)",
-                border: "1px solid var(--border-default)",
-              }}
-            >
-              <p
-                className="text-xs uppercase tracking-widest mb-4 font-bold"
-                style={{ color: primary }}
-              >
-                Personality Traits
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {brandData.brandDNA.personality.traits.slice(0, 8).map((trait: string, i: number) => (
-                  <motion.span
-                    key={i}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium"
-                    style={{
-                      background: primary + "20",
-                      color: primary,
-                      border: `1px solid ${primary}40`,
-                    }}
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    {trait}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-          )}
-
-          {/* Brand Statement */}
-          {brandData.brandDNA?.slogans?.[0] && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="p-6 rounded-2xl"
-              style={{
-                background: `linear-gradient(135deg, ${primary}15 0%, ${secondary}08 100%)`,
-                border: `1px solid ${primary}30`,
-              }}
-            >
-              <p
-                className="text-xs uppercase tracking-widest mb-3 font-bold"
-                style={{ color: primary }}
-              >
-                Brand Statement
-              </p>
-              <p
-                className="text-base leading-relaxed"
-                style={{ color: "var(--text-secondary)", fontFamily: "serif" }}
-              >
-                {brandData.brandDNA.slogans[0]}
-              </p>
-            </motion.div>
-          )}
-        </motion.div>
+            Nouveau
+          </Link>
+        </div>
       </div>
 
-      {/* Footer */}
-      <motion.div
-        className="relative z-10 px-8 py-6 border-t"
-        style={{ borderColor: "var(--border-subtle)" }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-      >
-        <p
-          className="text-xs font-mono uppercase tracking-widest text-center"
-          style={{ color: "var(--text-tertiary)" }}
-        >
-          STUDIO CRÉATIF — SOUSS-MASSA © {new Date().getFullYear()}
-        </p>
-      </motion.div>
+      {/* Main container wrapper */}
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10">
+        
+        {/* PDF Page 1 content card */}
+        <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#e8e6df] rounded-2xl overflow-hidden p-8 md:p-12 mb-10 flex flex-col gap-8 relative">
+          {/* Top colored accent bar */}
+          <div className="absolute top-0 left-0 w-full h-1.5" style={{ backgroundColor: primary }} />
+          
+          {/* Accent vertical line and title */}
+          <div className="flex gap-4 items-stretch mt-4">
+            <div className="w-1 rounded-full" style={{ backgroundColor: primary }} />
+            <div>
+              <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#141210]" style={{ fontFamily: "serif" }}>
+                {brandName.toUpperCase()}
+              </h2>
+              <p className="text-lg italic mt-1" style={{ color: primary }}>
+                « {tagline} »
+              </p>
+            </div>
+          </div>
+
+          {/* Subtitle / Tone Info */}
+          <div className="text-[10px] font-mono tracking-widest text-[#7a7670] uppercase">
+            {brandData.brandDNA?.tone}  ·  {positioning.toUpperCase()}  ·  SOUSS-MASSA
+          </div>
+
+          <hr className="border-[#f4f3ef]" />
+
+          {/* Slogans */}
+          {brandData.brandDNA?.slogans && brandData.brandDNA.slogans.length > 0 && (
+            <div className="flex flex-col gap-3">
+              <span className="text-[9px] font-mono font-bold tracking-[0.2em] text-[#7a7670] uppercase">Slogans</span>
+              <div className="flex flex-col gap-2.5">
+                {brandData.brandDNA.slogans.slice(0, 3).map((slogan: string, i: number) => (
+                  <div key={i} className="flex items-center gap-3 bg-[#fafaf8] p-3 rounded-lg border border-[#e8e6df]">
+                    <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: primary }} />
+                    <p className="text-sm font-medium italic text-[#3d3a35]">
+                      « {slogan} »
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Palette */}
+          {palette.length > 0 && (
+            <div className="flex flex-col gap-3">
+              <span className="text-[9px] font-mono font-bold tracking-[0.2em] text-[#7a7670] uppercase">Palette</span>
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {palette.slice(0, 5).map((color: any, i: number) => (
+                  <div key={i} className="flex flex-col gap-2 p-1 bg-[#fafaf8] rounded-xl border border-[#e8e6df]">
+                    <div className="h-16 rounded-lg shadow-inner" style={{ backgroundColor: color.hex }} />
+                    <div className="px-1 pb-1">
+                      <p className="text-[11px] font-bold truncate text-[#141210]">{color.name}</p>
+                      <p className="text-[9px] font-mono text-[#7a7670] uppercase">{color.hex}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Poster image */}
+          {brandData.posterImageUrl && (
+            <div className="flex flex-col items-center mt-4">
+              <div className="w-full h-96 sm:h-[460px] rounded-xl overflow-hidden border border-[#e8e6df] shadow-sm bg-[#fafaf8] relative">
+                <img
+                  src={brandData.posterImageUrl}
+                  alt="Affiche Générée"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs italic text-[#7a7670] mt-3">Affiche Publicitaire Générée par IA</span>
+            </div>
+          )}
+        </div>
+
+        {/* PDF Page 2 content card */}
+        <div className="bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#e8e6df] rounded-2xl overflow-hidden p-8 md:p-12 mb-10 flex flex-col gap-8 relative">
+          <div className="absolute top-0 left-0 w-full h-1.5" style={{ backgroundColor: primary }} />
+          
+          {/* Section Header */}
+          <div className="mt-4">
+            <h2 className="text-3xl font-extrabold text-[#141210]" style={{ fontFamily: "serif" }}>
+              Brand Identity
+            </h2>
+            <p className="text-xs text-[#7a7670] mt-1 font-mono uppercase tracking-wider">
+              Système complet de l'identité de marque
+            </p>
+          </div>
+
+          <hr className="border-[#f4f3ef]" />
+
+          {/* Circular Label Image */}
+          {brandData.labelImageUrl && (
+            <div className="flex flex-col items-center my-4">
+              <div className="w-44 h-44 rounded-full overflow-hidden border-4 border-white ring-4 ring-[#fafaf8] shadow-sm relative">
+                <img
+                  src={brandData.labelImageUrl}
+                  alt="Label de marque"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="text-xs italic text-[#7a7670] mt-3">Identité Visuelle Produit</span>
+            </div>
+          )}
+
+          {/* Social Script */}
+          {brandData.socialScript && (
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-1 h-5" style={{ backgroundColor: primary }} />
+                <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-[#141210] uppercase">Script Réseaux Sociaux</span>
+              </div>
+
+              {/* Scene Opening */}
+              {brandData.socialScript.opening && (
+                <div className="bg-[#fafaf8] border border-[#e8e6df] rounded-xl p-4 flex flex-col gap-2">
+                  <span className="text-[9px] font-mono font-bold tracking-wider uppercase" style={{ color: primary }}>Scène d'ouverture</span>
+                  <p className="text-sm text-[#3d3a35] leading-relaxed">{brandData.socialScript.opening}</p>
+                </div>
+              )}
+
+              {/* Gestures to Film */}
+              {brandData.socialScript.gestures && brandData.socialScript.gestures.length > 0 && (
+                <div className="bg-[#fafaf8] border border-[#e8e6df] rounded-xl p-4 flex flex-col gap-2">
+                  <span className="text-[9px] font-mono font-bold tracking-wider uppercase" style={{ color: primary }}>Gestes à filmer</span>
+                  <ul className="flex flex-col gap-2 mt-1">
+                    {brandData.socialScript.gestures.slice(0, 3).map((g: string, i: number) => (
+                      <li key={i} className="flex gap-2.5 items-start text-sm text-[#3d3a35]">
+                        <span className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: primary }} />
+                        <p className="leading-relaxed">{g}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Voiceover */}
+              {brandData.socialScript.voiceover && (
+                <div className="bg-[#fafaf8] border border-[#e8e6df] rounded-xl p-4 flex flex-col gap-2">
+                  <span className="text-[9px] font-mono font-bold tracking-wider uppercase" style={{ color: primary }}>Voix Off — Darija & Français</span>
+                  <p className="text-sm italic text-[#3d3a35] leading-relaxed font-serif">
+                    {(() => {
+                      const rawVo = brandData.socialScript.voiceover;
+                      return typeof rawVo === "string" 
+                        ? `"${rawVo}"`
+                        : `"${[rawVo.darija, rawVo.fr].filter(Boolean).join(" / ")}"`;
+                    })()}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Hashtags */}
+          {brandData.socialScript?.hashtags && brandData.socialScript.hashtags.length > 0 && (
+            <div className="flex flex-col gap-3">
+              <span className="text-[9px] font-mono font-bold tracking-[0.2em] text-[#7a7670] uppercase">Hashtags Souss-Massa</span>
+              <div className="flex flex-wrap gap-2">
+                {brandData.socialScript.hashtags.map((tag: string, i: number) => (
+                  <span key={i} className="px-3 py-1 rounded-full text-xs font-mono font-medium"
+                    style={{ backgroundColor: `${primary}15`, color: primary, border: `1px solid ${primary}25` }}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Brand Universe */}
+          {moodWords.length > 0 && (
+            <div className="flex flex-col gap-3">
+              <span className="text-[9px] font-mono font-bold tracking-[0.2em] text-[#7a7670] uppercase">Univers de Marque</span>
+              <div className="flex flex-wrap gap-2">
+                {moodWords.map((word: string, i: number) => {
+                  const col = i % 2 === 0 ? primary : secondary;
+                  return (
+                    <span key={i} className="px-3.5 py-1.5 rounded-lg text-xs font-bold border"
+                      style={{ backgroundColor: `${col}10`, color: col, borderColor: `${col}25` }}>
+                      {word}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="text-center pt-4">
+          <p className="text-[10px] font-mono uppercase tracking-widest text-[#7a7670]">
+            STUDIO CRÉATIF — SOUSS-MASSA © {new Date().getFullYear()}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
