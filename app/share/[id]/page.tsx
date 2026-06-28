@@ -23,11 +23,11 @@ export default function SharePage() {
       try {
         console.log("🔍 Fetching brand:", id);
         const res = await fetch(`/api/export?id=${id}`);
-        
+
         if (!res.ok) {
           throw new Error(`API returned ${res.status}`);
         }
-        
+
         const json = await res.json();
         console.log("✅ Brand loaded:", json.data);
         setBrandData(json.data);
@@ -261,7 +261,7 @@ export default function SharePage() {
               </>
             ) : (
               <>
-                <Download size={20} /> Download PDF Kit
+                <Download size={20} /> Télécharger le kit PDF
               </>
             )}
           </motion.button>
@@ -270,7 +270,7 @@ export default function SharePage() {
             className="text-xs font-mono"
             style={{ color: "var(--text-tertiary)" }}
           >
-            · 2 Pages · Brand Identity System
+            · 2 Pages · Système d'identité de marque
             <br />· High Quality Export · Ready to Share
           </p>
         </motion.div>

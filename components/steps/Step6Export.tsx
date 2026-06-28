@@ -1220,7 +1220,7 @@ export default function Step6Export() {
               style={{ background: "#22C55E18", color: "#22C55E", border: "1px solid #22C55E30" }}
             >
               <Check size={11} />
-              Your Brand Kit is ready
+              Votre kit de marque est prêt
             </motion.div>
           )}
         </AnimatePresence>
@@ -1238,7 +1238,7 @@ export default function Step6Export() {
             ))}
           </div>
           <span className="text-xs font-mono" style={{ color: "var(--text-tertiary)" }}>
-            STEP 06 / TAKE-AWAY
+            ÉTAPE 06 / FINALISATION
           </span>
         </div>
       </div>
@@ -1292,7 +1292,7 @@ export default function Step6Export() {
             <div className="text-center">
               <p className="text-xs font-mono uppercase tracking-widest mb-1"
                 style={{ color: "var(--text-tertiary)" }}>
-                SCAN TO DOWNLOAD YOUR BRAND KIT
+                SCANEZ POUR TÉLÉCHARGER VOTRE KIT DE MARQUE
               </p>
               <p className="text-xs font-mono" style={{ color: primary }}>
                 studiocréatif.co/kit/{" "}
@@ -1332,7 +1332,7 @@ export default function Step6Export() {
                   Génération...
                 </>
               ) : (
-                <><Download size={16} /> Download PDF Kit</>
+                <><Download size={16} /> Télécharger le kit PDF</>
               )}
             </motion.button>
             <button onClick={prevStep}
@@ -1348,7 +1348,7 @@ export default function Step6Export() {
           </motion.div>
 
           <p className="text-xs font-mono" style={{ color: "var(--text-tertiary)" }}>
-            · 2 pages · Brand Identity System · High Quality Export
+            · 2 pages · Système d'identité de marque · High Quality Export
           </p>
         </motion.div>
 
@@ -1372,7 +1372,7 @@ export default function Step6Export() {
         transition={{ delay: 1 }}
       >
         <p className="text-[10px] font-mono uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>
-          · BRAND IDENTITY SYSTEM
+          · Système d'identité de marque
         </p>
         <p className="text-[10px] font-mono uppercase tracking-widest" style={{ color: "var(--text-tertiary)" }}>
           STUDIO CRÉATIF — SOUSS-MASSA ©{new Date().getFullYear()}
