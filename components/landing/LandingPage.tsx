@@ -61,7 +61,7 @@ function HeroContent({ onStart, onPlayVideo }: HeroContentProps) {
         <Sparkles className="h-3 w-3 text-[#FF7900]" strokeWidth={2.4} />
         <span
           className="text-white/70"
-          style={{ fontSize: 10, fontWeight: 500, letterSpacing: "0.2em" }}
+          style={{ fontSize: "0.625rem", fontWeight: 500, letterSpacing: "0.2em" }}
         >
           CRAFTING UNIQUE BRAND IDENTITIES
         </span>
@@ -71,7 +71,7 @@ function HeroContent({ onStart, onPlayVideo }: HeroContentProps) {
       <h1
         className="text-white font-sans"
         style={{
-          fontSize: "clamp(2.5rem, 4.6vw, 4rem)",
+          fontSize: "clamp(2.25rem, 4.14vw, 3.6rem)",
           fontWeight: 800,
           lineHeight: 1.04,
           letterSpacing: "-0.035em",
@@ -83,7 +83,7 @@ function HeroContent({ onStart, onPlayVideo }: HeroContentProps) {
       {/* Paragraph */}
       <p
         className="mt-6 max-w-md text-white/55 font-sans"
-        style={{ fontSize: 15, fontWeight: 400, lineHeight: 1.6 }}
+        style={{ fontSize: "0.9375rem", fontWeight: 400, lineHeight: 1.6 }}
       >
         Elevate your brand with custom identity and package design. Showcase
         your story through bold visuals and strategic design solutions.
@@ -95,7 +95,7 @@ function HeroContent({ onStart, onPlayVideo }: HeroContentProps) {
           onClick={onStart}
           className="group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-white transition-transform duration-200 hover:scale-[1.03] cursor-pointer"
           style={{
-            fontSize: 14,
+            fontSize: "0.875rem",
             fontWeight: 600,
             background: "#FF7900",
             boxShadow: "0 10px 30px rgba(255,121,0,0.4)",
@@ -118,13 +118,13 @@ function HeroContent({ onStart, onPlayVideo }: HeroContentProps) {
           <span className="leading-tight font-sans">
             <span
               className="block text-white group-hover:text-[#FF7900] transition-colors duration-200"
-              style={{ fontSize: 13, fontWeight: 600 }}
+              style={{ fontSize: "0.8125rem", fontWeight: 600 }}
             >
               Découvrez le fonctionnement
             </span>
             <span
               className="block text-white/45"
-              style={{ fontSize: 11, fontWeight: 400 }}
+              style={{ fontSize: "0.6875rem", fontWeight: 400 }}
             >
               Présentation vidéo
             </span>
@@ -195,13 +195,13 @@ function FeatureCards() {
 
           <h3
             className="relative mt-5 text-white font-sans"
-            style={{ fontSize: 16, fontWeight: 700, letterSpacing: "-0.01em" }}
+            style={{ fontSize: "1rem", fontWeight: 700, letterSpacing: "-0.01em" }}
           >
             {title}
           </h3>
           <p
             className="relative mt-2 text-white/45 font-sans"
-            style={{ fontSize: 13, fontWeight: 400, lineHeight: 1.55 }}
+            style={{ fontSize: "0.8125rem", fontWeight: 400, lineHeight: 1.55 }}
           >
             {description}
           </p>
@@ -476,14 +476,12 @@ export default function LandingPage({ onStart }: LandingPageProps) {
 
       {/* Footer */}
       <footer ref={footerRef} className="relative w-full">
-        <div className="h-[423px] w-full">
-          <Footer 
-            onScrollToHero={scrollToHero}
-            onScrollToFeatures={scrollToFeatures}
-            onScrollToFooter={scrollToFooter}
-            onOpenContact={() => setIsContactOpen(true)}
-          />
-        </div>
+        <Footer 
+          onScrollToHero={scrollToHero}
+          onScrollToFeatures={scrollToFeatures}
+          onScrollToFooter={scrollToFooter}
+          onOpenContact={() => setIsContactOpen(true)}
+        />
       </footer>
 
       {isContactOpen && (

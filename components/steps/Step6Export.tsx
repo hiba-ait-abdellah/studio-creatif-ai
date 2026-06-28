@@ -1255,7 +1255,7 @@ export default function Step6Export() {
         >
           <div>
             <h1 className="font-light leading-tight"
-              style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", color: "var(--text-primary)", fontFamily: "var(--font-display, serif)" }}>
+              style={{ fontSize: "clamp(2.25rem, 5.4vw, 3.6rem)", color: "var(--text-primary)", fontFamily: "var(--font-display, serif)" }}>
               Your Brand Kit
               <span className="block" style={{ color: "var(--text-tertiary)", fontWeight: 300 }}>is ready.</span>
             </h1>
