@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Sparkles, ArrowRight, Play, Hexagon, Package, ArrowUpRight, X, Check } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Navbar from "./Navbar";
@@ -340,8 +340,15 @@ function ContactModal({ onClose }: ContactModalProps) {
 
 export default function LandingPage({ onStart }: LandingPageProps) {
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("services");
+  
+  const heroRef = useRef<HTMLDivElement>(null);
   const featuresRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
+
+  const scrollToHero = () => {
+    heroRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const scrollToFeatures = () => {
     featuresRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -351,19 +358,47 @@ export default function LandingPage({ onStart }: LandingPageProps) {
     footerRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPos = window.scrollY;
+
+      const featuresOffset = featuresRef.current?.offsetTop || 0;
+      const footerOffset = footerRef.current?.offsetTop || 0;
+
+      // Adjust with screen height threshold for visual transition timing
+      const thresholdFeatures = featuresOffset - window.innerHeight / 2;
+      const thresholdFooter = footerOffset - window.innerHeight / 2;
+
+      if (scrollPos >= thresholdFooter) {
+        setActiveSection("a_propos");
+      } else if (scrollPos >= thresholdFeatures) {
+        setActiveSection("fonctionnalites");
+      } else {
+        setActiveSection("services");
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // initial state
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <div className="relative w-full bg-[#050505] text-white">
       {/* Hero viewport — fills the first screen, can grow if needed */}
-      <section className="relative w-full overflow-hidden">
+      <section ref={heroRef} className="relative w-full overflow-hidden">
         <HeroBackground />
 
         <div className="relative z-10 flex flex-col">
           {/* Full-width navbar */}
           <Navbar 
             onStart={onStart} 
+            onScrollToHero={scrollToHero}
             onScrollToFeatures={scrollToFeatures}
             onScrollToFooter={scrollToFooter}
             onOpenContact={() => setIsContactOpen(true)}
+            activeSection={activeSection}
           />
 
           {/* Hero copy */}
@@ -381,7 +416,12 @@ export default function LandingPage({ onStart }: LandingPageProps) {
       {/* Footer */}
       <footer ref={footerRef} className="relative w-full">
         <div className="h-[423px] w-full">
-          <Footer />
+          <Footer 
+            onScrollToHero={scrollToHero}
+            onScrollToFeatures={scrollToFeatures}
+            onScrollToFooter={scrollToFooter}
+            onOpenContact={() => setIsContactOpen(true)}
+          />
         </div>
       </footer>
 

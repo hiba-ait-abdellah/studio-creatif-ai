@@ -173,48 +173,42 @@ export default function Step3BrandDNA() {
     displayedSlogans.indexOf(selectedSlogan || "")
   );
 
-  const centerIndex = ((Math.round(targetIndex) % n) + n) % n;
-
-  const lastSelectedRef = useRef<string | null>(selectedSlogan);
-
-  // Sync back active slogan selection to Zustand store safely
+  // Sync targetIndex when selectedSlogan changes (e.g., initial load or manual selection)
   useEffect(() => {
-    const activeSlogan = displayedSlogans[centerIndex];
-    if (activeSlogan && activeSlogan !== selectedSlogan) {
-      lastSelectedRef.current = activeSlogan;
-      setSelectedSlogan(activeSlogan);
-    }
-  }, [centerIndex, displayedSlogans, selectedSlogan, setSelectedSlogan]);
-
-  // Sync targetIndex when selectedSlogan changes from outside
-  useEffect(() => {
-    if (selectedSlogan && selectedSlogan !== lastSelectedRef.current) {
-      lastSelectedRef.current = selectedSlogan;
+    if (selectedSlogan) {
       const idx = displayedSlogans.indexOf(selectedSlogan);
-      if (idx !== -1) {
+      if (idx !== -1 && idx !== Math.round(targetIndex)) {
         setTargetIndex(idx);
       }
     }
   }, [selectedSlogan, displayedSlogans]);
 
-  // Sync targetIndex when the list of slogans updates
-  useEffect(() => {
-    if (selectedSlogan) {
-      const idx = displayedSlogans.indexOf(selectedSlogan);
-      if (idx !== -1) {
-        lastSelectedRef.current = selectedSlogan;
-        setTargetIndex(idx);
-      }
-    }
-  }, [displayedSlogans]);
-
   const nextSlogan = () => {
-    setTargetIndex((prev) => prev + 1);
+    const nextVal = Math.round(targetIndex) + 1;
+    setTargetIndex(nextVal);
+    const idx = ((nextVal % n) + n) % n;
+    const slogan = displayedSlogans[idx];
+    if (slogan) {
+      setSelectedSlogan(slogan);
+    }
   };
 
   const prevSlogan = () => {
-    setTargetIndex((prev) => prev - 1);
+    const nextVal = Math.round(targetIndex) - 1;
+    setTargetIndex(nextVal);
+    const idx = ((nextVal % n) + n) % n;
+    const slogan = displayedSlogans[idx];
+    if (slogan) {
+      setSelectedSlogan(slogan);
+    }
   };
+
+  const nextSloganRef = useRef(nextSlogan);
+  const prevSloganRef = useRef(prevSlogan);
+  useEffect(() => {
+    nextSloganRef.current = nextSlogan;
+    prevSloganRef.current = prevSlogan;
+  });
 
   const triggerInteractionPause = () => {
     setIsInteracting(true);
@@ -228,7 +222,7 @@ export default function Step3BrandDNA() {
   useEffect(() => {
     if (isInteracting || n <= 1) return;
     const interval = setInterval(() => {
-      nextSlogan();
+      nextSloganRef.current();
     }, 5000);
     return () => clearInterval(interval);
   }, [isInteracting, n]);
@@ -238,15 +232,15 @@ export default function Step3BrandDNA() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") {
         triggerInteractionPause();
-        prevSlogan();
+        prevSloganRef.current();
       } else if (e.key === "ArrowRight") {
         triggerInteractionPause();
-        nextSlogan();
+        nextSloganRef.current();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [centerIndex, displayedSlogans]);
+  }, []);
 
   // Mouse wheel rotation support
   const handleWheel = (e: React.WheelEvent) => {
@@ -323,7 +317,15 @@ export default function Step3BrandDNA() {
                 <button
                   onClick={() => {
                     triggerInteractionPause();
-                    setShowAllSlogans((v) => !v);
+                    const nextShowAll = !showAllSlogans;
+                    setShowAllSlogans(nextShowAll);
+                    const nextList = nextShowAll ? safeSlogans : safeSlogans.slice(0, 3);
+                    let newIdx = nextList.indexOf(selectedSlogan || "");
+                    if (newIdx === -1) {
+                      newIdx = 0;
+                      setSelectedSlogan(nextList[0]);
+                    }
+                    setTargetIndex(newIdx);
                   }}
                   className="flex items-center gap-1 text-xs px-3 py-1 rounded-full transition-all"
                   style={{ background: "var(--bg-surface)", color: "var(--text-secondary)", border: "1px solid var(--border-default)" }}
@@ -366,7 +368,15 @@ export default function Step3BrandDNA() {
                   setTargetIndex((prev) => prev - (info.delta.x / 240));
                 }}
                 onDragEnd={() => {
-                  setTargetIndex((prev) => Math.round(prev));
+                  setTargetIndex((prev) => {
+                    const finalVal = Math.round(prev);
+                    const idx = ((finalVal % n) + n) % n;
+                    const slogan = displayedSlogans[idx];
+                    if (slogan) {
+                      setTimeout(() => setSelectedSlogan(slogan), 0);
+                    }
+                    return finalVal;
+                  });
                 }}
               >
                 <AnimatePresence>
