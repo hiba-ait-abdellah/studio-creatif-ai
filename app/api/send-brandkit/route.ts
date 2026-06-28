@@ -125,7 +125,7 @@ const replyTo = "no-reply@orangedigitalcenter.com";
       <html>
       <head>
         <meta charset="utf-8">
-        <title>Your Brand Kit is Ready – ${brandName}</title>
+        <title>Votre kit de marque est prêt – ${brandName}</title>
         <style>
           body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -205,7 +205,7 @@ const replyTo = "no-reply@orangedigitalcenter.com";
           <div class="card">
             <div class="header">
               <div class="logo">OrangeDigitalCenter</div>
-              <h1>Your Brand Kit is Ready!</h1>
+              <h1>Votre kit de marque est prêt!</h1>
             </div>
             <p>Hello,</p>
             <p>Your brand kit for <span class="brand-name">${brandName}</span> has been generated successfully and is attached as a PDF.</p>
@@ -246,7 +246,7 @@ const replyTo = "no-reply@orangedigitalcenter.com";
   from: fromAddress,
   replyTo: replyTo,
   to: email,
-  subject: `Your Brand Kit is Ready – ${brandName}`,
+  subject: `Votre kit de marque est prêt – ${brandName}`,
   html: htmlContent,
   attachments: [
     {

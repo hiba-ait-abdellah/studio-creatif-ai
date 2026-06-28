@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Sparkles, ArrowRight, Play, Hexagon, Package, ArrowUpRight, X, Check } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
@@ -46,9 +47,10 @@ function HeroBackground() {
 
 interface HeroContentProps {
   onStart: () => void;
+  onPlayVideo: () => void;
 }
 
-function HeroContent({ onStart }: HeroContentProps) {
+function HeroContent({ onStart, onPlayVideo }: HeroContentProps) {
   return (
     <div className="max-w-xl">
       {/* Badge */}
@@ -106,22 +108,25 @@ function HeroContent({ onStart }: HeroContentProps) {
           />
         </button>
 
-        <button className="group flex items-center gap-3 text-left">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors group-hover:bg-white/5">
+        <button 
+          onClick={onPlayVideo}
+          className="group flex items-center gap-3 text-left cursor-pointer outline-none rounded-lg transition-all"
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors group-hover:bg-white/5 group-hover:border-white/30 group-hover:scale-105 duration-200">
             <Play className="h-4 w-4 fill-white" strokeWidth={0} />
           </span>
           <span className="leading-tight font-sans">
             <span
-              className="block text-white"
+              className="block text-white group-hover:text-[#FF7900] transition-colors duration-200"
               style={{ fontSize: 13, fontWeight: 600 }}
             >
-              See how it works
+              Découvrez le fonctionnement
             </span>
             <span
               className="block text-white/45"
               style={{ fontSize: 11, fontWeight: 400 }}
             >
-              2 min
+              Présentation vidéo
             </span>
           </span>
         </button>
@@ -338,8 +343,64 @@ function ContactModal({ onClose }: ContactModalProps) {
   );
 }
 
+interface VideoModalProps {
+  onClose: () => void;
+}
+
+function VideoModal({ onClose }: VideoModalProps) {
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xl p-4 md:p-8"
+    >
+      {/* Click outside to close */}
+      <div className="absolute inset-0 cursor-default" onClick={onClose} />
+
+      <motion.div
+        initial={{ scale: 0.95, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.95, opacity: 0 }}
+        transition={{ type: "spring", duration: 0.4 }}
+        className="relative w-full max-w-4xl rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0c0c0c] z-10"
+        style={{
+          boxShadow: "0 25px 60px -15px rgba(255, 121, 0, 0.25), 0 0 40px rgba(0,0,0,0.9)",
+        }}
+      >
+        {/* Close Button */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-white/60 hover:text-white transition-all bg-white/10 hover:bg-white/20 p-2 rounded-full cursor-pointer z-20 hover:scale-110 active:scale-95"
+          aria-label="Fermer la vidéo"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        <div className="aspect-video w-full h-full bg-black relative flex items-center justify-center">
+          <video
+            autoPlay
+            controls
+            playsInline
+            className="w-full h-full object-contain"
+            src="/videos/how-it-works.mp4"
+          />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export default function LandingPage({ onStart }: LandingPageProps) {
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("services");
   
   const heroRef = useRef<HTMLDivElement>(null);
@@ -403,7 +464,7 @@ export default function LandingPage({ onStart }: LandingPageProps) {
 
           {/* Hero copy */}
           <div className="mx-auto flex w-full max-w-7xl items-center px-6 py-16 sm:px-10">
-            <HeroContent onStart={onStart} />
+            <HeroContent onStart={onStart} onPlayVideo={() => setIsVideoOpen(true)} />
           </div>
         </div>
       </section>
@@ -428,6 +489,12 @@ export default function LandingPage({ onStart }: LandingPageProps) {
       {isContactOpen && (
         <ContactModal onClose={() => setIsContactOpen(false)} />
       )}
+
+      <AnimatePresence>
+        {isVideoOpen && (
+          <VideoModal onClose={() => setIsVideoOpen(false)} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
