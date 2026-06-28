@@ -37,7 +37,7 @@ function computeViralScore(hashtags: string[], gestures: string[], voiceover: st
   score += Math.min(hashtags.length * 3, 20);
   score += Math.min(gestures.length * 3, 9);
   if (voiceover.length > 40) score += 5;
-  const darijaWords = ["wach","zwin","dyal","bghit","kayen","zwina","mazel","safi","hna","mzian"];
+  const darijaWords = ["wach", "zwin", "dyal", "bghit", "kayen", "zwina", "mazel", "safi", "hna", "mzian"];
   if (darijaWords.some(w => voiceover.toLowerCase().includes(w))) score += 6;
   return Math.min(score, 97);
 }
@@ -122,7 +122,7 @@ function VoiceoverButton({ text, accentColor, lang = "fr" }: { text: string; acc
           <span>Arrêter</span>
           {/* Animated bars while speaking */}
           <div className="flex items-end gap-[2px] h-3">
-            {[0,1,2,3].map((i) => (
+            {[0, 1, 2, 3].map((i) => (
               <motion.div key={i} className="w-[2px] rounded-full bg-white"
                 animate={{ height: ["3px", `${6 + i * 2}px`, "3px"] }}
                 transition={{ duration: 0.4 + i * 0.1, repeat: Infinity, ease: "easeInOut", delay: i * 0.1 }} />
@@ -176,20 +176,20 @@ function CircularProgress({ value, color }: { value: number; color: string }) {
 }
 
 // ─── Phone Mockup ─────────────────────────────────────────────────────────────
-function PhoneMockup({ 
-  scenes, 
-  activeScene, 
-  brandName, 
-  accentColor, 
+function PhoneMockup({
+  scenes,
+  activeScene,
+  brandName,
+  accentColor,
   isPlaying,
   imageUrl,
   isLoaded,
   isGenerating
 }: {
   scenes: { gradient: string; voiceover: string; label: string; timeRange: string; gesture: string }[];
-  activeScene: number; 
-  brandName: string; 
-  accentColor: string; 
+  activeScene: number;
+  brandName: string;
+  accentColor: string;
   isPlaying: boolean;
   imageUrl: string | null;
   isLoaded: boolean;
@@ -230,10 +230,10 @@ function PhoneMockup({
           <motion.div key={activeScene} className="absolute inset-0"
             initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.5 }}>
             <div className="absolute inset-0" style={{ background: scene.gradient }} />
-            
+
             {/* Shimmer overlay while generating/loading */}
             {isGenerating && (
-              <div 
+              <div
                 className="absolute inset-0 animate-shimmer"
                 style={{
                   background: "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%)",
@@ -271,7 +271,7 @@ function PhoneMockup({
                 initial={{ width: "0%" }} animate={{ width: `${((activeScene + 1) / scenes.length) * 100}%` }} transition={{ duration: 0.5 }} />
             </div>
             <div className="absolute right-3 bottom-28 flex flex-col items-center gap-4 z-10">
-              {[["❤️","48.2K"],["💬","1.2K"],["↗️","832"]].map(([emoji, count]) => (
+              {[["❤️", "48.2K"], ["💬", "1.2K"], ["↗️", "832"]].map(([emoji, count]) => (
                 <div key={emoji} className="flex flex-col items-center gap-1">
                   <div className="w-9 h-9 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-base border border-white/15">{emoji}</div>
                   <span className="text-white/60 text-[8px]">{count}</span>
@@ -346,6 +346,7 @@ export default function Step5SocialScript() {
   const [imageUrls, setImageUrls] = useState<(string | null)[]>(Array(4).fill(null));
   const [isGenerating, setIsGenerating] = useState(false);
   const [loadedImages, setLoadedImages] = useState<boolean[]>(Array(4).fill(false));
+  const [generationProgress, setGenerationProgress] = useState(0);
 
   if (!generatedBrand) return null;
 
@@ -366,9 +367,9 @@ export default function Step5SocialScript() {
 
   const scenes = [
     { label: "OUVERTURE", timeRange: "00:00 → 00:08", gradient: sceneGradients[0], voiceover: socialScript.opening || "", gesture: socialScript.gestures[0] || "" },
-    { label: "GESTE",     timeRange: "00:08 → 00:16", gradient: sceneGradients[1], voiceover: socialScript.gestures[0] || "", gesture: socialScript.gestures[1] || "" },
-    { label: "VOIX OFF",  timeRange: "00:16 → 00:24", gradient: sceneGradients[2], voiceover: activeVoiceoverText || "", gesture: socialScript.gestures[2] || "" },
-    { label: "IDENTITÉ",  timeRange: "00:24 → 00:30", gradient: sceneGradients[3], voiceover: activeVoiceoverText.length > 50 ? activeVoiceoverText.slice(-50) : activeVoiceoverText, gesture: socialScript.gestures[2] || "" },
+    { label: "GESTE", timeRange: "00:08 → 00:16", gradient: sceneGradients[1], voiceover: socialScript.gestures[0] || "", gesture: socialScript.gestures[1] || "" },
+    { label: "VOIX OFF", timeRange: "00:16 → 00:24", gradient: sceneGradients[2], voiceover: activeVoiceoverText || "", gesture: socialScript.gestures[2] || "" },
+    { label: "IDENTITÉ", timeRange: "00:24 → 00:30", gradient: sceneGradients[3], voiceover: activeVoiceoverText.length > 50 ? activeVoiceoverText.slice(-50) : activeVoiceoverText, gesture: socialScript.gestures[2] || "" },
   ];
 
   useEffect(() => {
@@ -378,6 +379,7 @@ export default function Step5SocialScript() {
 
     const prefetchImages = async () => {
       setIsGenerating(true);
+      setGenerationProgress(0);
 
       for (let i = 0; i < scenes.length; i++) {
         if (!active) break;
@@ -430,6 +432,7 @@ export default function Step5SocialScript() {
                   next[i] = true;
                   return next;
                 });
+                setGenerationProgress(i + 1);
               }
             };
             img.onerror = () => {
@@ -482,9 +485,14 @@ export default function Step5SocialScript() {
 
   useEffect(() => {
     if (!isPlaying) { if (intervalRef.current) clearInterval(intervalRef.current); return; }
-    intervalRef.current = setInterval(() => setActiveScene((p) => (p + 1) % 4), 3500);
+    intervalRef.current = setInterval(() => {
+      setActiveScene((current) => {
+        const next = (current + 1) % scenes.length;
+        return loadedImages[next] ? next : current;
+      });
+    }, 3500);
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [isPlaying]);
+  }, [isPlaying, loadedImages, scenes.length]);
 
   const copyTag = (tag: string) => {
     navigator.clipboard.writeText(tag);
@@ -495,7 +503,8 @@ export default function Step5SocialScript() {
   return (
     <div className="w-full min-h-screen flex flex-col px-4 md:px-8 py-8" style={{ background: "var(--bg-base)" }}>
       {/* Shimmer animation keyframes style block */}
-      <style dangerouslySetInnerHTML={{__html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         @keyframes shimmer {
           0% { background-position: -200% 0; }
           100% { background-position: 200% 0; }
@@ -524,16 +533,23 @@ export default function Step5SocialScript() {
 
         {/* Phone */}
         <div id="phone-mockup-container" className="flex flex-col items-center gap-5 flex-shrink-0 mx-auto lg:mx-0">
-          <PhoneMockup 
-            scenes={scenes} 
-            activeScene={activeScene} 
-            brandName={brandName} 
-            accentColor={accentColor} 
+          <PhoneMockup
+            scenes={scenes}
+            activeScene={activeScene}
+            brandName={brandName}
+            accentColor={accentColor}
             isPlaying={isPlaying}
             imageUrl={imageUrls[activeScene]}
             isLoaded={loadedImages[activeScene]}
             isGenerating={isGenerating && !loadedImages[activeScene]}
           />
+          <div className="text-[11px] font-mono mt-1 text-center" style={{ color: generationProgress < 4 ? "var(--text-tertiary)" : "#22C55E" }}>
+            {generationProgress < 4 ? (
+              <span>🎬 Création de la scène {Math.min(generationProgress + 1, 4)} sur 4…</span>
+            ) : (
+              <span>✓ 4 scènes de cinéma prêtes</span>
+            )}
+          </div>
           <div className="flex items-center gap-3">
             {scenes.map((s, idx) => (
               <button key={idx} onClick={() => { setActiveScene(idx); setIsPlaying(false); }}
