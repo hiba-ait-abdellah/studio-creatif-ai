@@ -108,14 +108,14 @@ export default function Step4VisualStudio() {
             className="lg:flex-[1.25] flex flex-col items-center justify-center relative w-full"
           >
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] lg:w-[560px] lg:h-[560px] rounded-full bg-gradient-to-tr from-[#e8510a]/10 via-[#e8510a]/5 to-transparent filter blur-3xl opacity-75" />
-              <div className="absolute bottom-[10px] w-[280px] h-[65px] sm:w-[380px] sm:h-[85px] lg:w-[460px] lg:h-[100px] bg-text-primary/[0.02] border border-text-primary/10 rounded-full filter blur-[1px] shadow-[0_20px_50px_rgba(0,0,0,0.8),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
+              <div className="w-[21.25rem] h-[21.25rem] sm:w-[30rem] sm:h-[30rem] lg:w-[35rem] lg:h-[35rem] rounded-full bg-gradient-to-tr from-[#e8510a]/10 via-[#e8510a]/5 to-transparent filter blur-3xl opacity-75" />
+              <div className="absolute bottom-[0.625rem] w-[17.5rem] h-[4.0625rem] sm:w-[23.75rem] sm:h-[5.3125rem] lg:w-[28.75rem] lg:h-[6.25rem] bg-text-primary/[0.02] border border-text-primary/10 rounded-full filter blur-[1px] shadow-[0_20px_50px_rgba(0,0,0,0.8),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
                 style={{ transform: "perspective(800px) rotateX(70deg)" }} />
             </div>
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-full max-w-[380px] sm:max-w-[480px] lg:max-w-[560px] h-[400px] sm:h-[520px] lg:h-[600px] cursor-grab active:cursor-grabbing z-10"
+              className="relative w-full max-w-[23.75rem] sm:max-w-[30rem] lg:max-w-[35rem] h-[25rem] sm:h-[32.5rem] lg:h-[37.5rem] cursor-grab active:cursor-grabbing z-10"
             >
               <ThreeScene modelType={brandDNA.modelType} labelUrl={labelImageUrl} paletteColors={brandDNA.palette} />
             </motion.div>
@@ -130,7 +130,7 @@ export default function Step4VisualStudio() {
             className="lg:flex-[0.85] flex flex-col items-center justify-center w-full"
           >
             <motion.div
-              className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[3/4] rounded-[24px] border border-border-default bg-bg-surface/40 backdrop-blur-md overflow-hidden group shadow-[0_30px_60px_rgba(0,0,0,0.6),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
+              className="relative w-full max-w-[22.5rem] sm:max-w-[26.25rem] aspect-[3/4] rounded-[24px] border border-border-default bg-bg-surface/40 backdrop-blur-md overflow-hidden group shadow-[0_30px_60px_rgba(0,0,0,0.6),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
               whileHover={{
                 scale: 1.02,
                 y: -5,

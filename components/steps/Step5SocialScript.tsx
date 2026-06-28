@@ -218,8 +218,8 @@ function PhoneMockup({
     >
       <div className="absolute inset-0 rounded-[48px] blur-[50px] opacity-20 pointer-events-none"
         style={{ background: scene.gradient, transform: "scale(0.85)" }} />
-      <div className="relative w-[270px] rounded-[48px] overflow-hidden"
-        style={{ height: "540px", background: "linear-gradient(160deg, #232323 0%, #0e0e0e 100%)", boxShadow: "0 0 0 1.5px #3a3a3a, 0 40px 80px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.08)" }}>
+      <div className="relative w-[16.875rem] rounded-[48px] overflow-hidden"
+        style={{ height: "33.75rem", background: "linear-gradient(160deg, #232323 0%, #0e0e0e 100%)", boxShadow: "0 0 0 1.5px #3a3a3a, 0 40px 80px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.08)" }}>
         <div className="absolute top-3.5 left-1/2 -translate-x-1/2 z-30">
           <div className="w-[88px] h-[28px] bg-black rounded-full flex items-center justify-center gap-2.5">
             <div className="w-1.5 h-1.5 rounded-full bg-[#1a1a1a]" />

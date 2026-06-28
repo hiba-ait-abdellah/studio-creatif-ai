@@ -13,6 +13,10 @@
 /* ═══════════════════════════════════════════════════════════
    ROOT — GLOBAL TOKENS (theme-independent)
    ═══════════════════════════════════════════════════════════ */
+html {
+  font-size: 90.625%; /* Scales down standard 16px to 14.5px (~9.4% scale reduction) */
+}
+
 :root {
   /* ── Primary — Moroccan Orange Fire ── */
   --color-primary-50:  #FFF4ED;
@@ -258,12 +262,12 @@ body::after {
     gap: 0.5rem;
     background-color: var(--brand);
     color: white;
-    padding: 14px 28px;
+    padding: 0.875rem 1.75rem;
     border: none;
     border-radius: var(--radius-full);
     font-family: var(--font-ui);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 0.9375rem;
     cursor: pointer;
     transition: all 200ms var(--ease-spring);
   }
@@ -289,11 +293,11 @@ body::after {
     background-color: transparent;
     border: 1.5px solid var(--border-default);
     color: var(--text-primary);
-    padding: 14px 28px;
+    padding: 0.875rem 1.75rem;
     border-radius: var(--radius-full);
     font-family: var(--font-ui);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 0.9375rem;
     cursor: pointer;
     transition: all 200ms var(--ease-smooth);
   }
@@ -311,11 +315,11 @@ body::after {
     background-color: transparent;
     border: none;
     color: var(--text-secondary);
-    padding: 14px 28px;
+    padding: 0.875rem 1.75rem;
     border-radius: var(--radius-full);
     font-family: var(--font-ui);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 0.9375rem;
     cursor: pointer;
     transition: all 200ms var(--ease-smooth);
   }
@@ -339,7 +343,7 @@ body::after {
 
   /* ── Positioning Card (Step 2 — 3 choices) ── */
   .positioning-card {
-    height: 280px;
+    height: 17.5rem;
     background: linear-gradient(to bottom, var(--bg-elevated), var(--bg-surface));
     border: 2px solid transparent;
     border-radius: var(--radius-lg);
@@ -373,8 +377,8 @@ body::after {
 
   /* ── Color Swatch ── */
   .color-swatch {
-    width: 48px;
-    height: 48px;
+    width: 3rem;
+    height: 3rem;
     border-radius: var(--radius-full);
     border: 3px solid var(--border-subtle);
     cursor: pointer;
