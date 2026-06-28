@@ -243,10 +243,10 @@ export default function ThreeScene({ modelType, labelUrl, paletteColors }: Model
   const secondaryColor = paletteColors?.[1]?.hex || "#D4A017";
 
   return (
-    <div className="w-full relative rounded-2xl overflow-hidden" style={{ minHeight: "420px", background: "transparent" }}>
+    <div className="w-full h-full relative rounded-2xl overflow-hidden bg-transparent">
       <Canvas
         shadows
-        camera={{ position: [0, 1, 4.5], fov: 42 }}
+        camera={{ position: [0, 0.85, 4.0], fov: 38 }}
         gl={{ alpha: true, antialias: true }}
         style={{ background: "transparent" }}
       >
