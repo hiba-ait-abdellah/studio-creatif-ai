@@ -3,9 +3,11 @@ import { ImageWithFallback } from "./ImageWithFallback";
 
 interface NavbarProps {
   onStart: () => void;
+  onScrollToHero: () => void;
   onScrollToFeatures: () => void;
   onScrollToFooter: () => void;
   onOpenContact: () => void;
+  activeSection: string;
 }
 
 function Image2Vectorized() {
@@ -22,7 +24,7 @@ function Image2Vectorized() {
           <path d={svgPaths.p33538100} fill="var(--fill-0, #FF7900)" id="Vector_7" />
           <path d={svgPaths.p3e21b3f0} fill="var(--fill-0, #FF7900)" id="Vector_8" />
           <path d={svgPaths.p33c74a00} fill="var(--fill-0, #FF7900)" id="Vector_9" />
-          <path d={svgPaths.pc223300} fill="var(--fill-0, #FF7900)" id="Vector_10" />
+          <path d={svgPaths.p22580a80} fill="var(--fill-0, #FF7900)" id="Vector_10" />
           <path d={svgPaths.p28d8ab00} fill="var(--fill-0, #FF7900)" id="Vector_11" />
         </g>
       </svg>
@@ -66,35 +68,43 @@ function Group2() {
 }
 
 interface Group3Props {
+  onScrollToHero: () => void;
   onScrollToFeatures: () => void;
   onScrollToFooter: () => void;
   onOpenContact: () => void;
+  activeSection: string;
 }
 
-function Group3({ onScrollToFeatures, onScrollToFooter, onOpenContact }: Group3Props) {
+function Group3({ onScrollToHero, onScrollToFeatures, onScrollToFooter, onOpenContact, activeSection }: Group3Props) {
   return (
-    <div className="[word-break:break-word] absolute contents font-['Helvetica_Neue:65_Medium',sans-serif] leading-[0] left-[478.86px] not-italic text-[18.879px] text-white top-[36.77px] whitespace-nowrap">
+    <div className="[word-break:break-word] absolute contents font-['Helvetica_Neue:65_Medium',sans-serif] leading-[0] left-[450px] not-italic text-[18.879px] text-white top-[36.77px] whitespace-nowrap">
       <div 
-        onClick={onScrollToFeatures}
-        className="-translate-y-1/2 absolute flex flex-col justify-center left-[478.86px] top-[49.27px] cursor-pointer hover:text-[#ff7900] transition-colors"
+        onClick={onScrollToHero}
+        className={`-translate-y-1/2 absolute flex flex-col justify-center left-[450px] top-[49.27px] cursor-pointer transition-colors hover:text-[#ff7900] ${
+          activeSection === "services" ? "text-[#ff7900] font-bold" : "text-white"
+        }`}
       >
         <p className="leading-[normal] text-[16px]">Services</p>
       </div>
       <div 
         onClick={onScrollToFeatures}
-        className="-translate-y-1/2 absolute flex flex-col justify-center left-[612.98px] top-[49.27px] cursor-pointer hover:text-[#ff7900] transition-colors"
+        className={`-translate-y-1/2 absolute flex flex-col justify-center left-[570px] top-[49.27px] cursor-pointer transition-colors hover:text-[#ff7900] ${
+          activeSection === "fonctionnalites" ? "text-[#ff7900] font-bold" : "text-white"
+        }`}
       >
-        <p className="leading-[normal] text-[16px]">How it Works</p>
+        <p className="leading-[normal] text-[16px]">Fonctionnalités</p>
       </div>
       <div 
         onClick={onScrollToFooter}
-        className="-translate-y-1/2 absolute flex flex-col justify-center left-[747.1px] top-[49.27px] cursor-pointer hover:text-[#ff7900] transition-colors"
+        className={`-translate-y-1/2 absolute flex flex-col justify-center left-[750px] top-[49.27px] cursor-pointer transition-colors hover:text-[#ff7900] ${
+          activeSection === "a_propos" ? "text-[#ff7900] font-bold" : "text-white"
+        }`}
       >
-        <p className="leading-[normal] text-[16px]">About</p>
+        <p className="leading-[normal] text-[16px]">À propos</p>
       </div>
       <div 
         onClick={onOpenContact}
-        className="-translate-y-1/2 absolute flex flex-col justify-center left-[881.22px] top-[49.27px] cursor-pointer hover:text-[#ff7900] transition-colors"
+        className="-translate-y-1/2 absolute flex flex-col justify-center left-[890px] top-[49.27px] cursor-pointer transition-colors hover:text-[#ff7900] text-white"
       >
         <p className="leading-[normal] text-[16px]">Contact</p>
       </div>
@@ -104,12 +114,14 @@ function Group3({ onScrollToFeatures, onScrollToFooter, onOpenContact }: Group3P
 
 interface DesktopProps {
   onStart: () => void;
+  onScrollToHero: () => void;
   onScrollToFeatures: () => void;
   onScrollToFooter: () => void;
   onOpenContact: () => void;
+  activeSection: string;
 }
 
-function Desktop({ onStart, onScrollToFeatures, onScrollToFooter, onOpenContact }: DesktopProps) {
+function Desktop({ onStart, onScrollToHero, onScrollToFeatures, onScrollToFooter, onOpenContact, activeSection }: DesktopProps) {
   return (
     <div className="bg-black h-[105.338px] relative shrink-0 w-full" data-name="Desktop - 7">
       <div className="bg-clip-padding border-0 border-[transparent] border-solid overflow-clip relative rounded-[inherit] size-full">
@@ -121,9 +133,11 @@ function Desktop({ onStart, onScrollToFeatures, onScrollToFooter, onOpenContact 
           />
         </div>
         <Group3 
+          onScrollToHero={onScrollToHero}
           onScrollToFeatures={onScrollToFeatures} 
           onScrollToFooter={onScrollToFooter} 
           onOpenContact={onOpenContact} 
+          activeSection={activeSection}
         />
         <div 
           onClick={onStart}
@@ -136,15 +150,17 @@ function Desktop({ onStart, onScrollToFeatures, onScrollToFooter, onOpenContact 
   );
 }
 
-export default function Navbar({ onStart, onScrollToFeatures, onScrollToFooter, onOpenContact }: NavbarProps) {
+export default function Navbar({ onStart, onScrollToHero, onScrollToFeatures, onScrollToFooter, onOpenContact, activeSection }: NavbarProps) {
   return (
     <div className="content-stretch flex flex-col items-start pb-[1.352px] relative size-full" data-name="Navbar">
       <div aria-hidden className="absolute border-[rgba(0,0,0,0)] border-b-[1.352px] border-solid inset-0 pointer-events-none" />
       <Desktop 
         onStart={onStart} 
+        onScrollToHero={onScrollToHero}
         onScrollToFeatures={onScrollToFeatures} 
         onScrollToFooter={onScrollToFooter} 
         onOpenContact={onOpenContact} 
+        activeSection={activeSection}
       />
     </div>
   );

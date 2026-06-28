@@ -90,111 +90,79 @@ function Heading() {
   );
 }
 
-function Button() {
-  return (
-    <div className="absolute h-[20.008px] left-0 top-[1.35px] w-[163.024px]" data-name="Button">
-      <p className="[word-break:break-word] absolute font-['Inter:Medium',sans-serif] font-medium leading-[20px] left-px not-italic text-[#d4d4d8] text-[14px] top-[0.35px] tracking-[0.35px] whitespace-nowrap">Lien 01</p>
-    </div>
-  );
+interface ListProps {
+  onScrollToHero: () => void;
+  onScrollToFeatures: () => void;
+  onScrollToFooter: () => void;
+  onOpenContact: () => void;
 }
 
-function ListItem() {
-  return (
-    <div className="absolute h-[23.98px] left-0 top-[20px] w-[320.026px]" data-name="List Item">
-      <Button />
-    </div>
-  );
-}
-
-function Button1() {
-  return (
-    <div className="absolute h-[20.008px] left-0 top-[1.35px] w-[95.372px]" data-name="Button">
-      <p className="[word-break:break-word] absolute font-['Inter:Medium',sans-serif] font-medium leading-[20px] left-px not-italic text-[#d4d4d8] text-[14px] top-[0.35px] tracking-[0.35px] whitespace-nowrap">Lien 02</p>
-    </div>
-  );
-}
-
-function ListItem1() {
-  return (
-    <div className="absolute h-[23.98px] left-0 top-[12px] w-[320.026px]" data-name="List Item">
-      <Button1 />
-    </div>
-  );
-}
-
-function ListItemMargin() {
-  return (
-    <div className="absolute h-[35.98px] left-0 top-[43.98px] w-[320.026px]" data-name="List Item:margin">
-      <ListItem1 />
-    </div>
-  );
-}
-
-function Button2() {
-  return (
-    <div className="absolute h-[20.008px] left-0 top-[1.35px] w-[112.612px]" data-name="Button">
-      <p className="[word-break:break-word] absolute font-['Inter:Medium',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#d4d4d8] text-[14px] top-[0.35px] tracking-[0.35px] whitespace-nowrap">Lien 03</p>
-    </div>
-  );
-}
-
-function ListItem2() {
-  return (
-    <div className="absolute h-[23.98px] left-0 top-[12px] w-[320.026px]" data-name="List Item">
-      <Button2 />
-    </div>
-  );
-}
-
-function ListItemMargin1() {
-  return (
-    <div className="absolute h-[35.98px] left-0 top-[79.96px] w-[320.026px]" data-name="List Item:margin">
-      <ListItem2 />
-    </div>
-  );
-}
-
-function Button3() {
-  return (
-    <div className="absolute h-[20.008px] left-0 top-[1.35px] w-[93.682px]" data-name="Button">
-      <p className="[word-break:break-word] absolute font-['Inter:Medium',sans-serif] font-medium leading-[20px] left-px not-italic text-[#d4d4d8] text-[14px] top-[0.35px] tracking-[0.35px] whitespace-nowrap">Lien 04</p>
-    </div>
-  );
-}
-
-// Fixed function name casing (was ListItem2)
-function ListItem3() {
-  return (
-    <div className="absolute h-[23.98px] left-0 top-[12px] w-[320.026px]" data-name="List Item">
-      <Button3 />
-    </div>
-  );
-}
-
-function ListItemMargin2() {
-  return (
-    <div className="absolute h-[35.98px] left-0 top-[115.94px] w-[320.026px]" data-name="List Item:margin">
-      <ListItem3 />
-    </div>
-  );
-}
-
-function List() {
+function List({ onScrollToHero, onScrollToFeatures, onScrollToFooter, onOpenContact }: ListProps) {
   return (
     <div className="absolute h-[151.921px] left-[32px] top-[26px] w-[320.026px]" data-name="List">
-      <ListItem />
-      <ListItemMargin />
-      <ListItemMargin1 />
-      <ListItemMargin2 />
+      <div 
+        onClick={onScrollToHero} 
+        className="absolute h-[23.98px] left-0 top-[20px] w-[320.026px] cursor-pointer group" 
+        data-name="List Item"
+      >
+        <div className="absolute h-[20.008px] left-0 top-[1.35px] w-[163.024px]" data-name="Button">
+          <p className="[word-break:break-word] absolute font-['Inter:Medium',sans-serif] font-medium leading-[20px] left-px not-italic text-[#d4d4d8] group-hover:text-[#ff7900] text-[14px] top-[0.35px] tracking-[0.35px] whitespace-nowrap transition-colors">Services</p>
+        </div>
+      </div>
+      <div 
+        onClick={onScrollToFeatures} 
+        className="absolute h-[35.98px] left-0 top-[43.98px] w-[320.026px] cursor-pointer group" 
+        data-name="List Item:margin"
+      >
+        <div className="absolute h-[23.98px] left-0 top-[12px] w-[320.026px]" data-name="List Item">
+          <div className="absolute h-[20.008px] left-0 top-[1.35px] w-[95.372px]" data-name="Button">
+            <p className="[word-break:break-word] absolute font-['Inter:Medium',sans-serif] font-medium leading-[20px] left-px not-italic text-[#d4d4d8] group-hover:text-[#ff7900] text-[14px] top-[0.35px] tracking-[0.35px] whitespace-nowrap transition-colors">Fonctionnalités</p>
+          </div>
+        </div>
+      </div>
+      <div 
+        onClick={onScrollToFooter} 
+        className="absolute h-[35.98px] left-0 top-[79.96px] w-[320.026px] cursor-pointer group" 
+        data-name="List Item:margin"
+      >
+        <div className="absolute h-[23.98px] left-0 top-[12px] w-[320.026px]" data-name="List Item">
+          <div className="absolute h-[20.008px] left-0 top-[1.35px] w-[112.612px]" data-name="Button">
+            <p className="[word-break:break-word] absolute font-['Inter:Medium',sans-serif] font-medium leading-[20px] left-0 not-italic text-[#d4d4d8] group-hover:text-[#ff7900] text-[14px] top-[0.35px] tracking-[0.35px] whitespace-nowrap transition-colors">À propos</p>
+          </div>
+        </div>
+      </div>
+      <div 
+        onClick={onOpenContact} 
+        className="absolute h-[35.98px] left-0 top-[115.94px] w-[320.026px] cursor-pointer group" 
+        data-name="List Item:margin"
+      >
+        <div className="absolute h-[23.98px] left-0 top-[12px] w-[320.026px]" data-name="List Item">
+          <div className="absolute h-[20.008px] left-0 top-[1.35px] w-[93.682px]" data-name="Button">
+            <p className="[word-break:break-word] absolute font-['Inter:Medium',sans-serif] font-medium leading-[20px] left-px not-italic text-[#d4d4d8] group-hover:text-[#ff7900] text-[14px] top-[0.35px] tracking-[0.35px] whitespace-nowrap transition-colors">Contact</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
-function Container6() {
+interface Container6Props {
+  onScrollToHero: () => void;
+  onScrollToFeatures: () => void;
+  onScrollToFooter: () => void;
+  onOpenContact: () => void;
+}
+
+function Container6({ onScrollToHero, onScrollToFeatures, onScrollToFooter, onOpenContact }: Container6Props) {
   return (
     <div className="absolute h-[254.93px] left-[400px] top-0 w-[352.014px]" data-name="Container">
       <Heading />
-      <List />
+      <List 
+        onScrollToHero={onScrollToHero}
+        onScrollToFeatures={onScrollToFeatures}
+        onScrollToFooter={onScrollToFooter}
+        onOpenContact={onOpenContact}
+      />
     </div>
   );
 }
@@ -237,39 +205,67 @@ function Icon1() {
   );
 }
 
-function Link() {
+interface LinkProps {
+  onOpenContact: () => void;
+}
+
+function Link({ onOpenContact }: LinkProps) {
   return (
-    <div className="absolute bg-[#ff6900] h-[39.995px] left-0 rounded-[8px] top-[19.99px] w-[116.994px]" data-name="Link">
+    <div 
+      onClick={onOpenContact}
+      className="absolute bg-[#ff6900] h-[39.995px] left-0 rounded-[8px] top-[19.99px] w-[116.994px] cursor-pointer hover:bg-[#e05d00] transition-colors" 
+      data-name="Link"
+    >
       <Icon1 />
       <p className="[word-break:break-word] absolute font-['Inter:Regular',sans-serif] font-normal leading-[20px] left-[43.99px] not-italic text-[14px] text-white top-[10px] whitespace-nowrap">Contact</p>
     </div>
   );
 }
 
-function Container8() {
+interface Container8Props {
+  onOpenContact: () => void;
+}
+
+function Container8({ onOpenContact }: Container8Props) {
   return (
     <div className="absolute h-[189.751px] left-0 top-[66px] w-[352.014px]" data-name="Container">
-      <Link />
+      <Link onOpenContact={onOpenContact} />
     </div>
   );
 }
 
-function Container7() {
+interface Container7Props {
+  onOpenContact: () => void;
+}
+
+function Container7({ onOpenContact }: Container7Props) {
   return (
     <div className="absolute h-[254.93px] left-[799.99px] top-0 w-[352.014px]" data-name="Container">
       <Heading1 />
       <Paragraph2 />
-      <Container8 />
+      <Container8 onOpenContact={onOpenContact} />
     </div>
   );
 }
 
-function Container2() {
+interface Container2Props {
+  onScrollToHero: () => void;
+  onScrollToFeatures: () => void;
+  onScrollToFooter: () => void;
+  onOpenContact: () => void;
+}
+
+function Container2({ onScrollToHero, onScrollToFeatures, onScrollToFooter, onOpenContact }: Container2Props) {
   return (
     <div className="absolute h-[254.93px] left-[63.5px] top-[63.97px] w-[1152.004px]" data-name="Container">
       <Container3 />
-      <Container6 />
-      <Container7 />
+      <Container6 
+        onScrollToHero={onScrollToHero}
+        onScrollToFeatures={onScrollToFeatures}
+        onScrollToFooter={onScrollToFooter}
+        onOpenContact={onOpenContact}
+      />
+      <Container7 onOpenContact={onOpenContact} />
     </div>
   );
 }
@@ -286,20 +282,44 @@ function ContainerMargin() {
   );
 }
 
-function Container1() {
+interface Container1Props {
+  onScrollToHero: () => void;
+  onScrollToFeatures: () => void;
+  onScrollToFooter: () => void;
+  onOpenContact: () => void;
+}
+
+function Container1({ onScrollToHero, onScrollToFeatures, onScrollToFooter, onOpenContact }: Container1Props) {
   return (
     <div className="absolute h-[423px] left-[76px] top-[-0.03px] w-[1280px]" data-name="Container">
-      <Container2 />
+      <Container2 
+        onScrollToHero={onScrollToHero}
+        onScrollToFeatures={onScrollToFeatures}
+        onScrollToFooter={onScrollToFooter}
+        onOpenContact={onOpenContact}
+      />
       <ContainerMargin />
       <p className="[word-break:break-word] absolute font-['Inter:Regular',sans-serif] font-normal leading-[16px] left-[473px] not-italic text-[#9f9fa9] text-[12px] top-[353.07px] whitespace-nowrap">© 2026 Orange Digital Center Maroc. Tous droits réservés.</p>
     </div>
   );
 }
 
-export default function Footer() {
+interface FooterProps {
+  onScrollToHero: () => void;
+  onScrollToFeatures: () => void;
+  onScrollToFooter: () => void;
+  onOpenContact: () => void;
+}
+
+export default function Footer({ onScrollToHero, onScrollToFeatures, onScrollToFooter, onOpenContact }: FooterProps) {
   return (
     <div className="bg-black relative size-full" data-name="Container">
-      <Container1 />
+      <Container1 
+        onScrollToHero={onScrollToHero}
+        onScrollToFeatures={onScrollToFeatures}
+        onScrollToFooter={onScrollToFooter}
+        onOpenContact={onOpenContact}
+      />
     </div>
   );
 }
