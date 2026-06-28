@@ -105,17 +105,17 @@ export default function Step4VisualStudio() {
         <div className="flex flex-col lg:flex-row gap-16 items-center justify-center w-full z-10">
           <motion.div
             variants={itemVariants}
-            className="flex-1 flex flex-col items-center justify-center relative w-full"
+            className="lg:flex-[1.25] flex flex-col items-center justify-center relative w-full"
           >
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full bg-gradient-to-tr from-[#e8510a]/10 via-[#e8510a]/5 to-transparent filter blur-3xl opacity-75" />
-              <div className="absolute bottom-[20px] w-[260px] h-[60px] sm:w-[320px] sm:h-[80px] bg-text-primary/[0.02] border border-text-primary/10 rounded-full filter blur-[1px] shadow-[0_20px_50px_rgba(0,0,0,0.8),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
+              <div className="w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] lg:w-[560px] lg:h-[560px] rounded-full bg-gradient-to-tr from-[#e8510a]/10 via-[#e8510a]/5 to-transparent filter blur-3xl opacity-75" />
+              <div className="absolute bottom-[10px] w-[280px] h-[65px] sm:w-[380px] sm:h-[85px] lg:w-[460px] lg:h-[100px] bg-text-primary/[0.02] border border-text-primary/10 rounded-full filter blur-[1px] shadow-[0_20px_50px_rgba(0,0,0,0.8),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
                 style={{ transform: "perspective(800px) rotateX(70deg)" }} />
             </div>
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-full max-w-[340px] sm:max-w-[420px] h-[380px] sm:h-[460px] cursor-grab active:cursor-grabbing z-10"
+              className="relative w-full max-w-[380px] sm:max-w-[480px] lg:max-w-[560px] h-[400px] sm:h-[520px] lg:h-[600px] cursor-grab active:cursor-grabbing z-10"
             >
               <ThreeScene modelType={brandDNA.modelType} labelUrl={labelImageUrl} paletteColors={brandDNA.palette} />
             </motion.div>
@@ -127,7 +127,7 @@ export default function Step4VisualStudio() {
           </motion.div>
           <motion.div
             variants={itemVariants}
-            className="flex-1 flex flex-col items-center justify-center w-full"
+            className="lg:flex-[0.85] flex flex-col items-center justify-center w-full"
           >
             <motion.div
               className="relative w-full max-w-[360px] sm:max-w-[420px] aspect-[3/4] rounded-[24px] border border-border-default bg-bg-surface/40 backdrop-blur-md overflow-hidden group shadow-[0_30px_60px_rgba(0,0,0,0.6),_inset_0_1px_1px_rgba(255,255,255,0.1)]"
